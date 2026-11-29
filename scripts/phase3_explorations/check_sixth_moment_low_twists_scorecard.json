@@ -1,0 +1,23 @@
+{
+  "zeta_precision": "double",
+  "gaussian_cases": [
+    {
+      "height": 24,
+      "width": 12,
+      "zeta_mean_square": "37.96741822699",
+      "dirichlet_diagonal": "39.36019123716",
+      "smooth_secondary_term": "-1.392764826819",
+      "residual": "-8.183350351e-6",
+      "quadrature_change": "1.9491484e-15"
+    },
+    {
+      "height": 54,
+      "width": 21,
+      "zeta_mean_square": "64.77402958807",
+      "dirichlet_diagonal": "65.85678088",
+      "smooth_secondary_term": "-1.082750533672",
+      "residual": "-7.582593546e-7",
+      "quadrature_change": "1.208347e-14"
+    }
+  ]
+}

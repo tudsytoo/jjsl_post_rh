@@ -1,0 +1,175 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,d}
+\title{Low Logarithmic Twists in the Sixth-Moment Test}
+\author{}
+\date{November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We compute the contribution of low nonzero logarithmic frequencies to the reweighted cubic spectral moment used in the sixth-moment sprint. For Gaussian widths greater than the square root of the spectral height, a smooth Dirichlet multiplier allows us to evaluate this contribution down to an error smaller than the window length. The proof gives a Gaussian mean-square formula on $\Re s=1$ with an explicit secondary term and uses Qi's cubic spectral asymptotic to transfer it to the low twists.
+\end{abstract}
+
+\section{Normalizations and a smooth multiplier}
+
+We use the test of \cite{previous}, with $T>2$, $L=T^\theta$, $0<\theta<1$, and positive-axis weight
+\[
+ W(r)=\left(e^{-(r-T)^2/L^2}+e^{-(r+T)^2/L^2}\right)
+       T^{-8}r^2(r^2+1/4)^3 .
+\]
+Let $d\nu$ be Qi's positive combined cubic spectral measure on $[0,\infty)$, so that
+\[
+ C(w)=\int_0^\infty w(r)\dd\nu(r)
+ =\sum_j\frac{2w(t_j)L(1/2,\phi_j)^3}{L(1,\operatorname{Sym}^2\phi_j)}
+  +\frac2\pi\int_0^\infty
+   \frac{w(r)|\zeta(1/2+ir)|^6}{|\zeta(1+2ir)|^2}\dd r .
+\]
+The $\phi_j$ are the even level-one Maass forms, with real ordinates $t_j\ge0$. In this notation the coalesced spectral side from Kwan's formula is $K(T,L)=\tfrac14 C(W|\zeta(1+2i\,\cdot)|^2)$, as shown in \cite{previous}. The factor $1/4$ agrees independently in both spectra. The Whittaker normalization in Kwan's (3.3) and (3.17) gives the cuspidal coefficient $|\zeta(1+2it_j)|^2/(2L(1,\operatorname{Sym}^2\phi_j))$ after the test is inserted. The coefficient of the continuous integral on the positive axis is $1/(2\pi)$. These are one quarter of the corresponding coefficients in the reweighted $C(w)$. See \cite[(1.6), (2.9), (3.3), and (3.17)]{Kwan} and \cite[(1.1)--(1.2)]{Qi}.
+
+Fix a real $C^\infty$ function $\chi$ on $[0,\infty)$ with $0\le\chi\le1$, $\chi=1$ on $[0,1]$ and $\chi=0$ on $[2,\infty)$. Write $X=T^2$ and $a_n=\chi(n/X)/n$.
+
+\begin{proposition}\label{prop:smooth}
+For each fixed $A>0$,
+\[
+ K(T,L)=\frac14\sum_{m,n\le 2X}a_m a_n
+     C\big(W e^{2i\,\cdot\,\log(n/m)}\big)+O_{\theta,A,\chi}(T^{-A}).
+\]
+\end{proposition}
+\begin{proof}
+The Mellin transform of $\chi$ has a simple pole of residue one at zero and is holomorphic elsewhere. It decays rapidly on vertical lines outside a neighbourhood of zero. Indeed, after one integration by parts the transform is $-z^{-1}\int \chi'(x)x^z\dd x$, with $\chi'$ smooth and supported in $[1,2]$. Inverting the Mellin transform gives
+\[
+ \sum_n a_n n^{-2ir}
+ =\frac1{2\pi i}\int_{(1)}
+    \widehat\chi(z)X^z\zeta(1+2ir+z)\dd z .
+\]
+For $T/2\le r\le 2T$, move the contour to $\Re z=-N$ for any positive integer $N$. The residue at zero is $\zeta(1+2ir)$. The residue at $z=-2ir$ is $\widehat\chi(-2ir)X^{-2ir}=O_B(T^{-B})$ for every $B$. The new line is $O_N(X^{-N}T^N)$, using the functional equation and standard vertical bounds on a fixed strip (the exponent $N$ suffices for $N\ge2$). Thus $\zeta(1+2ir)$ is approximated by the smooth polynomial to arbitrary power accuracy throughout the window. The positivity of $\nu$ and its polynomial growth follow from central-value nonnegativity and Qi's global cubic estimate \cite[Corollary~1.4]{Qi}. Outside $[T/2,2T]$ the Gaussian tails give arbitrary power saving. Near zero the zero of $W$ cancels the squared pole of $\zeta(1+2ir)$. Squaring the approximation and integrating proves the proposition.
+\end{proof}
+
+\section{A Gaussian second moment on the line one}
+
+We use the Fourier convention $\widehat f(\xi)=\int_\R f(r)e^{i\xi r}\dd r$.
+
+\begin{theorem}\label{thm:lineone}
+Let $1/2<\theta<1$. Suppose
+\[
+ f(r)=B\,p\big((r-T)/L\big)e^{-(r-T)^2/L^2},
+ \qquad L=T^\theta ,
+\]
+where $B>0$, and $p$ is a real polynomial whose degree and coefficients are bounded uniformly in $T$. Assume $f(0)=f'(0)=0$. For every fixed $A>0$,
+\begin{equation}\label{eq:lineone}
+ \int_{\R} f(r)|\zeta(1+2ir)|^2\dd r
+ =\zeta(2)\int_{\R}f(r)\dd r
+  -\frac{\pi}{2}\int_{\R}f(r)\frac{\coth(2\pi r)}{r}\dd r
+  +O_{\theta,A}(B T^{-A}).
+\end{equation}
+The constants also depend on the fixed polynomial bounds.
+\end{theorem}
+
+\begin{proof}
+Start at $\sigma=1+\varepsilon$, with $0<\varepsilon\le1/4$. Absolute convergence allows the use of the Dirichlet series and grouping of the off-diagonal pairs as $n=m+k$ with $k>0$. Apart from the diagonal $\zeta(2\sigma)\int f$, the resulting integral is
+\[
+ 2\Re\sum_{k\ge1}\sum_{m\ge1} F_{k,\varepsilon}(m),\qquad
+ F_{k,\varepsilon}(x)=(x(x+k))^{-1-\varepsilon}
+       \widehat f\big(2\log(1+k/x)\big).
+\]
+We claim that, uniformly in $\varepsilon$, replacing each sum over $m$ by the integral over $x>0$ has total error
+\begin{equation}\label{eq:poissonerr}
+ O_j\big(B(T/L^2)^j\big)
+\end{equation}
+for every integer $j\ge2$. For this, write $u=\log(1+k/x)$ and
+$\widehat f(2u)=BL e^{2iTu}q(Lu)e^{-L^2u^2}$, where $q$ has bounded degree and coefficients. The function $F_{k,\varepsilon}$ and all its derivatives vanish at zero, since the Gaussian in $Lu$ beats every fixed power of $x^{-1}$ there. The derivatives also vanish at infinity. The Euler summation formula with bounded periodic Bernoulli function therefore bounds the sum-minus-integral by $O_j(\int_0^\infty |F_{k,\varepsilon}^{(j)}(x)|\dd x)$.
+
+To bound this derivative integral put $x=kLs$. On $s\ge1/L$ one has $Lu\asymp 1/s$ and
+$|u^{(h)}(s)|\ll_h L^{-1}s^{-h-1}$ for $h\ge1$. The factor
+$(s(s+L^{-1}))^{-1-\varepsilon}$ and its derivatives have bounds $O_h(s^{-2-2\varepsilon-h})$. Differentiating the Gaussian and $q(Lu)$ costs only powers of $s^{-1}$ and preserves a factor $e^{-c/s^2}$. Each differentiation of the phase costs a factor at most $1+T/L$ times powers of $s^{-1}$. Thus the derivative integral on this range is bounded by
+\[
+ B k^{-1-2\varepsilon-j}L^{-2\varepsilon}
+       \big((1+T/L)/L\big)^j
+\]
+times an integrable factor with bounded integral. On $0<s<1/L$, use $s=(L(e^u-1))^{-1}$ with $u>\log 2$. The Jacobian, the differentiated rational factors in $e^u$, and $j$ derivatives of the phase have bounds polynomial in $T,L$ times $e^{O_j(u)}$. The factor $e^{-L^2u^2}$ makes the integral over this range smaller than any fixed power of $T$, after factoring out the same $B k^{-1-2\varepsilon-j}$. Summing over $k$ proves \eqref{eq:poissonerr}. Since $L=T^\theta$ with $\theta>1/2$, $j$ can be chosen so that the error is $O_{\theta,A}(BT^{-A})$.
+
+For the continuous integral, $x=k/(e^u-1)$ gives
+\[
+ \frac{\dd x}{x(x+k)}=-\frac{\dd u}{k},\qquad
+ x(x+k)=\frac{k^2}{(2\sinh(u/2))^2}.
+\]
+The off-diagonal after this replacement is precisely
+\[
+ 2\zeta(1+2\varepsilon)\Re\int_0^\infty
+        \widehat f(2u)(2\sinh(u/2))^{2\varepsilon}\dd u .
+\]
+By Fourier inversion,
+$\Re\int_0^\infty \widehat f(2u)\dd u=\pi f(0)/2=0$.
+As $\varepsilon\downarrow0$, differentiation at zero, dominated by the Gaussian in $u$ and local integrability of $\log u$, gives the finite limit
+\[
+ 2\Re\int_0^\infty \widehat f(2u)\log(2\sinh(u/2))\dd u .
+\]
+To compute it, write $\log(2\sinh(u/2))=u/2+\log(1-e^{-u})$.
+With Abel damping on the $u/2$ term its cosine integral at frequency $2r$ is $-1/(8r^2)$ for $r\ne0$. The second term has cosine integral $-\sum_{n\ge1}(n^2+4r^2)^{-1}$ by its convergent exponential expansion. The partial fraction identity for $\coth$ gives
+\[
+ -\frac{1}{8r^2}-\sum_{n\ge1}\frac{1}{n^2+4r^2}
+       =-\frac{\pi}{4r}\coth(2\pi r).
+\]
+The damping can be removed after integrating against $f$, since the damped $u/2$ kernel is dominated by $O(r^{-2})$, and $f$ has a double zero at zero. The logarithmic term is integrable in $u$ and may be interchanged directly with $f$. Finally the same double zero permits dominated convergence in the original moment as $\sigma\downarrow1$. This proves \eqref{eq:lineone}.
+\end{proof}
+
+\section{The low nonzero frequencies}
+
+Write $\nu([0,r])=r^2 P_3(\log r)+O_\epsilon(r^{1+\epsilon})$ for $r\ge2$, using Qi's cumulative formula \cite[Corollary~1.4]{Qi}. Define
+\[
+ Q_3(v)=2P_3(v)+P_3'(v),\qquad \rho(r)=rQ_3(\log r)\quad(r>0).
+\]
+Then the measure $d\nu-\rho(r)\dd r$ has a cumulative bound $O_\epsilon(r^{1+\epsilon})$ for $r\ge2$. Here we need only the cumulative polynomial and its leading coefficient, $8/(3\pi^2)$ for $Q_3$. The smooth density will always be integrated against $W$.
+
+\begin{theorem}\label{thm:low}
+Suppose $1/2<\theta<1$ and $0<\eta<\theta-1/2$, and set $b=T^{-1/2-\eta}$. In Proposition~\ref{prop:smooth}, the contribution of the nonzero twists with $|\log(n/m)|\le b$ satisfies
+\begin{align}
+ R_{\mathrm{low}}
+ &=-\frac{\pi}{8}\int_0^\infty W(r)Q_3(\log r)\coth(2\pi r)\dd r+o_{\theta,\eta}(L)\notag\\
+ &=-\frac{\pi\sqrt{\pi}}{8}L Q_3(\log T)+o_{\theta,\eta}(L).
+ \label{eq:low}
+\end{align}
+In particular its leading coefficient at scale $L\log^3 T$ is $-1/(3\sqrt\pi)$.
+\end{theorem}
+
+\begin{proof}
+Let $dE=d\nu-\rho(r)\dd r$. For $|\omega|\le 2b$, integration by parts with the cumulative bound for $E$ gives
+\[
+ \left|\int_0^\infty W(r)e^{i\omega r}\dd E(r)\right|
+ \ll_\epsilon T^{1+\epsilon}(1+L|\omega|).
+\]
+Indeed the absolute integral of the derivative of $W(r)e^{i\omega r}$ on the Gaussian window is $O(1+L|\omega|)$, and the tails outweigh the polynomial growth of $E$. For $0<|\log(n/m)|\le b$ there are $O(bm)$ choices of $n$ for each $m$, since $0<|n-m|\ll bm$ and $n\asymp m$. Thus the total $a_m a_n$ mass in this range is $O(b\log T)$. The error from replacing $d\nu$ by $\rho(r)\dd r$ in these twists is
+\[
+ O_\epsilon\big(T^{1+\epsilon}b(1+Lb)\log T\big)
+   \ll_\epsilon L T^{-2\eta+\epsilon}\log T=o(L)
+\]
+on choosing $\epsilon<2\eta$, since $Lb$ grows as a positive power of $T$.
+
+For the smooth density we may extend the sum to all $m\ne n$. To see this, put $F(r)=W(r)\rho(r)$ on the positive axis and extend to zero on the negative axis. On the positive Gaussian window, expand $\rho(r)$ by a Taylor polynomial at $T$. A polynomial of sufficiently high fixed degree gives an error $O_A(T^{-A})$ in $L^1$, also after multiplication by $|\zeta(1+2ir)|^2$. Use $|r-T|\le L\sqrt{C\log T}$ for this expansion, with arbitrary power savings on its complement. This replaces $F$ by a function $f$ as in Theorem~\ref{thm:lineone}, with $B=T(1+\log T)^3$ and bounded coefficients when expressed in $(r-T)/L$. The factor $r^2$ in $W$ gives the required double zero. The Gaussian at $-T$ is exponentially small on the positive axis and is omitted in defining $f$. The substitution also has arbitrary power savings with the factor $\coth(2\pi r)/r$ on both sides of zero. The tails near zero are harmless owing to the double zero, and the logarithm in $\rho$ is locally integrable there.
+
+The Fourier transform of this $f$ is a polynomial times a translated Gaussian in frequency. Hence for $|\log(n/m)|>b$ its value at $2\log(n/m)$ is smaller than any fixed power of $T$, since $Lb$ grows by a fixed power. The total coefficient mass over all pairs is $O(\log^2 T)$, which justifies the extension in the continuous density. By the same smooth Dirichlet approximation as in Proposition~\ref{prop:smooth}, this extended off-diagonal contribution is
+\[
+ \frac14 \int_0^\infty F(r)
+      \left(|\zeta(1+2ir)|^2-\zeta(2)\right)\dd r+o(L).
+\]
+Here the diagonal coefficient $\sum a_n^2$ differs from $\zeta(2)$ by $O(1/X)$ and $\int_0^\infty |F(r)|\dd r\ll TL\log^3 T$. Now apply \eqref{eq:lineone} to $f$ and restore $F$ with negligible errors. This gives the first line of \eqref{eq:low}. On the Gaussian window, $\coth(2\pi r)$ tends to $1$ faster than any power of $T$, $P_T(ir)$ tends to $1$, and the logarithmic polynomial can be evaluated at $T$ with integrated error $o(L)$. Thus the second line follows from the Gaussian mass $\sqrt\pi L$.
+\end{proof}
+
+The smooth diagonal has the same leading term as the hard diagonal in \cite{previous}, since its coefficient is also $\zeta(2)+O(X^{-1})$. The low nonzero frequencies have the smaller scale $L\log^3T$ by Theorem~\ref{thm:low}. The remaining logarithmic twists can now be taken against the spectral discrepancy $dE$. The proof gives an arbitrary power saving for their smooth-density part. In particular, if $R_{\rm high}$ is the remaining off-diagonal sum and $D_{>Y}$ is the coalesced dual contribution outside a fixed band, then
+\[
+ R_{\rm high}-D_{>Y}
+   =(\sqrt\pi/9+o_{\theta,\eta,Y}(1))TL\log^3 T
+\]
+in the normalization of \cite{previous}. This restriction applies to Gaussian widths $L=T^\theta$ with $\theta>1/2$.
+
+\begin{thebibliography}{9}
+\bibitem{previous} \emph{The sixth-moment test in Kwan's reciprocity: A compact dual estimate and the central main terms}, companion manuscript, November 2026.
+\bibitem{Kwan} C.-H.~Kwan, \emph{Spectral moment formulae for $\mathrm{GL}(3)\times\mathrm{GL}(2)$ $L$-functions II: The Eisenstein case}, J. Inst. Math. Jussieu \textbf{25} (2026), 2265--2312.
+\bibitem{Qi} Z.~Qi, \emph{Proof of the strong Ivi\'c conjecture for the cubic moment of Maass-form $L$-functions}, Int. Math. Res. Not. IMRN (2023), 19205--19236.
+\end{thebibliography}
+\end{document}

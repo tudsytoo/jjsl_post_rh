@@ -145,4 +145,11 @@ theorem kwan_central_sign_sums :
       genericRaySum (fun x y z => x ^ 3 + y ^ 3 + z ^ 3) = -8 := by
   norm_num [genericRaySum, signedMainTerm]
 
+/-- Rational factor in the derivative of log ((x + k) / x). -/
+theorem shifted_ratio_jacobian (x k : ℝ) (hx : x ≠ 0) (hshift : x + k ≠ 0) :
+    (x + k)⁻¹ - x⁻¹ = -k / (x * (x + k)) := by
+  field_simp [hx, hshift]
+  ring_nf
+  simp
+
 end JJSLPostRH.ResearchSprint
