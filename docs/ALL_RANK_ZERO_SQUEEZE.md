@@ -132,3 +132,5 @@ The rank limit alone cannot provide the geometric bound. For these periods the s
 A first useful geometric result would be a controlled evaluation of this one mixed angular harmonic through a convergent, regularized heat or trace integral, before using the global scattering product. It would establish an independent expression for a concrete lower-rank zero statistic on the full tower. The simple rank-three to rank-six Whittaker test studies a separate, fixed-rank high-ordinate limit.
 
 The [relative height shell calculation](MAASS_RELATIVE_HEIGHT_SHELLS.md) evaluates the first mixed `(4,2)` shell directly and gives a global smoothed height formulation. A zero of multiplicity `ell` forces logarithmic growth of degree at least `m^2 ell` in rank `3m`.
+
+The [zero-packet restriction](MAASS_ZERO_PACKET_RESTRICTIONS.md) uses positivity of the relative prime-power traces and computes explicit dyadic counts near the right edge for the fixed Maass form, including a bound without any spacing hypothesis and an unconditional simplicity strip.
