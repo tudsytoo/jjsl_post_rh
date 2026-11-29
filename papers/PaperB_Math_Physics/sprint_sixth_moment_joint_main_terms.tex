@@ -1,0 +1,217 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,d}
+\title{The Diagonal and Vorono\"i Zero Frequency\\of the Balanced Sixth-Moment Projection}
+\author{}
+\date{November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We combine the two balanced Hecke averages in the sixth-moment projection before applying Kuznetsov. Poisson summation cancels their leading square-factor densities. The Kuznetsov diagonal and the divisor Vorono\"i zero frequency then admit explicit leading terms, with the sixth-moment Euler product. Together their constants are $13997/14336$ of the conjectured coefficient for the smoothed sixth moment. The resulting nonzero-frequency problem has an explicit benchmark.
+\end{abstract}
+
+\section{The combined weight}
+
+Use the balanced projection of \cite{separation}, with $X=T$, $L=T^\theta$ for fixed $0<\theta<1$, and a nonnegative normalized Gaussian window $W$ as there. Thus on the positive axis $\int W(r)\dd r=\sqrt\pi L(1+O_\theta(T^{-c_\theta}))$ for some $c_\theta>0$. Let $\varphi\in C_c^\infty((0,\infty))$ with $\int\varphi=1$, and write
+\[
+ \Psi(y)=2\int_0^\infty\varphi(u)\cos(2\pi uy)\dd u,\qquad
+ b(s)=-\frac{s(1-s)(1-2s)}{24},\qquad D_y=y\partial_y .
+\]
+Put $q=r/\pi$ and combine the weights of the two averages at each Hecke index $d^2$,
+\begin{equation}\label{eq:weight}
+ B_d(r)=\frac1X\sum_{a\ge1}\varphi(a^2d/X)
+ -\frac1q\sum_{a\ge1}
+ \left(\Psi(Xa^2d/q^2)+r^{-2}b(1+D_y)\Psi(Xa^2d/q^2)\right).
+\end{equation}
+The formulas below for real $r$ are used on $T/2\le r\le2T$.
+
+\begin{proposition}\label{prop:poisson}
+The zero Fourier frequencies in the two square-factor sums in \eqref{eq:weight} cancel exactly. Uniformly on the indicated range of $r$, for any fixed $A>0$,
+\[
+ B_d(r)=\frac{\pi}{r}+O_A\big(T^{-1}(d/T)^A\big)\quad(d\le T),
+ \qquad B_d(r)\ll_A T^{-1}(d/T)^{-A}\quad(d>T).
+\]
+\end{proposition}
+\begin{proof}
+For the Fourier convention $\widehat f(\xi)=\int_\R f(u)e^{-2\pi i u\xi}\dd u$, put
+\[
+ f(u)=\varphi(u^2),\qquad
+ g_r(u)=\Psi(u^2)+r^{-2}b(1+D_y)\Psi(u^2).
+\]
+These are even Schwartz functions with $f(0)=0$ and $g_r(0)=2$, since $b(1)=0$. Also
+$\widehat f(0)=\widehat\varphi_{\rm M}(1/2)=\widehat g_r(0)$, where the subscript denotes the Mellin transform. Indeed the Mellin transform of $\Psi$ at $s$ equals
+$\widehat\varphi_{\rm M}(1-s)\Gamma_{\R}(s)/\Gamma_{\R}(1-s)$, and the Mellin multiplier for $b(1+D_y)$ vanishes at $s=1/2$. Poisson summation on each half-line of the even functions now gives
+\[
+ B_d(r)=\frac1q+\frac{1}{\sqrt{Xd}}\sum_{k\ge1}
+ \left(\widehat f(k\sqrt{X/d})-\widehat g_r(kq/\sqrt{Xd})\right).
+\]
+The equality of their integrals canceled the terms $k=0$. The two conclusions follow respectively from rapid Fourier decay in this identity and rapid direct decay in \eqref{eq:weight}.
+\end{proof}
+
+For use in Kuznetsov the weight can be made holomorphic on $|\Im t|\le3/4$ while preserving it on the real window to arbitrary power accuracy. Replace each $r$ in the dual weight by $r_*(t)=\log(2\cosh t)$, using the branch real on the real axis, and truncate $a^2d$ to $T^2$ in the dual part. The function $r_*$ is even and has positive real part on this strip since $|2\cosh t|\ge2\cos(3/4)>1$. On the real window $r_*(t)=|t|+O(e^{-2|t|})$. The trigonometric transform $\Psi$ is entire, and the Gaussian makes this finite-test family rapidly decreasing in the strip for each $T$. The original dual tail is arbitrarily small by Schwartz decay. On the real axis the spectral comparison and the diagonal integrals also discard the region outside $T/2\le |t|\le 2T$ to arbitrary power, using the Gaussian and polynomial growth. We work with this admissible choice when invoking Kuznetsov and use \eqref{eq:weight} for the asymptotic evaluation.
+
+\section{The diagonal and zero-frequency formulas}
+
+We use Qi's normalizations for $V_1,V_2$, the two approximate-functional-equation weights for the linear and quadratic central values \cite[(2.12)--(2.16)]{Qi}. The product gives an overall factor $4$, and the pair of Hecke indices in Kuznetsov, after multiplying by the symmetric-square twist, is
+\[
+ (\kappa,n),\qquad \kappa=\frac{d^2m}{g^2},\qquad g\mid(d^2,m).
+\]
+Here $m$ is the index of $V_1$, and $n$ the index of $V_2$ and the divisor function $\tau$. The same Hecke relation holds for the continuous coefficients. We use the positive-ordinate version of the diagonal measure
+$r\tanh(\pi r)\dd r/\pi^2$ in \cite[(2.6)]{Qi}. We multiply the trace formula by $\pi/2$ to put its left side in the ordinary sixth-moment normalization of \cite{separation}.
+
+With that normalization the diagonal $\mathcal D$ is
+\begin{equation}\label{eq:diag}
+ \frac2\pi\int_0^\infty W(r) r\tanh(\pi r)
+ \sum_{d,m\ge1} B_d(r)\frac{V_1(m;r)}{\sqrt m}
+ \sum_{g\mid(d^2,m)}
+       \frac{\tau(\kappa)}{\sqrt\kappa}V_2(\kappa;r)\dd r .
+\end{equation}
+The Vorono\"i zero frequency $\mathcal Z$ has the same expression with $V_2(\kappa;r)$ replaced by
+\begin{equation}\label{eq:zero}
+ \gamma+\left.\partial_s\log\gamma(s,r)\right|_{s=1/2}
+            -\tfrac12\log\kappa ,
+ \qquad
+ \gamma(s,r)=\Gamma_{\R}(s+ir)\Gamma_{\R}(s-ir).
+\end{equation}
+The first $\gamma$ in \eqref{eq:zero} is Euler's constant.
+
+Here is the calculation of \eqref{eq:zero} for the twisted first index $\kappa$. In the inverse Mellin integral for $V_2$ write $v$ for the Mellin variable and use $1/4<\Re v<1/2$. The divisor Vorono\"i zero term at modulus $c$ inserts $(\log n+2\gamma-2\log c)/c$ in place of the divisor summation, and the opened Kloosterman sum gives the Ramanujan sum $r_c(\kappa)$. Under $x=\kappa n/c^2$ the logarithm becomes $\log x-\log\kappa+2\gamma$ and the modulus sum is evaluated by
+\[
+ \sum_{c\ge1}\frac{r_c(\kappa)}{c^{1+2v}}
+     =\frac{\sigma_{-2v}(\kappa)}{\zeta(1+2v)} .
+\]
+The denominator cancels the $\zeta(1+2v)$ in $V_2$. The sum of the two Bessel Mellin transforms is
+$\gamma(1/2-v,r)/\gamma(1/2+v,r)$, as in Qi's Section 8 \cite{Qi}. The $\log x$ term differentiates this transform with respect to its Mellin argument. Write $\delta(v,r)=\gamma(1/2+v,r)/\gamma(1/2,r)$ and
+$\psi(v,r)=\partial_s\log\gamma(s,r)|_{s=1/2+v}$. Apart from the common factors in \eqref{eq:diag} and the $1/\sqrt\kappa$, the resulting integral is
+\[
+ \frac{1}{2\pi i}\int
+ \frac{e^{2v^2}}v\,\kappa^v\sigma_{-2v}(\kappa)
+ \delta(v,r)\delta(-v,r)
+ \big(2\gamma-\log\kappa+\psi(v,r)+\psi(-v,r)\big)\dd v .
+\]
+All factors except $1/v$ are even in $v$. Displacing to the negative line shows that the integral is half the residue at zero, namely $\tau(\kappa)$ times \eqref{eq:zero}. The manipulations defining the zero frequency are justified on $1/4<\Re v<1/2$ by absolute convergence of the Ramanujan series, and of the Bessel Mellin integral and its logarithmic derivative for $0<\Re(1/2-v)<1/4$. They may also be obtained by applying Vorono\"i with smooth truncations in the $n$-variable and taking their limit for the zero term. This computation uses the untruncated divisor Vorono\"i zero term in the $V_2$ sum. Its complement is the nonzero Vorono\"i contribution.
+
+\section{Two explicit leading coefficients}
+
+Put $\mathfrak a_3=\prod_p(1-1/p)^4(1+4/p+1/p^2)$.
+
+\begin{theorem}\label{thm:constants}
+For the balanced projection of the ordinary smoothed sixth moment,
+\begin{align*}
+ \mathcal D&=\sqrt\pi L\,\mathfrak a_3\,\frac{22471}{371589120}
+                (\log T)^9+O_\theta(L\log^8 T),\\
+ \mathcal Z&=\sqrt\pi L\,\mathfrak a_3\,\frac{61}{1161216}
+                (\log T)^9+O_\theta(L\log^8 T).
+\end{align*}
+Consequently $\mathcal D+\mathcal Z$ has coefficient
+$\mathfrak a_3\,13997/123863040$ when normalized by $\sqrt\pi L(\log T)^9$.
+\end{theorem}
+
+\begin{proof}
+On the real window, Mellin shifts in Qi's weights give
+\begin{align*}
+ V_1(n;r)&=\mathbf 1_{n\le T}
+       +O_\epsilon\!\left(\min((n/T)^\epsilon,(T/n)^\epsilon)\right),\\
+ V_2(n;r)&=\tfrac12\log^+(T^2/n)
+       +O_\epsilon\!\left(\min(1,(T^2/n)^\epsilon)\right).
+\end{align*}
+For small $n$ the shifts cross the pole at zero. The $V_1$ residue is one and the $V_2$ residue is $\gamma+\psi(0,r)-\tfrac12\log n$. Stirling gives $\psi(0,r)=\log T+O(1)$ uniformly on $T/2\le r\le2T$. On the large-argument ranges the unshifted positive contour gives the stated power decay. The zero weight \eqref{eq:zero} is accordingly $\tfrac12\log(T^2/n)+O(1)$, with its sign retained.
+
+Write $m=g u$, $n=(d^2/g)u$ so $\sqrt{mn}=du$. The divisor bound
+\[
+ \sum_{g\mid d^2}\tau((d^2/g)u)
+   \le \tau(u)d_3(d^2)\le\tau(u)d_6(d)
+\]
+uses submultiplicativity of $\tau$ and the prime-power inequality
+$\binom{2k+2}{2}\le\binom{k+5}{5}$. Thus a dyadic shell in $d$ up to a fixed power of $T$ contributes at most $O(\log^8 T)$ to the scaled sum, using
+$\sum_{d\asymp D}d_6(d)/d\ll \log^5(2D)$ and the $O(\log^3 T)$ bound from the $u$-sum and logarithmic factor. These bounds also hold in the signed zero mode with $m$ truncated to a sufficiently large fixed power of $T$. Proposition~\ref{prop:poisson} then permits replacing $B_d(r)$ by $(\pi/r)\mathbf 1_{d\le T}$ at a total error $O(L\log^8 T)$: the error is summable by dyadic decay toward either side of $T$. The remaining tails in $m$ are suppressed by $V_1$.
+
+Replacing $V_1$, $V_2$ and the zero weight by their displayed approximations costs $O(L\log^8 T)$ as well. In fact the $V_1$ error localizes the $u$-sum to bounded logarithmic width, with geometric decay outside this width, so that $\sum \tau(u)/u$ there is $O(\log T)$ instead of $O(\log^2 T)$. The $V_2$ and zero weight errors cost one logarithm directly. The remaining $d$-sum is $O(\log^6 T)$. Both mode formulas reduce to $\int_0^\infty W(r)\dd r$ times the model weighted sum
+\[
+ \sum_{\substack{d\le T,\ g\mid d^2\\gu\le T}}
+       \frac{\tau((d^2/g)u)}{du}\,\Lambda\!\left(\frac{T^2}{(d^2/g)u}\right),
+ \qquad
+ \Lambda(x)=
+ \begin{cases}
+ \log^+x & \text{for }\mathcal D,\\
+ \log x & \text{for }\mathcal Z .
+ \end{cases}
+\]
+Here the factors $2/\pi$, $\pi/r$ and $1/2$ cancel after the trace measure's factor $r$ is included. Replacing $\tanh(\pi r)$ by one on the window costs a negligible error.
+
+To evaluate the model use the Dirichlet series in $(d,g,u)$, with variables $(s,v,w)$ after the weight $1/(du)$ has been included. Its prime factor, on putting $X=p^{-1-s},Y=p^{-v},Z=p^{-1-w}$, is
+\[
+ \sum_{k,j\ge0}\sum_{e=0}^{2k}
+   (2k-e+j+1)X^k Y^e Z^j .
+\]
+Extracting the first-degree terms gives
+\[
+ \zeta(1+s)^3\zeta(1+s+v)^2\zeta(1+s+2v)\zeta(1+w)^2
+ \,\mathcal B(s,v,w).
+\]
+All first-degree terms cancel in the local factors of $\mathcal B$, whose residual coefficients have absolutely summable total variation and first logarithmic moments. For example $e\le2k$ remains true after multiplication by the inverse Euler factors, so a small common shift to negative real parts preserves absolute convergence. At $(s,v,w)=(0,0,0)$ the unstripped local series is
+$(1+4/p+1/p^2)(1-1/p)^{-4}$, by summing
+$\sum_{k,j}(2k+1)(k+j+1)p^{-k-j}$. This gives exactly $\mathcal B(0,0,0)=\mathfrak a_3$.
+
+The eight zeta factors give four independent normalized logarithmic variables $x,b,c,z\ge0$, with respective densities $x^2/2$, $b$, $1$, $z$. In these coordinates $\log d/\log T=x+b+c$, $\log g/\log T=b+2c$ and $\log u/\log T=z$. For completeness, the replacement by densities with error $O(\log^8 T)$ uses the elementary uniform formula
+\[
+ \sum_{n\le T^a}\frac{d_k(n)}n
+   =\frac{(a\log T)^k}{k!}
+      +O_k((1+a\log T)^{k-1}),\qquad 0\le a\le2 .
+\]
+It follows by induction from harmonic summation and partial summation. After dividing by $(\log T)^k$, the error in each distribution function on the fixed box is $O(1/\log T)$. With the other coordinates fixed, the two cutoff inequalities restrict a given coordinate to an interval, and the remaining linear or positive-part logarithm has bounded variation. Integrating each measure in turn gives error $O(1/\log T)$ in the normalized fourfold integral. The residual coefficients of $\mathcal B$ shift the inequalities and the linear factor by multiples of their logarithms divided by $\log T$. The normalized volume and weight change by at most a constant times the sum of these shifts, using bounded densities on the box and linear cutoffs with nonzero slopes. Absolute summability of the logarithmic moments therefore gives the same error after convolution.
+
+It remains to evaluate the two integrals on
+\[
+ \mathcal R=\{x,b,c,z\ge0:\ x+b+c\le1,\ b+2c+z\le1\},
+\]
+with measure $(x^2/2)b z\,\dd x\,\dd b\,\dd c\,\dd z$ and weight $(2-2x-b-z)_+$ for $\mathcal D$ or $2-2x-b-z$ for $\mathcal Z$. Put $q=b+2c$. Then $0\le b\le q\le1$, $0\le z\le1-q$, and the density, including the Jacobian, is $x^2bz/4$. For the diagonal the upper limit of $x$ is $1-(b+\max(q,z))/2$. Splitting into $q\le1/2,\ z\le q$; $q\le1/2,\ z\ge q$; and $q\ge1/2$ gives the integrals
+\[
+ \frac{2651}{148635648},\qquad
+ \frac{28177}{1486356480},\qquad
+ \frac{35197}{1486356480}.
+\]
+Their sum is $22471/371589120$. For the zero mode the upper limit is $1-(b+q)/2$ throughout the box in $(b,q,z)$. Integrating $x^2bz(2-2x-b-z)/4$ gives $61/1161216$. Finally the Gaussian mass is $\sqrt\pi L$ with a relative power-saving error, proving the asserted normalization.
+\end{proof}
+
+The Conrey--Ghosh conjectural coefficient is $42\mathfrak a_3/9!$ \cite{CG}, and the corresponding local prediction uses the Gaussian mass $\sqrt\pi L$. In this decomposition the two computed pieces give exactly the fraction $13997/14336$ of that coefficient. If the standard local sixth-moment prediction holds for the window, the nonzero Vorono\"i frequencies must therefore have positive leading coefficient
+\[
+ \mathfrak a_3\left(\frac{42}{9!}-\frac{13997}{123863040}\right)
+      = \mathfrak a_3\,\frac{113}{41287680}
+\]
+in the same normalization. The balanced projection error and the errors in Theorem~\ref{thm:constants} are below this leading scale. An estimate of the nonzero frequencies must account for this residual main term.
+
+\section{The congruence for the remaining frequencies}
+
+The nonzero divisor Vorono\"i term has a Ramanujan sum of the form $r_c(ju+\ell)$, where $j=d^2/g$ and $\ell\ne0$ is a signed Vorono\"i index. Opening the Ramanujan sum and applying Poisson in $u$ gives the finite sum
+\[
+ \mathcal R_{j,c}(k,\ell)
+    =\sum_{\substack{a\bmod c,\ (a,c)=1\\ja\equiv k\bmod c}} e(\ell a/c),
+ \qquad e(u)=e^{2\pi i u}.
+\]
+Put $h=(j,c)$ and $c'=c/h$. This is zero unless $(k,c)=h$. When the condition holds, let $a_0\equiv (j/h)^{-1}(k/h)\pmod{c'}$ and factor $h=h_\parallel h_\perp$, where $h_\parallel$ is supported on the primes of $c'$ and $(h_\perp,c')=1$. The exact kernel is
+\[
+ \mathcal R_{j,c}(k,\ell)=
+ h_\parallel\,\mathbf 1_{h_\parallel\mid\ell}\,
+ e\!\left(\frac{(\ell/h_\parallel)\overline{h_\perp}a_0}{c'}\right)
+ r_{h_\perp}(\ell),
+\]
+where the phase is interpreted as one when $c'=1$. Indeed the condition reduces to $a\equiv a_0\pmod{c'}$, with $a_0$ a unit there. In the Chinese remainder decomposition of $c$ into $c'h_\parallel$ and $h_\perp$, sum the $h_\parallel$ lifts of $a_0$ in the first component. Their geometric sum imposes $h_\parallel\mid\ell$. The independent sum of units in the second component is the Ramanujan sum, since the unit scaling of $\ell$ does not change it.
+
+In particular the Poisson frequency $k=0$ is allowed when $c\mid j$, where it carries the Ramanujan sum $r_c(\ell)$. For the untwisted cubic calculation one has $j=1$ and this only occurs at $c=1$. The balanced projection therefore has additional zero-Poisson moduli inside the nonzero Vorono\"i part.
+
+For $\theta>1/2$ these additional terms can be localized further. On a dyadic block $u\asymp M$, $n\asymp N$ before the two transformations, the Bessel argument on the geometric scale is $\sqrt{jMN}/c$. At zero Poisson frequency the Fourier--Hankel integral is negligible for $|\ell|N/c^2>T^\epsilon$, by nonstationary phase in the first variable as in \cite[Lemma~4.1]{Qi}. The balanced coefficient does not shift the spectral packet: derivatives of its dual weight on $r\asymp T$ are bounded by $O_k((Td)^{-1/2}T^{-k})$, by the Schwartz bounds after differentiating the dependence on $Xa^2d/r^2$. Together with the Gaussian and approximate-functional-equation bounds, this gives the unshifted Bessel localization of \cite[Lemmas~3.1 and~3.3]{Qi}.
+
+Thus the positive Bessel argument requires $c^2\ll jMN T^{O(\epsilon)}/(LT)^2$. Since $d,m\le T^{1+O(\epsilon)}$ after truncation and $jM\ll d^2m/g^2$, this gives $|\ell|\ll T^{1+O(\epsilon)}/L^2<1$ for $\epsilon$ sufficiently small. The positive branch of the zero-Poisson contribution is negligible. In the negative branch $c^2\asymp jMN/T^2$, so a nonzero $\ell$ requires $jM\gg T^{2-O(\epsilon)}$. These terms lie at or beyond the scale of the cutoff in the Kuznetsov diagonal. Their sum has not been evaluated here.
+
+\begin{thebibliography}{9}
+\bibitem{separation} \emph{Separating the sixth moment and localizing the twisted cubic kernel}, companion manuscript, November 2026.
+\bibitem{Qi} Z.~Qi, \emph{Proof of the strong Ivi\'c conjecture for the cubic moment of Maass-form $L$-functions}, Int. Math. Res. Not. IMRN (2023), 19205--19236.
+\bibitem{CG} J.~B.~Conrey and A.~Ghosh, \emph{A conjecture for the sixth power moment of the Riemann zeta-function}, Int. Math. Res. Not. (1998), no. 15, 775--780.
+\end{thebibliography}
+\end{document}

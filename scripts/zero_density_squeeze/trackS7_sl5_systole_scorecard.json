@@ -1,0 +1,191 @@
+{
+  "status": "PASS",
+  "cutoff_B": 0.42,
+  "vieta_bounds_n5": {
+    "c4": 7,
+    "c3": 15,
+    "c2": 15,
+    "c1": 7
+  },
+  "total_quintics_audited": 216225,
+  "naive_box_size": 2652915,
+  "reduction_factor": 12.27,
+  "cyclotomic_count_in_box": 19,
+  "R_sys_SL3": "0.344397736489545492960394960237",
+  "R_sys_SL4": "0.337377803571561901438198240404",
+  "R_sys_SL5_global": "0.27452694825809540843258697499",
+  "R_sys_SL5_global_winners": [
+    {
+      "coeffs": [
+        1,
+        1,
+        0,
+        -1,
+        -1,
+        -1
+      ],
+      "poly_str": "X^5 + X^4 - X^2 - X - 1",
+      "R_str": "0.27452694825809540843258697499",
+      "R_float": 0.2745269482580954,
+      "logM_str": "0.299894277498436635688167",
+      "M_float": 1.349716104669696,
+      "disc": 1649,
+      "signature": "(1, 2)",
+      "irreducible": true,
+      "factors": "x**5 + x**4 - x**2 - x - 1",
+      "cauchy_schwarz_ratio": 1.0234622065502215
+    },
+    {
+      "coeffs": [
+        1,
+        1,
+        1,
+        0,
+        -1,
+        -1
+      ],
+      "poly_str": "X^5 + X^4 + X^3 - X - 1",
+      "R_str": "0.27452694825809540843258697499",
+      "R_float": 0.2745269482580954,
+      "logM_str": "0.299894277498436635688167",
+      "M_float": 1.349716104669696,
+      "disc": 1649,
+      "signature": "(1, 2)",
+      "irreducible": true,
+      "factors": "x**5 + x**4 + x**3 - x - 1",
+      "cauchy_schwarz_ratio": 1.0234622065502215
+    }
+  ],
+  "R_irr_SL5": "0.27452694825809540843258697499",
+  "R_irr_SL5_winners": [
+    {
+      "coeffs": [
+        1,
+        1,
+        0,
+        -1,
+        -1,
+        -1
+      ],
+      "poly_str": "X^5 + X^4 - X^2 - X - 1",
+      "R_str": "0.27452694825809540843258697499",
+      "R_float": 0.2745269482580954,
+      "logM_str": "0.299894277498436635688167",
+      "M_float": 1.349716104669696,
+      "disc": 1649,
+      "signature": "(1, 2)",
+      "irreducible": true,
+      "factors": "x**5 + x**4 - x**2 - x - 1",
+      "cauchy_schwarz_ratio": 1.0234622065502215
+    },
+    {
+      "coeffs": [
+        1,
+        1,
+        1,
+        0,
+        -1,
+        -1
+      ],
+      "poly_str": "X^5 + X^4 + X^3 - X - 1",
+      "R_str": "0.27452694825809540843258697499",
+      "R_float": 0.2745269482580954,
+      "logM_str": "0.299894277498436635688167",
+      "M_float": 1.349716104669696,
+      "disc": 1649,
+      "signature": "(1, 2)",
+      "irreducible": true,
+      "factors": "x**5 + x**4 + x**3 - x - 1",
+      "cauchy_schwarz_ratio": 1.0234622065502215
+    }
+  ],
+  "parity_oscillation_Rirr5_gt_Rsys4": false,
+  "R_Lehmer_L10": "0.229608336855852146905015231807",
+  "first_odd_trinomial_beating_L10": 13,
+  "trinomial_crossover_table": [
+    {
+      "n": 3,
+      "R_trinom": 0.34439773648954547,
+      "sqrt_n_R": 0.5965143776116106,
+      "cs_lower_bound": 0.3247012998627404,
+      "beats_Lehmer_L10": false
+    },
+    {
+      "n": 5,
+      "R_trinom": 0.31741119798361633,
+      "sqrt_n_R": 0.7097530155110102,
+      "cs_lower_bound": 0.30723459713494444,
+      "beats_Lehmer_L10": false
+    },
+    {
+      "n": 7,
+      "R_trinom": 0.28172771950148023,
+      "sqrt_n_R": 0.7453814832342786,
+      "cs_lower_bound": 0.24312553800854167,
+      "beats_Lehmer_L10": false
+    },
+    {
+      "n": 9,
+      "R_trinom": 0.25511222779695664,
+      "sqrt_n_R": 0.7653366833908699,
+      "cs_lower_bound": 0.21344784329055358,
+      "beats_Lehmer_L10": false
+    },
+    {
+      "n": 11,
+      "R_trinom": 0.23486641452450102,
+      "sqrt_n_R": 0.7789637728338477,
+      "cs_lower_bound": 0.1972371942109575,
+      "beats_Lehmer_L10": false
+    },
+    {
+      "n": 13,
+      "R_trinom": 0.2188839516653535,
+      "sqrt_n_R": 0.7891973111056135,
+      "cs_lower_bound": 0.17884476018943005,
+      "beats_Lehmer_L10": true
+    },
+    {
+      "n": 15,
+      "R_trinom": 0.2058663690394582,
+      "sqrt_n_R": 0.7973170188340118,
+      "cs_lower_bound": 0.16636668726723375,
+      "beats_Lehmer_L10": true
+    },
+    {
+      "n": 17,
+      "R_trinom": 0.19499749966872987,
+      "sqrt_n_R": 0.8039952878655181,
+      "cs_lower_bound": 0.1575094514891527,
+      "beats_Lehmer_L10": true
+    },
+    {
+      "n": 19,
+      "R_trinom": 0.185741793295863,
+      "sqrt_n_R": 0.8096297065686874,
+      "cs_lower_bound": 0.14807550739258682,
+      "beats_Lehmer_L10": true
+    },
+    {
+      "n": 21,
+      "R_trinom": 0.1777330454131164,
+      "sqrt_n_R": 0.8144751341006298,
+      "cs_lower_bound": 0.1408117882025537,
+      "beats_Lehmer_L10": true
+    },
+    {
+      "n": 31,
+      "R_trinom": 0.14934101790323018,
+      "sqrt_n_R": 0.8314955973903653,
+      "cs_lower_bound": 0.11599823761551524,
+      "beats_Lehmer_L10": true
+    },
+    {
+      "n": 51,
+      "R_trinom": 0.11895137982287132,
+      "sqrt_n_R": 0.8494827654814516,
+      "cs_lower_bound": 0.09045866999454269,
+      "beats_Lehmer_L10": true
+    }
+  ]
+}

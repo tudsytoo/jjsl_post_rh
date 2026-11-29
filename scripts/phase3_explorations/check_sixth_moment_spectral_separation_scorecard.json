@@ -1,0 +1,37 @@
+{
+  "digits": 55,
+  "gamma": [
+    {
+      "spectral_height": 80,
+      "error_times_r_four": "0.3894560042"
+    },
+    {
+      "spectral_height": 160,
+      "error_times_r_four": "0.3894584323"
+    },
+    {
+      "spectral_height": 320,
+      "error_times_r_four": "0.3894590393"
+    }
+  ],
+  "packets": [
+    {
+      "branch": "cosh",
+      "translation": "0.007",
+      "curvature": "-1.38216543",
+      "relative_packet_error": "5.32989264e-7"
+    },
+    {
+      "branch": "cosh",
+      "translation": "0.2",
+      "curvature": "-0.0490182865",
+      "relative_packet_error": "1.45829798e-6"
+    },
+    {
+      "branch": "sinh",
+      "translation": "1.0",
+      "curvature": "-0.00736842346",
+      "relative_packet_error": "1.46140143e-6"
+    }
+  ]
+}

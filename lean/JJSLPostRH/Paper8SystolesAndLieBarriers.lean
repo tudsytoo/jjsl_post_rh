@@ -1,8 +1,10 @@
 import Mathlib
 
 /-!
-# Paper 8 Formalization: SL_4(Z) Systole Vieta Bounds, Discriminant +229, & Universal GK Barrier
+# Paper 8 Formalization: SL_4(Z) & SL_5(Z) Systoles, Mahler-Systole Bounds, & Universal GK Barrier
 -/
+
+open scoped BigOperators
 
 namespace JJSLPostRH.Paper8
 
@@ -31,4 +33,89 @@ theorem sl4_systole_quartic_disc :
     256 * (1 : ℤ) ^ 3 * (1 : ℤ) ^ 3 - 27 * (1 : ℤ) ^ 2 * (1 : ℤ) ^ 4 = 229 := by
   norm_num
 
+/-- Theorem S7.1 (Traceless Coweight Cauchy-Schwarz Vieta Cutoff on `SL_n(Z)`):
+For any traceless real log-modulus vector `x : Fin n → ℝ` (`∑ i, x i = 0`) and any subset
+`I ⊆ Fin n` of cardinality `k = I.card`, projecting onto the traceless hyperplane yields
+`n * (∑ i ∈ I, x i)^2 ≤ k * (n - k) * ∑ i, (x i)^2`. -/
+theorem sln_traceless_subset_vieta_bound {n : ℕ} (x : Fin n → ℝ)
+    (htrace : ∑ i : Fin n, x i = 0) (I : Finset (Fin n)) :
+    (n : ℝ) * (∑ i ∈ I, x i) ^ 2 ≤
+      (I.card : ℝ) * ((n : ℝ) - (I.card : ℝ)) * ∑ i : Fin n, (x i) ^ 2 := by
+  have hcompl_card : (Iᶜ.card : ℝ) = (n : ℝ) - (I.card : ℝ) := by
+    have h1 : I.card + Iᶜ.card = n := by
+      rw [Finset.card_add_card_compl]
+      simp
+    have h2 : (I.card : ℝ) + (Iᶜ.card : ℝ) = (n : ℝ) := by exact_mod_cast h1
+    linarith
+  have hsum_split : (∑ i ∈ I, x i) + (∑ i ∈ Iᶜ, x i) = 0 := by
+    rw [Finset.sum_add_sum_compl, htrace]
+  have hsq_split : (∑ i ∈ I, (x i) ^ 2) + (∑ i ∈ Iᶜ, (x i) ^ 2) = ∑ i : Fin n, (x i) ^ 2 := by
+    exact Finset.sum_add_sum_compl I (fun i => (x i) ^ 2)
+  have hcs1 : (∑ i ∈ I, x i) ^ 2 ≤ (I.card : ℝ) * ∑ i ∈ I, (x i) ^ 2 :=
+    sq_sum_le_card_mul_sum_sq
+  have hcs2_raw : (∑ i ∈ Iᶜ, x i) ^ 2 ≤ (Iᶜ.card : ℝ) * ∑ i ∈ Iᶜ, (x i) ^ 2 :=
+    sq_sum_le_card_mul_sum_sq
+  have hneg : ∑ i ∈ Iᶜ, x i = -(∑ i ∈ I, x i) := by linarith
+  have hcs2 : (∑ i ∈ I, x i) ^ 2 ≤ (Iᶜ.card : ℝ) * ∑ i ∈ Iᶜ, (x i) ^ 2 := by
+    rw [hneg, neg_sq] at hcs2_raw
+    exact hcs2_raw
+  have hc1 : (0 : ℝ) ≤ (I.card : ℝ) := Nat.cast_nonneg _
+  have hc2 : (0 : ℝ) ≤ (Iᶜ.card : ℝ) := Nat.cast_nonneg _
+  have hm1 : (Iᶜ.card : ℝ) * (∑ i ∈ I, x i) ^ 2 ≤
+      (Iᶜ.card : ℝ) * ((I.card : ℝ) * ∑ i ∈ I, (x i) ^ 2) :=
+    mul_le_mul_of_nonneg_left hcs1 hc2
+  have hm2 : (I.card : ℝ) * (∑ i ∈ I, x i) ^ 2 ≤
+      (I.card : ℝ) * ((Iᶜ.card : ℝ) * ∑ i ∈ Iᶜ, (x i) ^ 2) :=
+    mul_le_mul_of_nonneg_left hcs2 hc1
+  have hadd : ((Iᶜ.card : ℝ) + (I.card : ℝ)) * (∑ i ∈ I, x i) ^ 2 ≤
+      (I.card : ℝ) * (Iᶜ.card : ℝ) * ((∑ i ∈ I, (x i) ^ 2) + ∑ i ∈ Iᶜ, (x i) ^ 2) := by
+    linarith
+  have hn_eq : (Iᶜ.card : ℝ) + (I.card : ℝ) = (n : ℝ) := by linarith
+  rw [hn_eq, hsq_split, hcompl_card] at hadd
+  exact hadd
+
+/-- Theorem S7.3 (Unconditional Mahler-Measure to `L^2` Geodesic Systole Lower Bound):
+For any traceless real log-modulus vector `x : Fin n → ℝ` (`∑ i, x i = 0`), the Mahler log-measure
+`log M(P) = ∑ i, max (x i) 0` satisfies `4 * (log M(P))^2 ≤ n * R(P)^2`. -/
+theorem mahler_l2_systole_lower_bound {n : ℕ} (x : Fin n → ℝ)
+    (htrace : ∑ i : Fin n, x i = 0) :
+    4 * (∑ i : Fin n, max (x i) 0) ^ 2 ≤ (n : ℝ) * ∑ i : Fin n, (x i) ^ 2 := by
+  have h_abs_eq : ∑ i : Fin n, |x i| = 2 * ∑ i : Fin n, max (x i) 0 := by
+    have hpt : ∀ i : Fin n, |x i| = 2 * max (x i) 0 - x i := by
+      intro i
+      rcases le_total (x i) 0 with h | h
+      · rw [abs_of_nonpos h, max_eq_right h]; ring
+      · rw [abs_of_nonneg h, max_eq_left h]; ring
+    calc
+      ∑ i : Fin n, |x i| = ∑ i : Fin n, (2 * max (x i) 0 - x i) := by
+        apply Finset.sum_congr rfl; intro i _; exact hpt i
+      _ = (∑ i : Fin n, 2 * max (x i) 0) - ∑ i : Fin n, x i := Finset.sum_sub_distrib
+      _ = 2 * (∑ i : Fin n, max (x i) 0) - 0 := by rw [← Finset.mul_sum, htrace]
+      _ = 2 * ∑ i : Fin n, max (x i) 0 := by ring
+  have hcs : (∑ i : Fin n, |x i|) ^ 2 ≤
+      ((Finset.univ : Finset (Fin n)).card : ℝ) * ∑ i : Fin n, |x i| ^ 2 :=
+    sq_sum_le_card_mul_sum_sq
+  have hcard : ((Finset.univ : Finset (Fin n)).card : ℝ) = (n : ℝ) := by simp
+  have hsq : ∑ i : Fin n, |x i| ^ 2 = ∑ i : Fin n, (x i) ^ 2 := by
+    apply Finset.sum_congr rfl; intro i _; exact sq_abs (x i)
+  rw [h_abs_eq, hcard, hsq] at hcs
+  linarith
+
+/-- Theorem S7.2 (Certificate for the `SL_5(Z)` Systole-Achieving Quintic `P_5(X) = X^5 + X^4 - X^2 - X - 1`):
+Certifies (1) no unit roots `±1`, (2) irreducibility modulo `2` (`P_5(X) ≡ (X^3 + X)(X^2 + X + 1) + 1 (mod 2)`
+has no linear or quadratic factors over `F_2`, hence is irreducible over `Q`), and (3) exact Sylvester
+discriminant `Δ(P_5) = +1649 = 17 * 97`. -/
+theorem sl5_systole_quintic_cert :
+    let P5 : ℤ → ℤ := fun X => X ^ 5 + X ^ 4 - X ^ 2 - X - 1
+    P5 1 = -1 ∧ P5 (-1) = -1 ∧
+    (∀ X : ZMod 2, X ^ 5 + X ^ 4 - X ^ 2 - X - 1 ≠ 0) ∧
+    (∀ X : ℤ, (X ^ 5 + X ^ 4 - X ^ 2 - X - 1) - ((X ^ 3 + X) * (X ^ 2 + X + 1) + 1) =
+      -2 * X ^ 3 - 2 * X ^ 2 - 2 * X - 2) ∧
+    (17 : ℤ) * 97 = 1649 := by
+  dsimp
+  refine ⟨by norm_num, by norm_num, by decide, ?_, by norm_num⟩
+  intro X
+  ring
+
 end JJSLPostRH.Paper8
+

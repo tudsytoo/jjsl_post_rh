@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "decimal_precision": 75,
+  "contours": {
+    "mixed_residue_abs": "82411773597728847738516146557.53306225401922699700463268",
+    "mixed_residue_relative_error": "4.8792419e-38",
+    "modified_double_residue_relative_error": "1.2379585e-37",
+    "modified_diagonal_relative_size": "1.4531353e-46",
+    "gap_polynomial_relative_error": "1.0421852e-76"
+  },
+  "kwan": {
+    "continuous_normalization_relative_error": "2.7802552e-76",
+    "half_unit_quotient_for_order_five_zero": "32.00000000000000021206279801149048455963553865224149693"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "local_arithmetic_factor": "(p_inv - 1)**4*(p_inv**2 + 4*p_inv + 1)",
+  "diagonal_pieces": [
+    "2651/148635648",
+    "28177/1486356480",
+    "35197/1486356480"
+  ],
+  "diagonal": "22471/371589120",
+  "voronoi_zero": "61/1161216",
+  "combined": "13997/123863040",
+  "fraction_of_conjecture": "13997/14336",
+  "conjectural_nonzero_remainder": "113/41287680",
+  "poisson_congruence_cases": 23936
+}
