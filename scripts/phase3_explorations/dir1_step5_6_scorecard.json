@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "diagonal_residue_abs": 1.9022313566638302e-15,
+  "offdiag_cauchy_real": 4.051059417769963e+26,
+  "offdiag_cauchy_imag": 2.26306012631864e+26,
+  "offdiag_closed_form_rel_err": 8.483689458127472e-40,
+  "cross_pole_suppression_K2": 2.1635671930565116e-22
+}

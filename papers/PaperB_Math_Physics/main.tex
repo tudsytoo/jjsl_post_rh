@@ -283,6 +283,15 @@ Part~(1) follows from $r_1 - \frac{T}{3} \le |r_1 - \frac{T}{3}|$ and $\frac{T}{
 Consequently, evaluating the exact degenerate continuous-spectrum residues in Kwan's Eisenstein/twisted $\mathrm{GL}_3\times\mathrm{GL}_2$ reciprocity formulae~\cite{Kwan2025,Kwan2026} at the resonant shift $u_0 = -\frac{1}{3}T$ is isolated as the sharpest path toward proving $K(\tau) = 1$ on $1 < \tau < 1 + \frac{\log\kappa_1}{\log T}$.
 \end{remark}
 
+\begin{theorem}[Post-RH Double-Residue Gonek Extraction and Diagonal Annihilation in $\mathcal{I}_{B_3}$]\label{thm:b3_gonek_residue}
+Assume $\mathrm{GL}_1$-RH~\cite{Alpoge2026} with simple zeros $\frac{1}{2}+i\gamma_n$. In the minimal-parabolic $B_3$ continuous integral $\mathcal{I}_{B_3}$ of the $u_0 = -\frac{1}{3}T$ pinched $\mathrm{GL}_3\times\mathrm{GL}_2$ period, set $z_1 := r_1 - r_3$ and $z_2 := r_2 - r_3$ ($z_1 - z_2 = r_1 - r_2$) and shift contours oppositely to $\operatorname{Im}(z_1) = -\frac{3}{4}$, $\operatorname{Im}(z_2) = +\frac{3}{4}$:
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Opposite-Shift Cancellation and Gonek Off-Diagonal Sum:} The Plancherel factors $\Lambda_{\mathbb{Q}}(1-iz_1)^{-1}\Lambda_{\mathbb{Q}}(1+iz_2)^{-1}$ contribute double poles exclusively at $(z_1, z_2) = (\gamma_j - \frac{i}{2}, \gamma_k + \frac{i}{2})$, where the opposite imaginary shifts cancel identically in $r_3 = -\frac{1}{3}(z_1+z_2) = -\frac{1}{3}(\gamma_j+\gamma_k) \in \mathbb{R}$, move $c=1,2$ onto $\operatorname{Re}=1$ and $\operatorname{Re}=0$, and evaluate at distinct pairs ($\gamma_j \neq \gamma_k$) to Gonek's $J_{-1}$-weighted residue $[\Lambda'_{\mathbb{Q}}(\frac{1}{2}+i\gamma_j)\Lambda'_{\mathbb{Q}}(\frac{1}{2}-i\gamma_k)]^{-1}$ (verified against $2$D Cauchy contour integration to $28$ digits).
+  \item \textbf{Exact Diagonal Self-Pair Annihilation ($\gamma_j = \gamma_k$):} At every diagonal pair $\gamma_j = \gamma_k$, $z_1 - z_2 = -i$ sends $1 - i(z_1 - z_2) \to 0$, hitting the simple pole of $\Lambda_{\mathbb{Q}}(0)$ in the Plancherel denominator and forcing the diagonal double residue to vanish identically ($\operatorname{Res}_{\gamma_j=\gamma_k} \equiv 0$).
+  \item \textbf{First-Zero Gap Suppression of Cross-Poles:} Cross-poles of $\Lambda_{\mathbb{Q}}(1-i(z_1-z_2)) = 0$ occur at $z_1 - z_2 = \pm\gamma_m - \frac{i}{2}$ ($|\gamma_m| \ge \gamma_1 = 14.134725\dots$), which are suppressed by the pair-gap window $e^{-(z_1-z_2)^2/K^2}$ ($K=2$) to $\le 2.36\times 10^{-22}$.
+\end{enumerate}
+\end{theorem}
+
 \section{Lax--Phillips Scattering Cavities, Pure-Blaschke Completeness, and the Carleson No-Go Theorem}\label{sec:lax_phillips}
 
 In Lax--Phillips scattering theory~\cite{LaxPhillips1976}, the resonances of a hyperbolic wave cavity appear as the poles of its scattering function $\varphi(s)$---which on arithmetic cavities is built out of $\xi_{\mathbb{Q}}(s)$. We analyze two clean post-RH settings:

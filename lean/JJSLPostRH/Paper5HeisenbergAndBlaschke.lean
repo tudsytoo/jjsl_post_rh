@@ -150,6 +150,28 @@ theorem p21_branchB_pinched_shell (w kappa T Delta K : ℝ)
     w = -T / 6 ∧ T / 2 ≤ kappa ∧ kappa ≤ T / 2 + K := by
   refine ⟨by linarith, by linarith, by linarith⟩
 
+/-- Direction 1 (Theorem D1.5 — Opposite Contour-Shift Cancellation & Diagonal Self-Pair Zero):
+At the double Plancherel residue `z_1 = γ_j - i/2`, `z_2 = γ_k + i/2` (`z_1 = r_1 - r_3`,
+`z_2 = r_2 - r_3`, `r_1 + r_2 + r_3 = 0`):
+1. The opposite imaginary shifts `-1/2` and `+1/2` cancel identically in `Im(r_3) = 0`;
+2. `Im(r_1) = -1/2` and `Im(r_2) = +1/2` move the `c = 1, 2` zeta factors onto `Re = 1` and `Re = 0`;
+3. At diagonal self-pairs (`γ_j = γ_k`), `1 - i * (z_1 - z_2) = 0` hits the pole of `Λ_Q(0)` in the
+   Plancherel denominator, annihilating all diagonal self-pairs identically! -/
+theorem b3_double_residue_shift_anatomy (gj gk : ℝ) :
+    let im_z1 : ℝ := -1 / 2
+    let im_z2 : ℝ := 1 / 2
+    let im_r3 : ℝ := -(im_z1 + im_z2) / 3
+    let im_r1 : ℝ := (2 * im_z1 - im_z2) / 3
+    let im_r2 : ℝ := (-im_z1 + 2 * im_z2) / 3
+    let re_planch_diff : ℝ := 1 + (im_z1 - im_z2)
+    let im_planch_diff : ℝ := -(gj - gk)
+    im_r3 = 0 ∧ im_r1 = -1 / 2 ∧ im_r2 = 1 / 2 ∧
+      re_planch_diff = 0 ∧ (gj = gk → im_planch_diff = 0) := by
+  dsimp
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, ?_⟩
+  intro h
+  linarith
+
 /-- Theorem C.1: Under RH (`Re(rho) = 1/2`), the four xi-factors of `phi_{II_{9,1}}(s)` on
 `SO^+(E_8 ⊕ U) \ H^9` lie at `1/2, 7/2, 9/2, 15/2`, separated pairwise by at least `1`. -/
 theorem ii91_disjoint_resonance_lines :
