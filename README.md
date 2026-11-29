@@ -40,6 +40,7 @@ Deterministic Python 3 (`mpmath`) verification scripts (50–185 digits) and JSO
 
 ### 4. Continuation Roadmap (`docs/`)
 - `docs/SFF_PLATEAU_RESEARCH_PLAN.md` — Phased plan detailing the open bridge from our verified results to proving the SFF plateau $K(\tau) = 1$ for $\tau > 1$.
+- `docs/TWO_PRONGED_SPRINT_PLAN.md` — Execution blueprint for the Two-Pronged Sprint combining unconditional $\mathrm{SL}_5(\mathbb{Z})$ systole / M-theory $\nabla^6\mathcal{R}^4$ Green's-inversion theorems with the pinched $\mathrm{GL}_3\times\mathrm{GL}_2$ SFF plateau ($\tau > 1$) and sixth-moment reciprocity bridge.
 
 ---
 
