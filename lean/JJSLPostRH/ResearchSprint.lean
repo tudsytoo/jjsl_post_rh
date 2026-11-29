@@ -1,0 +1,91 @@
+import Mathlib
+
+/-!
+# Algebra supporting the research sprint
+
+The flat construction uses a binary irreducible polynomial and a real root
+argument in the manuscript. The contour and density checks below concern
+coordinates and rational exponents.
+-/
+
+namespace JJSLPostRH.ResearchSprint
+
+open Polynomial
+
+/-- A perturbation of `Q` whose middle roots are governed by `H`. -/
+noncomputable def flatPolynomial (Q H : ℤ[X]) (M : ℤ) : ℤ[X] :=
+  Q - X * (C (Q.eval 1) + H.comp (C M * (X - 1)))
+
+theorem flatPolynomial_eval_zero (Q H : ℤ[X]) (M : ℤ) :
+    (flatPolynomial Q H M).eval 0 = Q.eval 0 := by
+  simp [flatPolynomial]
+
+theorem flatPolynomial_eval_one (Q H : ℤ[X]) (M : ℤ) (hH : H.eval 0 = 1) :
+    (flatPolynomial Q H M).eval 1 = -1 := by
+  simp [flatPolynomial, hH, Polynomial.eval_comp]
+
+/-- The perturbation preserves the binary reduction under the stated evaluations. -/
+theorem flatPolynomial_map_zmod2 (Q H : ℤ[X]) (M : ℤ)
+    (hM : (M : ZMod 2) = 0) (hQ : ((Q.eval 1 : ℤ) : ZMod 2) = 1) (hH : H.eval 0 = 1) :
+    (flatPolynomial Q H M).map (Int.castRingHom (ZMod 2)) =
+      Q.map (Int.castRingHom (ZMod 2)) := by
+  have hzero : (Int.castRingHom (ZMod 2)) (Q.eval 1) +
+      (Int.castRingHom (ZMod 2)) (H.eval 0) = 0 := by
+    change ((Q.eval 1 : ℤ) : ZMod 2) + ((H.eval 0 : ℤ) : ZMod 2) = 0
+    rw [hQ, hH]
+    decide
+  have hmapM : (Int.castRingHom (ZMod 2)) M = 0 := hM
+  have hHmap : (H.map (Int.castRingHom (ZMod 2))).eval 0 =
+      (Int.castRingHom (ZMod 2)) (H.eval 0) := by
+    simp only [Polynomial.eval_map, Polynomial.eval₂_at_zero, Polynomial.coeff_zero_eq_eval_zero]
+  simp only [flatPolynomial, Polynomial.map_sub, Polynomial.map_mul, Polynomial.map_X,
+    Polynomial.map_add, Polynomial.map_C, Polynomial.map_comp, Polynomial.map_one,
+    hmapM, C_0, zero_mul, Polynomial.comp_zero, hHmap, ← C_add, hzero, add_zero, mul_zero,
+    sub_zero]
+
+/-- A real resolvent parameter cannot equal the nonreal Casimir value on a zero ray. -/
+theorem zero_ray_resolvent_denominator (mu c beta gamma : ℝ)
+    (hc : c ≠ 0) (hb : beta < 1) (hg : gamma ≠ 0) :
+    (mu : ℂ) - (c : ℂ) * (1 - ((1 - (beta : ℂ)) - (gamma : ℂ) * Complex.I) ^ 2) ≠ 0 := by
+  intro hz
+  have him := congrArg Complex.im hz
+  simp [pow_two, Complex.mul_im] at him
+  rcases him with h | h
+  · exact hc h
+  · apply mul_ne_zero (sub_ne_zero.mpr (ne_of_gt hb)) hg
+    linear_combination (1 / 2 : ℝ) * h
+
+/-- Real parts of the six factors on the final shifted background. -/
+theorem shifted_contour_abscissae :
+    (1 - (-3 / 4 : ℚ) = 7 / 4) ∧ (1 + (-3 / 4 : ℚ) = 1 / 4) ∧
+      (1 + (3 / 4 : ℚ) = 7 / 4) ∧ (1 - (3 / 4 : ℚ) = 1 / 4) ∧
+      (1 - ((-3 / 4 : ℚ) - 3 / 4) = 5 / 2) ∧
+      (1 + ((-3 / 4 : ℚ) - 3 / 4) = -1 / 2) := by
+  norm_num
+
+/-- The mixed factor reaches the critical line at shift `1/4`, before the two
+single-coordinate factors reach it at shift `1/2`. -/
+theorem shifted_contour_mixed_crossing :
+    (1 + ((-1 / 4 : ℚ) - 1 / 4) = 1 / 2) ∧
+      (1 + (-1 / 4 : ℚ) = 3 / 4) ∧ ((1 / 4 : ℚ) < 1 / 2) := by
+  norm_num
+
+/-- Left branch of the proposed fourth-rung normalized exponent. -/
+theorem rung4_left_comparison (s : ℝ) (hl : 1 / 2 < s) (hr : s ≤ 7 / 9) :
+    10 / (6 - 2 * s) < 3 / (2 - s) ∧ 10 / (6 - 2 * s) < 30 / 13 := by
+  constructor
+  · apply (div_lt_div_iff₀ (by linarith) (by linarith)).2
+    linarith
+  · apply (div_lt_div_iff₀ (by linarith) (by norm_num)).2
+    linarith
+
+/-- Right branch of the proposed fourth-rung normalized exponent. -/
+theorem rung4_right_comparison (s : ℝ) (hl : 7 / 9 ≤ s) (hr : s < 1) :
+    2 / (14 * s - 10) < 3 / (2 - s) ∧ 2 / (14 * s - 10) < 30 / 13 := by
+  constructor
+  · apply (div_lt_div_iff₀ (by linarith) (by linarith)).2
+    linarith
+  · apply (div_lt_div_iff₀ (by linarith) (by norm_num)).2
+    linarith
+
+end JJSLPostRH.ResearchSprint

@@ -2,6 +2,9 @@
 
 *(Self-contained technical execution plan building directly on Consolidated Papers A & B, `lean/JJSLPostRH`, and Phase 3 Explorations `dir1_step1`–`dir1_step6`.)*
 
+
+**Progress:** [Exact degree-five certificate, sharp all-rank drift, and analytic checks](TWO_PRONGED_SPRINT_PROGRESS.md).
+
 ---
 
 ## 1. Strategic Architecture & Hypothesis Discipline
@@ -133,7 +136,7 @@ Theorem 4.3 of `papers/PaperA_Pure_Math/main.tex` (`dirD_sixth_moment_s6_and_ads
 #### Concrete Technical Tasks
 1. **Task 2B.1 — $\mathrm{GL}_3\times\mathrm{GL}_2$ Spectral Reciprocity Formulation of the $20$-Coset Sixth Moment:**
    - Realize $|\zeta(\frac{1}{2}+it)|^6$ directly as the untwisted/unpinched $\mathrm{GL}_3\times\mathrm{GL}_2$ period pairing the $3$-parameter Borel Eisenstein series $E_{B_3}(g; \nu(\alpha_1,\alpha_2,\alpha_3))$ against $|E_{B_2}(g; \frac{1}{2}+it)|^2$ on $\mathrm{SL}_2(\mathbb{Z})\backslash\mathbb{H} \hookrightarrow \mathrm{SL}_3(\mathbb{Z})\backslash X_3$.
-   - Track the exact archimedean conductor ($T^4$ vs. $T^6$) under Kwan's Eisenstein reciprocity formula (`arXiv:2302.12987` / *J. Inst. Math. Jussieu* 2026) and determine the dual $\mathrm{GL}_2$ spectral cutoff $\kappa_{\mathrm{dual}}$, testing whether combining the $20$-coset polar regularization with Petrow–Young cubic-moment bounds narrows or closes the $T^{1/4}$ gap unconditionally (or yields a sharpened unconditional fractional moment / short-interval sixth-moment bound).
+   - Track the exact archimedean conductor ($T^4$ vs. $T^6$) under Kwan's Eisenstein reciprocity formula ([arXiv:2310.09419](https://arxiv.org/abs/2310.09419) / *J. Inst. Math. Jussieu* 2026) and determine the dual $\mathrm{GL}_2$ spectral cutoff $\kappa_{\mathrm{dual}}$, testing whether combining the $20$-coset polar regularization with Petrow–Young cubic-moment bounds narrows or closes the $T^{1/4}$ gap unconditionally (or yields a sharpened unconditional fractional moment / short-interval sixth-moment bound).
 2. **Task 2B.2 — Rung-$4$ ($A_4^* = 2.25$) vs. Guth–Maynard ($30/13 \approx 2.3077$) Zero-Density Audit:**
    - Using Theorem 4.2 (`gln_squeeze_peak_slope`), formalize and tabulate the exact abscissa interval around $\sigma_{\mathrm{cross}}(4) = \frac{7}{9}$ where an eighth-moment ($n=4$) input $M_4(T) \ll T^{1+\epsilon}$ pushes the zero-density exponent strictly below both Ingham's $\frac{3}{2-\sigma}$ and Guth–Maynard's $\frac{30(1-\sigma)}{13}$ ($2 + \frac{1}{4} = \frac{9}{4} < \frac{30}{13}$).
 
