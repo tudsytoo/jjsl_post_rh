@@ -1,0 +1,185 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\GR}{\Gamma_{\R}}
+\newcommand{\dd}{\,d}
+\DeclareMathOperator{\sech}{sech}
+\title{The Untwisted Control and Centered Dual Integral\\for the Sixth-Moment Test}
+\author{}
+\date{November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct an untwisted control for the sixth-moment test in Kwan's reciprocity. The control has a large dual contribution even before arithmetic reweighting. Subtracting the matched control gives a formula in terms of the cubic spectral discrepancy and an explicit secondary term. A uniform archimedean estimate puts the leading term of the control beyond every band of width $T^{2/3-\delta}$.
+\end{abstract}
+
+\section{Matched admissible tests}
+
+Retain $\GR(s)=\pi^{-s/2}\Gamma(s/2)$, $L=T^\theta$ with $0<\theta<1$, and
+\[
+ G(\mu)=e^{(\mu-iT)^2/L^2}+e^{(\mu+iT)^2/L^2},\qquad
+ P_T(\mu)=T^{-8}\mu^2(\mu^2-1/4)^3 .
+\]
+Choose a fixed integer $N>2\eta$ for the strip $|\Re\mu|<2\eta$ of Kwan's Regularity 1.2. Define
+\begin{align*}
+ Q_{T,N}(\mu)&=T^{-2N}\prod_{j=1}^N\big((j+1/2)^2-\mu^2\big),\\
+ H_0(\mu)&=G(\mu)P_T(\mu)Q_{T,N}(\mu)
+ \frac{\GR(1+2\mu)\GR(1-2\mu)}
+ {\GR(1/2+\mu)^3\GR(1/2-\mu)^3},\\
+ H_1(\mu)&=H_0(\mu)\zeta(1+2\mu)\zeta(1-2\mu).
+\end{align*}
+The common real-axis weight is $W(r)=G(ir)P_T(ir)Q_{T,N}(ir)$. Write $Z(r)=|\zeta(1+2ir)|^2$ and $c=\zeta(2)$.
+
+The reflection identity reduces the numerator gamma pair in $H_0$ to $1/\cos(\pi\mu)$. Its poles at half integers in the strip are removed by $P_TQ_{T,N}$. The reciprocal gamma cubes and the multiplicity-three factor of $P_T$ give zeros of order at least five at $\pm1/2$. For $H_1$ the extra double pole at zero is canceled by $\mu^2$. Thus both tests are even, holomorphic in the prescribed strip, and satisfy the required decay, by the Gaussian factor and Stirling. The possible polar evaluations in Kwan's (1.13) vanish along $\alpha=i\varepsilon(1,2,-3)$ for both tests, by the fifth-order zeros. The common polynomial multiplier is nonnegative on the spectral axis and tends uniformly to $1$ on the Gaussian windows about $\pm T$, with a power saving there for each fixed $\theta<1$.
+
+Use Qi's measure $d\nu$ and polynomial $P_3$ defined by \cite[Corollary~1.4]{Qi},
+\[
+ \nu([0,r])=r^2 P_3(\log r)+O_\epsilon(r^{1+\epsilon}).
+\]
+Put $\rho_Q(r)=r(2P_3+P_3')(\log r)$ for $r>0$, and let $dE=d\nu-\rho_Q(r)\dd r$. The coefficient of $\log^3 r$ in $\rho_Q(r)/r$ is $8/(3\pi^2)$. We use $K_j,M_j,D_j$ for Kwan's coalesced spectral side, the sum of its eight main terms, and its dual integral with $H_j$. The main-term convention includes the diagonal (1.9), as in the proof in Section 6.8 of \cite{Kwan}. Write $D_{j,\le A}$ for the contribution from $|y|\le A$ of the dual line $s_0=1/2+iy$.
+
+The normalization checks and the eight-sign calculation in \cite{transform} give
+\begin{align*}
+ K_0&=\tfrac14\int_0^\infty W\dd\nu, &K_1&=\tfrac14\int_0^\infty W Z\dd\nu,\\
+ M_0&=\int_0^\infty W\rho_K\dd r, &M_1&=\int_0^\infty W Z\rho_K\dd r ,
+\end{align*}
+where
+\begin{align*}
+ \rho_K(r)&=\frac{r\tanh(\pi r)}{2\pi^2}
+      \left(\frac83 B(r)^3+16c_2B(r)+8c_3-\frac43\ell_r'''(0)\right),\\
+ \ell_r(u)&=\log\big(\GR(1/2+u+ir)\GR(1/2+u-ir)\big),\\
+ B(r)&=\ell_r'(0)+2\gamma,\qquad
+ \log(u\zeta(1+u))=\gamma u+c_2u^2+c_3u^3+O(u^4).
+\end{align*}
+In the control formula the completed zeta pair in the measure calculation is replaced by the gamma pair alone. On the continuous spectral side this restores $|\zeta(1+2ir)|^{-2}$, while on the cusp side it restores the ordinary harmonic weight, in both cases with factor $1/4$. These formulas use $d^W\mu=|\Gamma(\mu)|^{-2}d\mu/(4\pi i)$ as defined in Kwan's Regularity 1.2 and his inverse transform (3.13). We retain this definition throughout.
+
+Reciprocity gives $D_j=K_j-M_j$. For the control this yields the integrated main profile and its leading coefficient,
+\begin{align}
+ D_0&=\int_0^\infty W(r)\big(\tfrac14\rho_Q(r)-\rho_K(r)\big)\dd r
+       +O_{\theta,\epsilon}(T^{1+\epsilon}),\label{eq:control}\\
+ D_0&\sim -\frac{2\sqrt\pi}{3\pi^2}\,TL\log^3 T.\notag
+\end{align}
+In fact the bound for the primitive of $dE$ gives the error in \eqref{eq:control} by integration by parts against $W$, whose absolute derivative has bounded integral. The respective coefficients of $\log^3 r$ in $\rho_Q(r)/(4r)$ and $\rho_K(r)/r$ are $2/(3\pi^2)$ and $4/(3\pi^2)$. Their difference and the Gaussian mass give the leading term on taking $0<\epsilon<\theta$. The contribution on an unbounded dual range can be defined as the coalesced full dual term minus its bounded-range integral, with the full limit given by reciprocity.
+
+\section{Uniform estimate in a growing dual band}
+
+\begin{theorem}\label{thm:growing}
+For $j=0,1$, and $A\ge2$, the coalesced dual contributions obey
+\[
+ |D_{j,\le A}|\ll_\theta L\left(\log^2T+A^{3/2}\log^4(2+A)\right).
+\]
+Consequently the leading term of $D_0$ in \eqref{eq:control} persists on $|y|>T^{2/3}/\log T$, in particular beyond any band of width $T^{2/3-\delta}$ with fixed $0<\delta<2/3$.
+The centered combination $D_1-cD_0$ on $|y|\le(\log T)^{6-\delta}$ is $o(L\log^9 T)$ for every fixed $0<\delta<6$.
+\end{theorem}
+
+\begin{proof}
+It suffices to treat $|y|\ge1$, since the proof in \cite{transform} on a fixed compact band works for both tests after their polynomial multiplier is inserted. We track the gamma prefactor together with the two $y$-dependent Gauss factors in Kwan's (4.11). Set $a=1/4+iy/2$, $Y=1+|y|$, and write
+\[
+ A_y(v)=(\cosh v)^{1/2} F(a,a;1/2;-\sinh^2v)
+                     F(\bar a,\bar a;1/2;-\sinh^2v),
+\]
+where $F={}_2F_1$. Denote by $J_y=4\GR(1/2-iy)\GR(1/2+iy)^3$ the prefactor in (4.11). It satisfies $|J_y|\ll Y^{-1}e^{-\pi|y|}$. The change of variables $x=\sinh v$ writes the remaining archimedean kernel as $\int_0^\infty A_y(v)U_r(v)\dd v$, with
+\[
+ U_r(v)=(\cosh v)^{1/2}F(1/4+ir/2,1/4-ir/2;1/2;-\sinh^2v).
+\]
+
+Pfaff's identity \cite[(15.8.1)]{DLMF}, with $\vartheta=\arctan(\sinh v)$, gives the exact representation
+\[
+ A_y(v)=(\cosh v)^{1/2} S_y(\vartheta)^2,\qquad S_y(\vartheta)=U_y(i\vartheta).
+\]
+Indeed $\sin\vartheta=\tanh v$ and $\cos\vartheta=(\cosh v)^{-1}$. The principal $\vartheta$ maps $|\Im v|<\pi/2$ into $|\Re\vartheta|<\pi/2$. These identities hold on real $v$ by the elementary trigonometric formulas and extend analytically throughout the strip. By the Gauss equation,
+\[
+ S_y''=\left(y^2-\tfrac14\sec^2\vartheta\right)S_y,\qquad
+ S_y(0)=1,\quad S_y'(0)=0.
+\]
+
+We need uniform bounds on $S_y$ near the endpoints $\vartheta=\pm\pi/2$. First, on the imaginary axis the equation has the real oscillatory form
+\[
+ \frac{\dd^2}{\dd b^2}S_y(ib)+y^2 S_y(ib)=\tfrac14\sech^2 b\,S_y(ib).
+\]
+Volterra iteration with the sine kernel gives $|S_y(ib)|+Y^{-1}|S_y'(ib)|\ll1$, uniformly in $b$. On a horizontal line $\vartheta=x+ib$, use the $\sinh$ kernel of the equation with constant part $y^2$. After factoring out $e^{|y||x|}$ the same iteration bounds the normalized solution and first derivative by
+\[
+ \exp\!\left(\frac{C}{Y}\int_0^{|x|}
+              \frac{\dd s}{\cos^2s+\sinh^2 b}\right).
+\]
+The integral is $O(1+(\pi/2-|x|+|b|)^{-1})$ for $|b|\le1$, by comparison with $(\pi/2-s)^2+b^2$ at the endpoint. It is $O(1)$ for $|b|\ge1$. Thus away from disks of radius $c_0/Y$ about $\pm\pi/2$, for a fixed small $c_0>0$, we have
+\[
+ |S_y^{(j)}(\vartheta)|\ll_{c_0} Y^j e^{|y||\Re\vartheta|}\qquad(0\le j\le2).
+\]
+Here the case $j=2$ follows from the differential equation, since $|\sec^2\vartheta|\ll Y^2$ in this region.
+
+For the disk about $+\pi/2$, rescale by $z=Y(\pi/2-\vartheta)$ and set $u(z)=e^{-\pi|y|/2}S_y(\pi/2-z/Y)$. The equation is
+\[
+ u''+\frac{1}{4z^2}u=b_y(z)u,\qquad
+ b_y(z)=\frac{y^2}{Y^2}-\frac{1}{4Y^2\sin^2(z/Y)}+\frac{1}{4z^2}.
+\]
+On a fixed small complex disk, $b_y$ is holomorphic and uniformly bounded. Two solutions are $z^{1/2}w_1(z)$ and $z^{1/2}w_1(z)(\log z+h(z))$ with $w_1=1+O(z^2)$ and $h=O(z^2)$, uniformly here. For the first solution put $u=z^{1/2}w$ and iterate $(zw')'=zb_yw$ with $w(0)=1$. For the second, reduction of order integrates $1/(zw_1^2)$, whose singular part is $1/z$. The two solutions have Wronskian one. Matching $u,u'$ at the fixed point $z=c_0>0$ using the exterior estimates therefore gives bounded coefficients. In the right half of this disk and for $j\le2$ it follows that
+\[
+ |u^{(j)}(z)|\ll |z|^{1/2-j}(1+|\log|z||).
+\]
+Evenness handles the other endpoint.
+
+Write $\widetilde A_y=J_y A_y$ and $B_v=|\cosh v|$. Since $\vartheta'=\sech v$ and $|\sinh v|\ll 1+B_v$, the exterior estimates and the chain rule give
+\begin{align}
+ |\widetilde A_y(v)|&\ll Y^{-1}B_v^{1/2}e^{-2|y|(\pi/2-|\Re\vartheta|)},\notag\\
+ |\widetilde A_y''(v)|+|\tfrac14\sech^2 v\,\widetilde A_y(v)|
+    &\ll YB_v^{-3/2}e^{-2|y|(\pi/2-|\Re\vartheta|)}.\label{eq:Anormal}
+\end{align}
+in the region $B_v\ll Y$ away from the endpoint disks. At either endpoint, $B_v\gg Y$, $B_v\asymp e^{|\Re v|}$, and $|z|\asymp Y/B_v$. The derivatives of $\vartheta$ of orders one and two there are $O(B_v^{-1})$. The rescaled estimates therefore bound $\widetilde A_y$ and its first two derivatives by
+\[
+ O\!\left(B_v^{-1/2}(1+\log(B_v/Y))^2\right).
+\]
+A harmless constant inside this last logarithmic bound may be used on the boundary of the disks. This estimate has an integral $O(Y^{-1/2})$ on horizontal lines in the endpoint region.
+
+For large $r>0$, apply the outgoing solution from \cite{transform} for the potential $\tfrac14\sech^2 v$. Evenness gives the full-line integral divided by $2\psi_r(0)$, with $\psi_r(0)=1+O(1/r)$. On $\Im v=\eta_r=\pi/2-1/r$ the Volterra bound is $O(e^{-\pi r/2})$. The amplitude estimates justify the contour shift and two integrations by parts via $-\partial_v^2+\tfrac14\sech^2v$.
+
+To use the exponential in \eqref{eq:Anormal}, put $v=x+i\eta_r$ and $d=\cos\eta_r\asymp r^{-1}$. Integration of $\Re\vartheta'(v)$ along the line gives
+\[
+ |\Re\vartheta|=\arctan(|\sinh x|/d),\qquad
+ \pi/2-|\Re\vartheta|\gg d/B_v .
+\]
+Indeed $\Re\sech(x+i\eta_r)=d\cosh x/(\sinh^2 x+d^2)$ and $\vartheta(i\eta_r)$ is purely imaginary. In $|x|\le1$ the integrated bound in \eqref{eq:Anormal} is consequently at most a constant times
+\[
+ Y\int_0^1(x+d)^{-3/2}\exp\!\left(-\frac{cYd}{x+d}\right)\dd x
+ \ll Y(Yd)^{-1/2}.
+\]
+For $|x|\ge1$ use $B_v\asymp e^{|x|}$. The exterior-region integral is
+\[
+ O\big(Y\min(1,(Yd)^{-3/2})\big)=O\big(Y(Yd)^{-1/2}\big).
+\]
+The endpoint-region contribution is $O(Y^{-1/2})$. Hence the absolute integral of the differentiated amplitude on the shifted line is $O((Yr)^{1/2})$, which yields
+\[
+ \left|J_y\int_0^\infty A_y(v)U_r(v)\dd v\right|
+       \ll Y^{1/2} r^{-3/2}e^{-\pi r/2}.
+\]
+For $r$ bounded, the real-axis initial-value equation gives $U_r(v)=O(1+v)$ uniformly on $v\ge0$, by the Volterra equation with $\sech^2v$. The same amplitude bounds give an absolute integral $O(Y^{-1/2}(1+\log Y))$ after multiplication by $1+v$, which suffices in this range.
+
+For large $r$ the remaining gamma weight from (4.11), the test and $d^W\mu$ is $O(r^{3/2}e^{\pi r/2})$ times $W(r)$ for $H_0$, or times $W(r)Z(r)$ for $H_1$. Near zero, all these spectral densities are bounded after the cancellations already noted. Hence $(\mathcal F_0 H_j)(1/2+iy)\ll_\theta Y^{1/2} L$ for $|y|\ge1$. Here $\int WZ\ll_\theta L$ follows from the short mean square on $\Re s=1$ and the Gaussian cutoff used in \cite{transform}. On the coalesced dual line the product of zeta factors has absolute value $|\zeta(1/2+iy)|^4$. Ingham's classical fourth moment then bounds the dual contribution from $1\le |y|\le A$ by $O_\theta(LA^{3/2}\log^4(2+A))$. Combining with the compact estimate proves the theorem.
+\end{proof}
+
+\section{Subtracting the control}
+
+For $1/2<\theta<1$ define $D_{\rm c}=D_1-cD_0$. Linearity of the two identities gives
+\begin{equation}\label{eq:centered}
+ D_{\rm c}=
+ \frac14\int_0^\infty W(r)(Z(r)-c)\dd E(r)
+ +\frac{\pi}{2}\int_0^\infty W(r)
+       \frac{\rho_K(r)-\tfrac14\rho_Q(r)}{r}\coth(2\pi r)\dd r
+ +O_{\theta,A}(T^{-A})
+\end{equation}
+for every $A>0$. To see the error bound, write $d\nu=dE+\rho_Q\dd r$ in $K_1-cK_0$ and subtract $M_1-cM_0$. For either smooth density, the Gaussian formula in \cite[Theorem~2]{low} replaces $Z-c$ in the resulting smooth integral by $-(\pi/2r)\coth(2\pi r)$. Its hypotheses are obtained by Taylor approximating the density on the window about $T$ to a sufficiently high fixed degree, keeping the factor $r^2$ in $W$ so the analytic approximation has a double zero at zero. The density derivatives are $O_j(T^{1-j}\log^3 T)$ there, by Stirling for $\rho_K$ and direct differentiation for $\rho_Q$. The reflected Gaussian and the positive-axis truncation introduce only arbitrary power errors after the double zero is retained. Polynomial growth away from the window justifies the weighted tail estimates.
+
+The explicit integral in \eqref{eq:centered} is of order $L\log^3T$, with leading coefficient $1/(3\sqrt\pi)$. For each $0<\eta'<\theta-1/2$, the discrepancy integral in \eqref{eq:centered} can, up to $o(L)$, be restricted to the logarithmic twists $|\log(n/m)|>T^{-1/2-\eta'}$ of the smooth Dirichlet cutoff in \cite{low}. Indeed on this window the smooth cutoff approximates $Z$ to arbitrary power accuracy, the diagonal coefficient is $c+O(T^{-2})$, and the integration-by-parts estimate in that supplement discards the low nonzero twists against $dE$ with error $o(L)$. The additional fixed-degree multiplier in $W$ has the same derivative and tail bounds. The main profile of order $TL\log^3 T$ has therefore been removed from the centered identity. Its contribution at the sixth-moment scale depends on the higher-frequency discrepancy integral. Isolating the continuous sixth moment also requires control of the companion Maass term.
+
+\begin{thebibliography}{9}
+\bibitem{transform} \emph{The sixth-moment test in Kwan's reciprocity: A compact dual estimate and the central main terms}, companion manuscript, November 2026.
+\bibitem{low} \emph{Low logarithmic twists in the sixth-moment test}, companion manuscript, November 2026.
+\bibitem{Kwan} C.-H.~Kwan, \emph{Spectral moment formulae for $\mathrm{GL}(3)\times\mathrm{GL}(2)$ $L$-functions II: The Eisenstein case}, J. Inst. Math. Jussieu \textbf{25} (2026), 2265--2312.
+\bibitem{Qi} Z.~Qi, \emph{Proof of the strong Ivi\'c conjecture for the cubic moment of Maass-form $L$-functions}, Int. Math. Res. Not. IMRN (2023), 19205--19236.
+\bibitem{DLMF} \emph{NIST Digital Library of Mathematical Functions}, Chapter 15, \url{https://dlmf.nist.gov/15.8}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "decimal_precision": 80,
+  "results": [
+    {
+      "degree": 3,
+      "even_scale": 100000,
+      "exp_xi_times_product_of_middle_drifts": "1.000020000595852959029656912766616498414764972358594189"
+    },
+    {
+      "degree": 3,
+      "even_scale": 1000000,
+      "exp_xi_times_product_of_middle_drifts": "1.000002000005958352958402963287867766573365605823637636"
+    },
+    {
+      "degree": 4,
+      "even_scale": 100000,
+      "exp_xi_times_product_of_middle_drifts": "1.000000000141664166769107991814518199398256221382732618"
+    },
+    {
+      "degree": 4,
+      "even_scale": 1000000,
+      "exp_xi_times_product_of_middle_drifts": "1.000000000001416664166676911079916814523694913446968538"
+    },
+    {
+      "degree": 5,
+      "even_scale": 100000,
+      "exp_xi_times_product_of_middle_drifts": "0.9999999996666920400133857533345293305446011567414456908"
+    },
+    {
+      "degree": 5,
+      "even_scale": 1000000,
+      "exp_xi_times_product_of_middle_drifts": "0.9999999999966666920415013288575983340914479167355811242"
+    },
+    {
+      "degree": 6,
+      "even_scale": 100000,
+      "exp_xi_times_product_of_middle_drifts": "0.9999999990667626576253275920343663066169099780992220409"
+    },
+    {
+      "degree": 6,
+      "even_scale": 1000000,
+      "exp_xi_times_product_of_middle_drifts": "0.9999999999906667626657624545266970264376658614787205795"
+    },
+    {
+      "degree": 7,
+      "even_scale": 100000,
+      "exp_xi_times_product_of_middle_drifts": "0.9999999980002666343719960087360732943577822287882528784"
+    },
+    {
+      "degree": 7,
+      "even_scale": 1000000,
+      "exp_xi_times_product_of_middle_drifts": "0.9999999999800002666634368399647017998694730962474548363"
+    },
+    {
+      "degree": 8,
+      "even_scale": 100000,
+      "exp_xi_times_product_of_middle_drifts": "0.9999999963339332452145499373006752023440847478592901447"
+    },
+    {
+      "degree": 8,
+      "even_scale": 1000000,
+      "exp_xi_times_product_of_middle_drifts": "0.9999999999633339333245202655179369998940804460619326165"
+    }
+  ]
+}

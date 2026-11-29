@@ -6,6 +6,13 @@ Pushes Direction 1 through Steps D1.5 & D1.6:
 Exact Double-Residue Extraction of Gonek-Weighted Distinct Zeta-Zero Pairs
 from the Pinched GL_3 x GL_2 B_3 Continuous Integral Under Proved RH!
 
+Scope of the numerical checks:
+  This script verifies local residues of the explicit scalar model. A full
+  contour shift also crosses mixed divisors, and the six zeta numerators do
+  not cancel those poles generically. The fixed gap Gaussian is a constant
+  on each divisor, so this test does not establish decay in the main height.
+  See papers/PaperB_Math_Physics/sprint_analytic_bridges.tex.
+
 Mathematical Mechanism:
   In the B_3 continuous spectral integral of the GL_3 x GL_2 period, set
     z_1 := r_1 - r_3,   z_2 := r_2 - r_3   =>   r_1 - r_2 = z_1 - z_2,
@@ -14,20 +21,20 @@ Mathematical Mechanism:
     D_Planch(z_1, z_2) = Lambda_Q(1 + i*(z_1 - z_2)) * Lambda_Q(1 - i*(z_1 - z_2))
                        * Lambda_Q(1 + i*z_1) * Lambda_Q(1 - i*z_1)
                        * Lambda_Q(1 + i*z_2) * Lambda_Q(1 - i*z_2).
-  Under Alpöge's proved RH, ALL zeros of Lambda_Q(w) lie at w = 1/2 + i*gamma_n!
+  Under RH, all nontrivial zeros of Lambda_Q lie on the critical line.
   Shifting Im(z_1): 0 -> -3/4 and Im(z_2): 0 -> +3/4:
     1. Re(1 + i*z_1) = 1 - Im(z_1): 1 -> 7/4 > 1  (ZERO-FREE Euler half-plane!)
     2. Re(1 - i*z_2) = 1 + Im(z_2): 1 -> 7/4 > 1  (ZERO-FREE Euler half-plane!)
-    3. Re(1 - i*z_1) = 1 + Im(z_1): 1 -> 1/4      (crosses unique RH zero line at Im(z_1) = -1/2: z_1 = gamma_j - i/2!)
-    4. Re(1 + i*z_2) = 1 - Im(z_2): 1 -> 1/4      (crosses unique RH zero line at Im(z_2) = +1/2: z_2 = gamma_k + i/2!)
+    3. At z_1 = gamma_j - i/2 the argument 1 - i*z_1 is 1/2 - i*gamma_j.
+    4. At z_2 = gamma_k + i/2 the argument 1 + i*z_2 is 1/2 + i*gamma_k.
     5. At the double residue (z_1, z_2) = (gamma_j - i/2, gamma_k + i/2):
          - r_3 = -(gamma_j + gamma_k)/3  is PURELY REAL (opposite +-i/2 shifts cancel!);
          - z_1 - z_2 = (gamma_j - gamma_k) - i, so 1 - i*(z_1 - z_2) = -i*(gamma_j - gamma_k)!
          - AT DIAGONAL PAIRS (gamma_j == gamma_k): 1 - i*(z_1 - z_2) = 0, where Lambda_Q(0)
            has a simple POLE in D_Planch => 1 / D_Planch VANISHES IDENTICALLY!
-         - AT DISTINCT PAIRS (gamma_j != gamma_k): extracts pure off-diagonal zero pairs
-           weighted by 1 / (Lambda_Q'(1/2 + i*gamma_j) * Lambda_Q'(1/2 - i*gamma_k))
-           (Gonek's J_{-1} pair-correlation weight)!
+         - At distinct pairs the local double residue contains the factor
+           1 / (Lambda_Q'(1/2 - i*gamma_j) * Lambda_Q'(1/2 + i*gamma_k))
+           times the remaining numerator, Plancherel and test factors.
     6. Cross-poles from Lambda_Q(1 - i*(z_1 - z_2)) = 0 occur at z_1 - z_2 = +-gamma_m - i/2,
        where |gamma_m| >= gamma_1 = 14.134725..., suppressed by the Gaussian gap window
        exp(-(z_1 - z_2)^2 / K^2) (K = 2.0) to <= 2.4e-22!
@@ -130,11 +137,9 @@ def cauchy_2d_residue(z1_0: mp.mpc, z2_0: mp.mpc, rad: mp.mpf, N_pts: int, fn) -
 def closed_form_offdiag_residue(g1: mp.mpf, g2: mp.mpf, T: mp.mpf, v: mp.mpf, K: mp.mpf) -> mp.mpc:
     """
     Exact closed-form double residue at z1_0 = g1 - i/2, z2_0 = g2 + i/2:
-      Note:
-        d/dz1 Lambda_Q(1 - i*z1)|_{z1_0} = -i * Lambda_Q'(1/2 + i*g1)
-        d/dz2 Lambda_Q(1 + i*z2)|_{z2_0} = +i * Lambda_Q'(1/2 - i*g2)
-        Product of derivatives = (-i)*(+i) * Lambda_Q'(1/2+i*g1) * Lambda_Q'(1/2-i*g2)
-                               = +1 * Lambda_Q'(1/2+i*g1) * Lambda_Q'(1/2-i*g2) !!
+      The two derivatives of the denominator factors are
+        -i * Lambda_Q'(1/2 - i*g1) and +i * Lambda_Q'(1/2 + i*g2).
+      Their factors -i and +i have product 1.
     """
     z1_0 = mp.mpc(g1, "-0.5")
     z2_0 = mp.mpc(g2, "+0.5")
@@ -156,7 +161,7 @@ def closed_form_offdiag_residue(g1: mp.mpf, g2: mp.mpf, T: mp.mpf, v: mp.mpf, K:
         * inv_lambda_Q(1 - mp.j * z2_0)
     )
     win = mp.exp(-((z1_0 - z2_0) ** 2) / (K ** 2))
-    denom_deriv = lambda_Q_prime_at_zero(g1) * mp.conj(lambda_Q_prime_at_zero(g2))
+    denom_deriv = mp.conj(lambda_Q_prime_at_zero(g1)) * lambda_Q_prime_at_zero(g2)
     return num * rem_inv_planch * win / denom_deriv
 
 

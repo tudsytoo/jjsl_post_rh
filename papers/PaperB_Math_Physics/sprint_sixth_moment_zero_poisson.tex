@@ -1,0 +1,164 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\dd}{\,d}
+\newcommand{\asy}{\mathfrak a_3}
+\title{Fourth-Moment Calibration and the Negative Zero-Poisson Term}
+\author{}
+\date{November 2026}
+\begin{document}
+\maketitle
+
+Let $X=T$, $L=T^\theta$, and retain the Gaussian $W$, balanced Hecke weight $B_d(r)$, and approximate-functional-equation weights $V_1,V_2$ of \cite{joint}. All trace terms below use the ordinary zeta-moment normalization, namely $\pi/2$ times the combined harmonic spectral normalization. We use $\theta>1/2$ when discarding the positive Kuznetsov sign at zero Poisson frequency. The errors below are uniform when $T$ ranges over a dyadic interval.
+
+\section{Fourth-moment calibration}
+
+Apply the same symmetric-square projection to Qi's combined \emph{quadratic} spectral moment, using the continuous term $|\zeta(1/2+ir)|^4/|\zeta(1+2ir)|^2$. The proof of \cite{separation} applies with the quadratic moment in place of the cubic moment. In particular the aggregate projection error is $O(LT^{-1}\log^3 T)$, by the positive quadratic bound $O(TL\log T)$ (also obtained from Qi's quadratic formula at index one). The balanced projector and the weight $B_d$ are identical.
+
+The quadratic approximate functional equation contributes a factor $2$, and its two Kuznetsov indices are $(d^2,n)$. The diagonal is therefore
+\[
+ \frac1\pi\int_0^\infty W(r)r\tanh(\pi r)
+       \sum_d B_d(r)\frac{\tau(d^2)V_2(d^2;r)}d\,\dd r .
+\]
+The divisor Vorono\"i zero term uses the same formula with $V_2(d^2;r)$ replaced by
+\[
+ \gamma+\left.\partial_s\log\gamma(s,r)\right|_{s=1/2}-\log d,
+\]
+as in the calculation in \cite{joint} with first index $d^2$. Both have leading weight $\log(T/d)$ after $B_d$ is replaced by $(\pi/r)\mathbf 1_{d\le T}$. The smooth transition and the bounded difference between $\log(r/(2\pi))$ and $\log T$ cost $O(L\log^3 T)$, by the same dyadic argument with $\tau(d^2)\le d_3(d)$.
+
+The Dirichlet series of $\tau(d^2)$ is $\zeta(s)^3/\zeta(2s)$, by the prime factor $\sum_{j\ge0}(2j+1)p^{-js}=(1+p^{-s})/(1-p^{-s})^2$. Consequently each term has coefficient
+\[
+ \frac{1}{\zeta(2)}\int_0^1\frac{v^2}{2}(1-v)\dd v
+   =\frac{1}{24\zeta(2)}
+\]
+at scale $\sqrt\pi L\log^4 T$. Together the terms give $1/(2\pi^2)$ at that scale, in agreement with Ingham's fourth-moment coefficient \cite{Ivic}. On windows $L=T^\theta$ with $\theta>2/3$, the classical global fourth-moment error $O(T^{2/3+\epsilon})$ also verifies this calibration locally by partial summation. This check concerns the balanced projection, the Kuznetsov measure, and the divisor zero mode combined.
+
+\section{Collapsing the negative zero-Poisson term}
+
+Return to the cubic moment. In the notation of \cite{joint}, put $h=gc$, where $g\mid d^2$ is the Hecke divisor, $c$ the Kloosterman modulus, and $m=gu$ the first approximate-functional-equation index. Zero Poisson frequency in $u$ requires $c\mid d^2/g$, equivalently $h\mid d^2$. On this sector the original Kloosterman sum is $r_c(n)$, independently of $u$ and of the sign. Poisson at zero replaces the sum in $u$ by an integral, with $\dd u=\dd m/g$. The divisor Vorono\"i formula can be reversed on this integral. Its zero frequency must then be subtracted. In the original divisor sum, the common modulus factor is $1/(gc)=1/h$, and
+\[
+ \frac1h\sum_{c\mid h}r_c(n)=\mathbf1_{h\mid n}.
+\]
+In the subtracted divisor zero term the factor is instead $\varphi_{\rm E}(c)/(hc)$, with $\varphi_{\rm E}$ Euler's totient. Define
+\[
+ A(h)=\sum_{c\mid h}\frac{\varphi_{\rm E}(c)}{c},\qquad
+ J(h)=\sum_{c\mid h}\frac{\varphi_{\rm E}(c)}c\log(h/c^2).
+\]
+After writing $n=ha$ in both the discrete term and the continuous subtraction, the archimedean argument is the same, namely $-d^2ma/h$. The continuous divisor density is $A(h)(\log a+2\gamma)+J(h)$. In particular, if $p^k\Vert h$, its contribution to $J(h)$ is
+\[
+ \frac{k\log p}{p}\prod_{\substack{q^j\Vert h\\q\ne p}}(1+j(1-1/q)).
+\]
+This follows by summing $(k-2i)\log p$ against $1$ for $i=0$ and $1-1/p$ for $1\le i\le k$.
+
+For an explicit archimedean expression set
+\[
+ \mathcal U_r(y)=\int_0^\infty B_{ir}(-x)V_1(yx;r)x^{-1/2}\dd x .
+\]
+The change of variables $x=d^2ma/h$ gives a common factor $1/(da)$ after the square roots from $m,n$ are included. Thus the negative Kuznetsov sign, zero Poisson frequency, and nonzero divisor Vorono\"i index contribute exactly
+\begin{align}
+ \mathcal P_-={}&\frac2\pi\int_0^\infty W(r) r\tanh(\pi r)
+       \sum_d \frac{B_d(r)}{d}\sum_{h\mid d^2}
+       \bigg[
+       \sum_{a\ge1}\frac{\tau(ha)}{a}V_2(ha;r)\mathcal U_r(h/(d^2a))\notag\\
+ &\hspace{23mm}-\int_0^\infty
+       \big(A(h)(\log a+2\gamma)+J(h)\big)V_2(ha;r)
+           \mathcal U_r(h/(d^2a))\,\frac{\dd a}{a}\bigg]\dd r . \label{eq:exact}
+\end{align}
+One may do the reversal first with smooth finite dyadic partitions in $m,n$. For each block the Poisson and Vorono\"i integrals converge, and the operations commute by smoothness. After the reversal the two terms on the right can be completed separately by the estimates below. Equivalently, the completion defines the untruncated sector. The overall factor uses the factor $4$ in the product of the two approximate functional equations and the positive-ordinate Kuznetsov measure.
+
+Indeed, for $x>0$, Qi's kernel is $B_{ir}(-x)=4\cosh(\pi r)K_{2ir}(4\pi\sqrt x)$ \cite[(2.1)]{Qi}. Its Mellin transform at $s$ is
+\[
+ 2\cosh(\pi r)(2\pi)^{-2s}\Gamma(s+ir)\Gamma(s-ir).
+\]
+It equals one at $s=1/2$. Insert the inverse Mellin formula for $V_1$ in $\mathcal U_r$. On either fixed line $0<|\Re v|<1/4$, with $s=1/2-v$, the transform is $(r/(2\pi))^{-2v}(1+O(r^{-2}(1+|v|)^C))$ for $|\Im v|\le r^{1/10}$. This follows from paired Stirling expansions. The Gaussian $e^{v^2}$ handles the tails, using the polynomial bound after the exponential part of Stirling is taken into account. By moving the error to the positive or negative line, with its residue zero at $v=0$, and applying the usual $V_1$ cutoff estimate, we obtain
+\[
+ \mathcal U_r(h/(d^2a))
+   =\mathbf1_{a\ge Th/d^2}
+       +O_\epsilon\!\left(\min((ad^2/(Th))^\epsilon,(Th/(ad^2))^\epsilon)\right).
+\]
+The constant in the cutoff can be moved to one at an error of this form, since $r\asymp T$ and the $\delta(v,r)$ factor in $V_1$ supplies $r/(2\pi)$ to the power $v$. All three formulas are used on the real Gaussian window. The holomorphic test modification of \cite{joint} preserves the completed spectral integrals, and the Gaussian makes the rest negligible.
+
+\section{Evaluation of the leading term}
+
+\begin{theorem}
+For $1/2<\theta<1$ the term in \eqref{eq:exact} satisfies
+\[
+ \mathcal P_-=\frac{\sqrt\pi L\,\asy}{387072}(\log T)^9
+                +O_\theta(L\log^8 T).
+\]
+Together with the two terms in \cite{joint}, the coefficient is $14317/14336$ of the conjectural local sixth-moment coefficient.
+\end{theorem}
+
+\begin{proof}
+Replace $B_d$ by $(\pi/r)\mathbf 1_{d\le T}$, $\mathcal U_r$ by the cutoff just given, and $V_2(ha;r)$ by $\tfrac12\log^+(T^2/(ha))$. The transition errors cost one logarithm. More explicitly, $\sum_{h\mid d^2}A(h)$ and $\sum_{h\mid d^2}\tau(h)$ are bounded by $d_6(d)$. The discrete $a$-measure is bounded using $\tau(ha)\le\tau(h)\tau(a)$, and the continuous one by its linear density. On a dyadic shell in $d$ the $d$-sum costs $\log^5 T$ and the $a$-sum with its logarithmic weight costs $\log^3 T$. In the $a$ cutoff error the dyadic shells carry geometric decay away from the threshold, and the divisor measure on each shell costs at most one logarithm. The continuous measure has the same shell bound, with $|\log a|$ at most $O(\log T)$ on the main region $T^{-1}\le a\le T^2$ and geometric tails after the cutoff errors. The replacement of $V_2$ costs one logarithm through its bounded error on the main range and decay above it. Here $J(h)$ is lower order by the extra $1/p$ in its local expression: summing over the marked prime against $d^{-1}$ gains an absolutely convergent factor $\sum_p(\log p)/p^2$, leaving $O(\log^6T)$ for the $d,h$ sum and two logarithms for the $a$ length and $V_2$. These arguments also permit completion of the dyadic partitions, including below $a=1$ in the continuous subtraction. The prefactor $2/\pi$, the plateau $\pi/r$, and the factor $1/2$ in $V_2$ give net factor one.
+
+For the discrete piece the weight on $(d,h,a)$ is $\tau(ha)/(da)$ with $h\mid d^2$. Removing the first-degree prime terms gives
+\[
+ \zeta(1+s)\zeta(1+s+v)^2\zeta(1+s+2v)^3\zeta(1+w)^2
+\]
+from the Dirichlet series in $(d,h,a)$, multiplied by an absolutely convergent residual product of value $\asy$ at the origin. The verification is the prime-factor calculation of \cite{joint} with $h$ complementary to $g$ in $d^2$. For the smooth term, the $(d,h)$ series of $A(h)/d$ extracts the same first six factors. Its residual mass is again $\asy$: with $x=1/p$ its unstripped local mass is
+\[
+ \sum_{k\ge0}x^k\sum_{j=0}^{2k}(1+j(1-x))
+   =\frac{1+4x+x^2}{(1-x)^2}.
+\]
+The discarded coefficients and their first logarithmic moments are absolutely summable, by cancellation of all first-degree terms after the zeta factors are extracted. Thus the logarithmic volume argument of \cite{joint} gives both integrals with $O(L\log^8 T)$ errors. For the signed continuous variable this argument uses ordinary integration on the fixed logarithmic box and cutoffs on linear inequalities. Its signed density is $z\dd z$ on both sides of $z=0$, where $z=\log a/\log T$. The discrete integral uses the same density on $z\ge0$. The two contributions for $z\ge0$ therefore cancel at leading order.
+
+Let $u,b,c\ge0$ have densities $1,b,c^2/2$, respectively, from the six factors. Then the logarithms of $d,h$ in units of $\log T$ are $D=u+b+c$ and $H=b+2c$. For $z<0$ the constraint from the first cutoff is $z\ge 1+H-2D=-(2u+b-1)$, and the second constraint is automatic since $H\le 2D\le2$. The remaining volume is
+\[
+ \int_0^1\int_{(1-b)/2}^{1-b}\int_0^{1-u-b}
+ \frac{bc^2}{2}
+ \left((2-b-2c)\frac{(2u+b-1)^2}{2}
+       +\frac{(2u+b-1)^3}{3}\right)\dd c\,\dd u\,\dd b
+ =\frac1{387072}.
+\]
+This integral comes from $-\int_{-(2u+b-1)}^0 z(2-H-z)\dd z$. Multiplying by the common Gaussian mass and $\asy$ proves the theorem.
+\end{proof}
+
+\section{The upper-bound target and the October 2026 benchmark}
+
+Let $\mathcal E(T,L)$ denote the remaining nonzero divisor Vorono\"i contribution, with zero Poisson frequency removed. For $\theta>1/2$, the positive zero-Poisson sector is negligible by the localization in \cite{joint}. In the same normalization the conjectural coefficient of $\mathcal E(T,L)$ is therefore
+\[
+ \asy\left(\frac{42}{9!}-\frac{13997}{123863040}-\frac1{387072}\right)
+    =\asy\,\frac{19}{123863040}.
+\]
+This coefficient is a prediction for the remaining sum. The estimates here concern the explicitly evaluated terms.
+
+De Faveri and Pandey prove $M_6(T)\ll_\epsilon T^{37/30+\epsilon}$ via large-value estimates for short second moments and perturbed square-root phases \cite{FP}. Their bound implies a benchmark for the \emph{averaged} remaining sum: with centers $t\in[T,2T]$ and a fixed width $L=T^\theta$, one has
+\[
+ \int_T^{2T} |\mathcal E(t,L)|\,\dd t\ll_\epsilon L T^{37/30+\epsilon}.
+\]
+Positivity of the local moment and the uniform $O(L\log^9T)$ estimate for the computed terms reduce this to integrating the Gaussian weights against the known global bound. Conversely, saving a fixed power of $T$ in the averaged signed remainder strictly improves the global exponent. Indeed $\int_T^{2T}W_t(r)\dd t\gg L$ on $[T,2T]$. A pointwise estimate $O_\epsilon(LT^{7/30-\delta+\epsilon})$ also suffices.
+
+The same change to $h=gc$ gives a common kernel for the remaining terms. For Kuznetsov sign $\sigma\in\{1,-1\}$, Poisson index $k\ne0$, and a new signed Vorono\"i index $\ell\ne0$, the finite coefficient is
+\[
+ {\cal A}_{d,h}^{\sigma}(k,\ell)=
+ \sum_{\substack{g\mid(d^2,h)\\g^2\mid\ell}}
+   g\,\tau(|\ell|/g^2)\,
+   {\cal R}_{d^2/g,h/g}(k,-\sigma\ell/g^2),
+\]
+where $\mathcal R$ is the congruence sum in \cite{joint}. Opening $S(\kappa,\sigma n;c)$ with the phase $\kappa a+\sigma n\bar a$ gives the phase $-\sigma\ell_{\rm old}a/c$ after Vorono\"i. The Poisson phase is $-ku/c=-km/h$, and the new index $\ell=g^2\ell_{\rm old}$ makes the divisor Bessel argument $\ell n/h^2$. The Jacobian and modulus factors give $1/(gc^2)=g/h^2$. Consequently the two Bessel functions have arguments $\sigma d^2mn/h^2$ and $\ell n/h^2$, and all the dependence on $g$ is in $\mathcal A$. Use common smooth partitions in $m,n$.
+
+If $(d,h)=1$ the coefficient simplifies to
+\[
+ {\cal A}_{d,h}^{\sigma}(k,\ell)
+  =\mathbf1_{(k,h)=1}\tau(|\ell|)
+         e(-\sigma\ell k\overline{d^2}/h).
+\]
+In a block $m\asymp M$, $n\asymp N$, the oscillating Vorono\"i sign has $\ell>0$. With $p=mn$ fixed, integration in $m$ involves the phases $-km/h\pm 2\sqrt{\ell p/m}/h$ in $e(\cdot)$. If $\ell N/h^2$ is large, a stationary point requires $|k|M\asymp\sqrt{\ell N}$ and the sign opposite to $k$. At $m=(\ell p/k^2)^{1/3}$ its value is $-3\operatorname{sgn}(k)(|k|\ell p)^{1/3}/h$. This is the Fourier--Hankel cubic-root phase of \cite[Lemma~4.1]{Qi}, here with an explicit modular phase already in the coprime sector. Applying the square-root estimate of de Faveri and Pandey would require a transfer accounting for this second stationary phase, the modular coefficient and the remaining summations. No stronger upper bound follows from the calculations above.
+
+Finite Fourier orthogonality tests one approach to the modular phase. For sequences supported in intervals of lengths $K,J$, respectively, and $(\lambda,h)=1$, it gives
+\[
+ \left|\sum_{k,\ell}a_k b_\ell e(\lambda k\ell/h)\right|
+ \le \sqrt{h(1+K/h)(1+J/h)}\,\|a\|_2\|b\|_2 .
+\]
+To prove this, fold each sequence modulo $h$, apply the norm $\sqrt h$ of the Fourier matrix, and use Cauchy--Schwarz on each residue class. The unit condition in the coprime coefficient can be absorbed into $a_k$. At fixed $m,n$ both the Poisson phase and divisor Bessel weight separate in $k$ and $\ell$, so the bound applies there. In the negative Kuznetsov sign with $|\ell|N/h^2\ll1$, nonstationarity in $m$ at fixed $p$ restricts $K\ll (h/M)T^\epsilon$. The small-argument divisor kernel and its scaled derivatives have at most logarithmic growth. The available length in $\ell$ is $J\ll h^2/N$. Since the negative Kuznetsov sign has $h\asymp d\sqrt{MN}/T$, the product $KJ$ is at most $h(d^2/T^2)T^\epsilon$. With $d\le T^{1+\epsilon}$ by the balanced weight's decay, finite Fourier orthogonality gives no uniform power saving in this range. A bound beyond the current benchmark still requires cancellation across the moduli or a joint estimate of the archimedean and modular phases.
+
+\begin{thebibliography}{9}
+\bibitem{joint} \emph{The diagonal and Vorono\"i zero frequency of the balanced sixth-moment projection}, companion manuscript.
+\bibitem{separation} \emph{Separating the sixth moment and localizing the twisted cubic kernel}, companion manuscript.
+\bibitem{Qi} Z.~Qi, \emph{Proof of the strong Ivi\'c conjecture for the cubic moment of Maass-form $L$-functions}, IMRN (2023), 19205--19236.
+\bibitem{Ivic} A.~Ivi\'c, \emph{On the error term for the fourth moment of the Riemann zeta-function}, J. London Math. Soc. \textbf{60} (1999), 21--32.
+\bibitem{FP} A.~de Faveri and M.~Pandey, \emph{The sixth moment of the Riemann zeta function}, \url{https://arxiv.org/abs/2610.01035}, October 2026.
+\end{thebibliography}
+\end{document}

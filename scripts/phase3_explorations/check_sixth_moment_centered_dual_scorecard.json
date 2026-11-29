@@ -1,0 +1,37 @@
+{
+  "digits": 60,
+  "checks": [
+    {
+      "dual_ordinate": 1,
+      "real_coordinate": "0.2",
+      "strip_distance": "0.05",
+      "pfaff_error": "4.9955e-61",
+      "ode_error": "4.5203e-62",
+      "angle_error": "2.3439e-61"
+    },
+    {
+      "dual_ordinate": 8,
+      "real_coordinate": "1.0",
+      "strip_distance": "0.05",
+      "pfaff_error": "4.2931e-61",
+      "ode_error": "1.1146e-61",
+      "angle_error": "0.0"
+    },
+    {
+      "dual_ordinate": 40,
+      "real_coordinate": "5.0",
+      "strip_distance": "0.03",
+      "pfaff_error": "4.9462e-58",
+      "ode_error": "2.4816e-58",
+      "angle_error": "0.0"
+    },
+    {
+      "dual_ordinate": 90,
+      "real_coordinate": "0.25",
+      "strip_distance": "0.01",
+      "pfaff_error": "1.3638e-59",
+      "ode_error": "4.2634e-60",
+      "angle_error": "0.0"
+    }
+  ]
+}
