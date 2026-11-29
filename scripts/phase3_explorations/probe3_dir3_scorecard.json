@@ -1,0 +1,76 @@
+{
+  "status": "COMPLETE",
+  "l_deg": 25,
+  "u2_heisenberg_sweep": [
+    {
+      "tau": 0.5,
+      "M": 5,
+      "n_shell_vectors": 48,
+      "min_positive_D": 5,
+      "theta_min_times_l": 5.0,
+      "collinear_diag_term": 4.8,
+      "noncollinear_offdiag_term": -4.800000000000001,
+      "ratio_offdiag_to_diag": -1.0000000000000002
+    },
+    {
+      "tau": 0.75,
+      "M": 11,
+      "n_shell_vectors": 96,
+      "min_positive_D": 4,
+      "theta_min_times_l": 2.272727272727273,
+      "collinear_diag_term": 4.0,
+      "noncollinear_offdiag_term": -3.9999999999999987,
+      "ratio_offdiag_to_diag": -0.9999999999999997
+    },
+    {
+      "tau": 0.95,
+      "M": 21,
+      "n_shell_vectors": 256,
+      "min_positive_D": 5,
+      "theta_min_times_l": 1.1904761904761905,
+      "collinear_diag_term": 4.0,
+      "noncollinear_offdiag_term": -3.999999999999998,
+      "ratio_offdiag_to_diag": -0.9999999999999994
+    },
+    {
+      "tau": 1.05,
+      "M": 29,
+      "n_shell_vectors": 240,
+      "min_positive_D": 8,
+      "theta_min_times_l": 0.8620689655172413,
+      "collinear_diag_term": 4.8,
+      "noncollinear_offdiag_term": -4.799999999999973,
+      "ratio_offdiag_to_diag": -0.9999999999999944
+    },
+    {
+      "tau": 1.25,
+      "M": 56,
+      "n_shell_vectors": 192,
+      "min_positive_D": 32,
+      "theta_min_times_l": 0.44642857142857145,
+      "collinear_diag_term": 4.0,
+      "noncollinear_offdiag_term": -3.9999999999999765,
+      "ratio_offdiag_to_diag": -0.9999999999999941
+    }
+  ],
+  "un_harmonic_dimensions": [
+    {
+      "U_n": 2,
+      "T": 100,
+      "dim_harmonic_CP_n_minus_1": 201,
+      "T_power": 1
+    },
+    {
+      "U_n": 3,
+      "T": 100,
+      "dim_harmonic_CP_n_minus_1": 1030301,
+      "T_power": 3
+    },
+    {
+      "U_n": 4,
+      "T": 100,
+      "dim_harmonic_CP_n_minus_1": 1795386201,
+      "T_power": 5
+    }
+  ]
+}

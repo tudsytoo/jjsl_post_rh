@@ -93,6 +93,44 @@ theorem harish_chandra_weyl_jacobian_cancel (a h2 : ℝ) :
     Real.exp (-h2) * (a * Real.exp h2) = a := by
   rw [mul_left_comm, ← Real.exp_add, neg_add_cancel, Real.exp_zero, mul_one]
 
+/-- Direction 1 (Theorem D1.1a — Exact Spectral Pinch Lower Bound):
+For any `r1, r2, r3, T ∈ ℝ`, the net archimedean exponential decay exponent in the
+`u_0 = -T/3` twisted `GL_3 × GL_2` Rankin-Selberg period satisfies
+`Φ(r1, r2, r3; T) ≥ |r2 - T/3| ≥ 0`. -/
+theorem stade_sff_pinch_lower_bound (r1 r2 r3 T : ℝ) :
+    |r2 - T / 3| ≤ |r1 - T / 3| + |r2 - T / 3| + |r3 - T / 3| - (r1 - r3) := by
+  have h1 : r1 - T / 3 ≤ |r1 - T / 3| := le_abs_self (r1 - T / 3)
+  have h3 : T / 3 - r3 ≤ |r3 - T / 3| := by
+    rw [← abs_neg, neg_sub]
+    exact le_abs_self (T / 3 - r3)
+  linarith
+
+/-- Direction 1 (Theorem D1.1b — Exact Zero-Loss Pinch Locus):
+For any ordered traceless Langlands triple `r1 + r2 + r3 = 0` (`r2 ≤ r1`) and `T > 0`,
+zero exponential suppression `Φ(r1, r2, r3; T) = 0` holds iff `r2 = T / 3` and `T / 3 ≤ r1`. -/
+theorem stade_sff_pinch_eq_zero_iff (r1 r2 r3 T : ℝ)
+    (htrace : r1 + r2 + r3 = 0) (h12 : r2 ≤ r1) (hT : 0 < T) :
+    |r1 - T / 3| + |r2 - T / 3| + |r3 - T / 3| - (r1 - r3) = 0 ↔
+      r2 = T / 3 ∧ T / 3 ≤ r1 := by
+  constructor
+  · intro h0
+    have h1 : r1 - T / 3 ≤ |r1 - T / 3| := le_abs_self (r1 - T / 3)
+    have h3 : T / 3 - r3 ≤ |r3 - T / 3| := by
+      rw [← abs_neg, neg_sub]
+      exact le_abs_self (T / 3 - r3)
+    have h2a : r2 - T / 3 ≤ |r2 - T / 3| := le_abs_self (r2 - T / 3)
+    have h2b : T / 3 - r2 ≤ |r2 - T / 3| := by
+      rw [← abs_neg, neg_sub]
+      exact le_abs_self (T / 3 - r2)
+    have hr2 : r2 = T / 3 := by linarith
+    refine ⟨hr2, by linarith⟩
+  · rintro ⟨hr2, hr1⟩
+    have h1_pos : 0 ≤ r1 - T / 3 := by linarith
+    have h2_zero : r2 - T / 3 = 0 := by linarith
+    have h3_neg : r3 - T / 3 ≤ 0 := by linarith
+    rw [abs_of_nonneg h1_pos, h2_zero, abs_zero, abs_of_nonpos h3_neg]
+    linarith
+
 /-- Theorem C.1: Under RH (`Re(rho) = 1/2`), the four xi-factors of `phi_{II_{9,1}}(s)` on
 `SO^+(E_8 ⊕ U) \ H^9` lie at `1/2, 7/2, 9/2, 15/2`, separated pairwise by at least `1`. -/
 theorem ii91_disjoint_resonance_lines :

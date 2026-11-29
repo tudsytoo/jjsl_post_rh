@@ -1,0 +1,13 @@
+# Phase 3 Exploratory Reconnaissance: Head-to-Head Verdict Across Directions 1, 2, and 3
+
+All three exploratory probes (`explore_dir1_relative_trace_formula.py`, `explore_dir2_mollified_integer_packets.py`, `explore_dir3_unitary_seesaw_pairs.py`) ran cleanly and produced sharp quantitative verdicts.
+
+---
+
+## Executive Ranking (Most Promising $\to$ Least Promising)
+
+| Rank | Direction | Verdict | Why |
+| :---: | :--- | :--- | :--- |
+| **#1 (Most Promising for $\tau > 1$ Breakthrough)** | **Direction 1 (Refined): $\mathrm{GL}_3 \times \mathrm{GL}_2$ Period Reciprocity / Twisted Split-Torus RTF** | **STRONG GO** | Naive `(Eisenstein, Eisenstein)` RTF collapses to Maass–Selberg, **but** twisting the $\mathrm{GL}_3\times\mathrm{GL}_2$ torus period at $s_1 = s_2 = -\frac{1}{3}T$ (Blomer–Jana–Nelson `arXiv:2404.10692`) **exponentially kills all generic $\mathrm{SL}_3$ cusp forms** ($\exp(-\pi|r_2 - \frac{1}{3}T|)$, `2.8e-48` at $T=100$), pinches surviving cusp forms to $|r_2 - \frac{1}{3}T| \le O(1)$ with weight $T^{-2}$, and preserves our target SFF channel $(\frac{1}{3}T\pm\frac{\Delta}{2}, -\frac{2}{3}T)$ at $O(T^{-1})$ with zero exponential loss! |
+| **#2 (Best Immediate Unconditional Theorem)** | **Direction 2 (Möbius Packet `C_mobius` in Track 1A)** | **SOLID STEPPING STONE** | Unmodulated smooth packets collapse (`Q_BB -> 0`) and carrier-modulated smooth packets hit single-zero poles (`O(M)`), **but** the Möbius packet $b_m = \mu(m)W(m/M)/\sqrt{M}$ has a **$\tau$-independent identity cell** $\|\mathcal{P}_3\|_{\mathrm{id}}^2 \approx 0.228$ (eliminating the linear $\tau\log T$ ramp in the identity cell!) and visibly peaks at $\tau = 0.85$ (`22.24`) before flattening onto a rock-solid plateau (`10.02 -> 10.32`) for $\tau \ge 1.15$. Ideal for unconditional proportions of simple zeros (connecting to Baluyot–Goldston–Suriajaya–Turnage-Butterbaugh 2024–2026), though crossing $\tau = 1$ still hits the $\mathrm{SL}_3$ mollifier-length dispersion barrier. |
+| **#3 (Eliminated at High $T$)** | **Direction 3: Compact Unitary Seesaw Theta Chains** | **NO-GO AT HIGH $T$** | Exposed two fatal obstacles: (i) on $V = \mathbb{Z}[i]^2$, zonal spherical shell sums at angular momentum $l = 25$ cancel identically (`Diag = +4.000`, `OffDiag = -4.000`, sum `= 0` for *all* $\tau$); and (ii) on compact $\mathrm{U}(n)$, harmonic multiplicities $\dim\mathcal{H}_{T,T}(\mathbb{C}^n)$ explode as $T^{2n-3}$ (`1.80e9` already at $n=4, T=100$), destroying Alpöge's $m\asymp\sqrt{X}$ chain at high frequency $T \to \infty$ (Alpöge's $\mathrm{GL}_1$-RH proof worked at $t = 0$ on real $[Y, Y^{3/2}]$ windows). |

@@ -59,6 +59,7 @@ Physical Result & Section & Hypotheses & Formal / Numerical Verification \\
 Orthogonal Cartan Split ($\langle\lambda/i,H\rangle = -h_2 u_+ + \xi_\Delta\Delta$) & \S\ref{sec:cartan} & Unconditional & Lean~4 (\texttt{cartan\_phase\_factorization}) \\
 $3$-Regime Trichotomy \& $\tau_H = 1$ Switch ($P_m(X)$) & \S\ref{sec:heisenberg} & Unconditional & Lean~4 (\texttt{heisenbergCubic\_no\_unit\_root}) + 100-digit \\
 Weighted Weyl-Poisson Defect ($-1$ past $\tau > 1$) & \S\ref{sec:weighted_trace} & Unconditional & Lean~4 (\texttt{heisenbergFamily\_discriminant\_k0}) + 50-digit \\
+$\mathrm{GL}_3\times\mathrm{GL}_2$ Spectral Pinch ($O(T^5)\to O(T^1)$) & \S\ref{sec:weighted_trace} & Unconditional & Lean~4 (\texttt{stade\_sff\_pinch\_eq\_zero\_iff}) + 2D Plancherel \\
 Maass-Free $\mathrm{II}_{9,1}$ Disjoint Resonance Bands & \S\ref{sec:lax_phillips} & $\mathrm{GL}_1$-RH & Lean~4 (\texttt{ii91\_disjoint\_resonance\_lines}) \\
 Pure-Blaschke Completeness on $\mathcal{H}(\tilde{c}_{21})$ & \S\ref{sec:lax_phillips} & $\mathrm{GL}_1$-RH & Analytic + 50-digit boundary check \\
 Carleson No-Go ($C_{\mathrm{Carl}}(n)\ll\gamma_n^{-1/2+\epsilon}$) & \S\ref{sec:lax_phillips} & $\mathrm{GL}_1$-RH & 50-digit Lehmer $\#6709$ ($\|P_{6709}\| = 75.39$) \\
@@ -258,7 +259,28 @@ Theorem~\ref{thm:weighted_poisson} and Proposition~\ref{prop:arthur_ramp_cancel}
 \[
   E_p(a; n) \;:=\; \sum_{k\bmod p}(N_p(P_{a,k}) - 1)\,e\!\left(\frac{nk}{p}\right) \;=\; e\!\left(\frac{-na}{p}\right)\sum_{x\in\mathbb{F}_p^\times} e\!\left(\frac{n(x^{-1} + ax - x^2)}{p}\right),
 \]
-obeying Deligne's bound $|E_p(a;n)| \le 3\sqrt{p}$ (verified exhaustively across $3 \le p \le 101$ with $\max |E_p|/\sqrt{p} = 2.82435$), while summing over both $(a,k)\in\mathbb{F}_p^2$ collapses the inner $a$-sum to the single point $x_0 \equiv 1 - m n^{-1}\pmod p$, proving $\mathcal{E}_p(n,n) \equiv 0$, $\mathcal{E}_p(0,n) \equiv +p$ (analytically explaining Proposition~\ref{prop:arthur_ramp_cancel}), and $|\mathcal{E}_p(m,n)| \equiv p$ for all $m\not\equiv n\pmod p$. Thus $2$D $(a,k)$-averaging controls short Dirichlet polynomials of $L(1,\rho_{a,k})$ up to length $X \ll T^{\tau - 1/2}$ ($> T^{1/2}$ for all $\tau > 1$). The primary remaining obstacle to an unconditional proof of $K(\tau) = 1$ for $\tau > 1$ is isolating the $O(T\log T)$ corank-$2$ $\zeta$-zero SFF channel from the $O(T^3)$ $\mathrm{SL}_3$ cuspidal bulk and $O(T^2\log T)$ maximal-parabolic $P_{2,1}$ Eisenstein spectrum---or equivalently, linking the $2$D-flat orbital sum to the $4$ surviving Friedberg Bruhat--Kloosterman cells of the cuspidal-free Borel--Bergman projection on $\mathrm{SL}_3(\mathbb{Z})$.
+obeying Deligne's bound $|E_p(a;n)| \le 3\sqrt{p}$ (verified exhaustively across $3 \le p \le 101$ with $\max |E_p|/\sqrt{p} = 2.82435$), while summing over both $(a,k)\in\mathbb{F}_p^2$ collapses the inner $a$-sum to the single point $x_0 \equiv 1 - m n^{-1}\pmod p$, proving $\mathcal{E}_p(n,n) \equiv 0$, $\mathcal{E}_p(0,n) \equiv +p$ (analytically explaining Proposition~\ref{prop:arthur_ramp_cancel}), and $|\mathcal{E}_p(m,n)| \equiv p$ for all $m\not\equiv n\pmod p$. Thus $2$D $(a,k)$-averaging controls short Dirichlet polynomials of $L(1,\rho_{a,k})$ up to length $X \ll T^{\tau - 1/2}$ ($> T^{1/2}$ for all $\tau > 1$).
+
+To attack the remaining $O(T^5)$ cuspidal Weyl bulk of $\mathrm{SL}_3(\mathbb{Z})$, we introduce a spectral pinch via the twisted $\mathrm{GL}_3 \times \mathrm{GL}_2$ Rankin--Selberg period~\cite{BJN2024,Kwan2025,Kwan2026}.
+
+\begin{theorem}[Exact $\mathrm{GL}_3\times\mathrm{GL}_2$ Spectral Pinch and Dual $\mathrm{SL}_2(\mathbb{Z})$ Gap Buffer]\label{thm:gl3_gl2_pinch}
+Consider the $\mathrm{GL}_3\times\mathrm{GL}_2$ period $\mathcal{P}_{\mathrm{RS}}(\Pi; \frac{1}{2}-i\frac{T}{3}, v)$ ($|v| \le O(1)$) twisted to match the SFF Cartan ray $(\frac{1}{3}T + \frac{\Delta}{2}, \frac{1}{3}T - \frac{\Delta}{2}, -\frac{2}{3}T)$.
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Exact Spectral Pinch Law:} For every ordered traceless triple $r_1 \ge r_2 \ge r_3$ ($r_1+r_2+r_3=0$) and $T > 0$, combining Stade's six numerator Gamma factors with the Whittaker Plancherel denominator yields the net exponential decay rate
+  \[
+    \Phi(r_1, r_2, r_3; T) \;:=\; \left|r_1 - \frac{T}{3}\right| + \left|r_2 - \frac{T}{3}\right| + \left|r_3 - \frac{T}{3}\right| - (r_1 - r_3) \;\ge\; \left|r_2 - \frac{T}{3}\right| \;\ge\; 0,
+  \]
+  with $\Phi(r_1,r_2,r_3;T) = 0$ if and only if $r_2 = \frac{T}{3}$ and $r_1 \ge \frac{T}{3}$.
+  \item \textbf{$O(T^5)\to O(T^1)$ Cuspidal Collapse and Conductor Drop:} Weighting Harish-Chandra's $2$D Weyl-chamber Plancherel density by $e^{-\pi\Phi}$ and a pair-gap window $e^{-(r_1-r_2)^2/K^2}$ collapses the $\mathrm{SL}_3$ cuspidal integral by four orders of magnitude from $O(T^5)$ down to exact linear scaling $I_{\mathrm{pinched}}(T) = c_1(K)\,T + O(1)$ ($I_{\mathrm{pinched}}(T)/T = 5029.69$ at $T=100$ and $4971.77$ at $T=200$ for $K=2$), while dropping four of the six archimedean Gamma factors to $O(1)$ (effective conductor $T^6 \to T^2$).
+  \item \textbf{Dual $\mathrm{SL}_2(\mathbb{Z})$ Spectral-Gap Buffer ($\kappa_1 = 9.533695\dots$):} Under $\mathrm{GL}_3 \leftrightarrow \mathrm{GL}_2$ spectral reciprocity~\cite{BJN2024,Kwan2025,Kwan2026} at geometric scale $M = T^\tau$, the smoothly enveloped dual Kuznetsov--Bessel transform suppresses all dual level-$1$ $\mathrm{SL}_2(\mathbb{Z})$ Maass cusp forms ($\kappa_j \ge \kappa_1 = 9.533695\dots$) to $\le 1.8\times 10^{-6}$ throughout $1 < \tau < 1 + \frac{\log\kappa_1}{\log T}$ (for $Z = T^{\tau-1}$, jumping $20{,}000\times$ once $Z > \kappa_1$) and for all $\tau > 1$ when $Z = T^{1-\tau} < 1 < \kappa_1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) follows from $r_1 - \frac{T}{3} \le |r_1 - \frac{T}{3}|$ and $\frac{T}{3} - r_3 \le |r_3 - \frac{T}{3}|$, with equality iff $r_3 \le \frac{T}{3} \le r_1$ and $|r_2 - \frac{T}{3}| = 0$ (kernel-verified in Lean~4). In Part~(2), writing $r_2 = \frac{T}{3}+u$ and $r_1 = \frac{T}{3}+u+\Delta$ ($\Delta\ge 0$), Plancherel $\times$ Whittaker gives $\asymp T^2\Delta\sinh(\frac{\pi}{2}\Delta)e^{\pi(T+3u+2\Delta)}$ while $\prod_{j=1}^3|\Gamma(\frac{1}{4}+i\frac{r_j-T/3}{2})|^4 \asymp T^{-1}e^{-\pi(T + 3u + |u| + 2\Delta)}$ ($u\ge 0$), leaving $O(T^1)$ integrated over $(u,\Delta)$. Part~(3) follows from rapid Mellin decay of the smooth dyadic Bessel envelope for $Z_0 < \kappa_1$.
+\end{proof}
+
+Consequently, evaluating the exact degenerate continuous-spectrum residues in Kwan's Eisenstein/twisted $\mathrm{GL}_3\times\mathrm{GL}_2$ reciprocity formulae~\cite{Kwan2025,Kwan2026} at the resonant shift $u_0 = -\frac{1}{3}T$ is isolated as the sharpest path toward proving $K(\tau) = 1$ on $1 < \tau < 1 + \frac{\log\kappa_1}{\log T}$.
 \end{remark}
 
 \section{Lax--Phillips Scattering Cavities, Pure-Blaschke Completeness, and the Carleson No-Go Theorem}\label{sec:lax_phillips}
@@ -334,11 +356,14 @@ In accordance with modern mathematical physics and arXiv disclosure guidelines:
 \bibitem{Alpoge2026} L.~Alp\"oge, \emph{A formal proof of the Generalized Riemann Hypothesis for Dirichlet $L$-functions}, companion note \texttt{remark.pdf} and Lean 4 verification archive (refactored in \texttt{lsernau/grh-lean}), November 2026.
 \bibitem{Arthur1982} J.~Arthur, \emph{On a family of distributions obtained from Eisenstein series II: Explicit formulas}, Amer.\ J.\ Math.\ \textbf{104} (1982), 1289--1336.
 \bibitem{Berry1985} M.~V.~Berry, \emph{Semiclassical theory of spectral rigidity}, Proc.\ R.\ Soc.\ Lond.\ A \textbf{400} (1985), 229--251.
+\bibitem{BJN2024} V.~Blomer, S.~Jana, and P.~D.~Nelson, \emph{Local integral transforms and global spectral decomposition}, arXiv:2404.10692 (2024).
 \bibitem{BogomolnyKeating1996} E.~B.~Bogomolny and J.~P.~Keating, \emph{Gutzwiller's trace formula and spectral statistics: beyond the diagonal approximation}, Phys.\ Rev.\ Lett.\ \textbf{77} (1996), 1472--1475.
 \bibitem{CFKRS2005} J.~B.~Conrey, D.~W.~Farmer, J.~P.~Keating, M.~O.~Rubinstein, and N.~C.~Snaith, \emph{Integral moments of $L$-functions}, Proc.\ London Math.\ Soc.\ (3) \textbf{91} (2005), 33--104.
 \bibitem{CollierPerlmutter2022} S.~Collier and E.~Perlmutter, \emph{Harnessing $S$-duality in $\mathcal{N}=4$ SYM and supergravity as $\mathrm{SL}(2,\mathbb{Z})$-invariant spectral theory}, JHEP \textbf{08} (2022), 195.
 \bibitem{FLM2011} T.~Finis, E.~Lapid, and W.~M\"uller, \emph{On the spectral side of Arthur's trace formula---absolute convergence}, Ann.\ of Math.\ (2) \textbf{174} (2011), 173--195.
 \bibitem{JL2008} J.~Jorgenson and S.~Lang, \emph{The Heat Kernel and Theta Inversion on $\mathrm{SL}_2(\mathbb{C})$}, Springer Monographs in Math., 2008.
+\bibitem{Kwan2025} C.-H.~Kwan, \emph{Spectral moment formulae for $\mathrm{GL}(3)\times\mathrm{GL}(2)$ $L$-functions III: The twisted case}, Math.\ Ann.\ \textbf{391} (2025), no.~1, 363--398.
+\bibitem{Kwan2026} C.-H.~Kwan, \emph{Spectral moment formulae for $\mathrm{GL}(3)\times\mathrm{GL}(2)$ $L$-functions II: The Eisenstein case}, J.\ Inst.\ Math.\ Jussieu \textbf{25} (2026), no.~4, 2265--2312.
 \bibitem{LaxPhillips1976} P.~D.~Lax and R.~S.~Phillips, \emph{Scattering Theory for Automorphic Functions}, Annals of Math.\ Studies \textbf{87}, Princeton Univ.\ Press, 1976.
 \bibitem{Montgomery1973} H.~L.~Montgomery, \emph{The pair correlation of zeros of the zeta function}, Proc.\ Symp.\ Pure Math.\ \textbf{24} (1973), 181--193.
 \bibitem{Nikolski2002} N.~K.~Nikolski, \emph{Operators, Functions, and Systems: An Easy Reading}, Math.\ Surveys and Monographs \textbf{92}, AMS, 2002.

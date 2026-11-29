@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETE",
+  "untwisted": [
+    {
+      "T": 20,
+      "W_arch": 4.158809643187317e-09
+    },
+    {
+      "T": 50,
+      "W_arch": 1.3940751523394876e-22
+    },
+    {
+      "T": 100,
+      "W_arch": 5.961332857653333e-44
+    }
+  ],
+  "antidiagonal_twisted": [
+    {
+      "config": "Inside conductor window (1.5T, -0.2T, -1.3T)",
+      "W_20": 1.4099886331707895e-28,
+      "W_40": 9.071556635776208e-57,
+      "W_80": 3.0151668906247425e-112,
+      "empirical_T_exponent": -Infinity
+    },
+    {
+      "config": "Boundary (1.0T, 0.0T, -1.0T) [minimal E_B3!]",
+      "W_20": 2.801024894742465e-27,
+      "W_40": 3.610791850025822e-55,
+      "W_80": 2.4013556562785288e-110,
+      "empirical_T_exponent": -Infinity
+    },
+    {
+      "config": "Small cusp form (0.4T, 0.1T, -0.5T)",
+      "W_20": 1.5628319795893508e-58,
+      "W_40": 9.69425280503501e-117,
+      "W_80": 2.990101012861123e-232,
+      "empirical_T_exponent": -Infinity
+    },
+    {
+      "config": "Large cusp form (2.5T, -0.5T, -2.0T)",
+      "W_20": 3.7261144564165777e-29,
+      "W_40": 2.400644444847221e-57,
+      "W_80": 7.981898729532178e-113,
+      "empirical_T_exponent": -Infinity
+    }
+  ]
+}
