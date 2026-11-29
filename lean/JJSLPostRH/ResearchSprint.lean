@@ -121,4 +121,28 @@ theorem kwan_test_polynomial_axis (t : ℝ) :
   rw [mul_pow, Complex.I_sq]
   ring
 
+/-- The cubic power sum and the cube of the sum differ by three times
+the product of the three pair sums. -/
+theorem cubic_pair_sum_difference (x y z : ℚ) :
+    (x + y + z) ^ 3 - (x ^ 3 + y ^ 3 + z ^ 3) =
+      3 * ((x + y) * (x + z) * (y + z)) := by
+  ring
+
+private def signedMainTerm (f : ℚ → ℚ → ℚ → ℚ) (x y z : ℚ) : ℚ :=
+  f x y z / ((x + y) * (x + z) * (y + z))
+
+/-- A sign sum on the ray (1, 2, -3). Opposite sign triples give the
+same quotient for the odd homogeneous polynomials below. -/
+private def genericRaySum (f : ℚ → ℚ → ℚ → ℚ) : ℚ :=
+  2 * (signedMainTerm f 1 2 (-3) + signedMainTerm f 1 2 3 +
+    signedMainTerm f 1 (-2) (-3) + signedMainTerm f 1 (-2) 3)
+
+/-- Coefficients of the three symmetric cubic numerators in the
+coalescing main terms. -/
+theorem kwan_central_sign_sums :
+    genericRaySum (fun x y z => (x + y + z) ^ 3) = 16 ∧
+      genericRaySum (fun x y z => (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2)) = 0 ∧
+      genericRaySum (fun x y z => x ^ 3 + y ^ 3 + z ^ 3) = -8 := by
+  norm_num [genericRaySum, signedMainTerm]
+
 end JJSLPostRH.ResearchSprint

@@ -29,19 +29,23 @@ Multiplying the model gap test by the two completed xi factors removes the mixed
 
 ## 2B. Sixth moment and density exponents
 
-The unshifted GL(3) × GL(2) finite Euler product gives the sixth power of zeta with conductor of order `T^6`. The second supplement constructs a Gaussian-based admissible Kwan test that cancels the gamma and harmonic weights in the continuous spectrum. This produces the ordinary smoothed sixth moment there, plus a specified weighted cubic Maass moment. The separate polar evaluations vanish in a generic coincident-shift limit because the test has a fifth-order zero at the two half-unit points. The test has significant exponential archimedean reweighting as `T` grows, so admissibility at fixed `T` supplies no uniform dual estimate. The remaining tasks are to analyze the dual transform and control the companion Maass term. [Kwan, *Spectral moment formulae II*](https://arxiv.org/abs/2310.09419)
+The unshifted GL(3) × GL(2) finite Euler product gives the sixth power of zeta with conductor of order `T^6`. The second supplement constructs a Gaussian-based admissible Kwan test that cancels the gamma and harmonic weights in the continuous spectrum. This produces the ordinary smoothed sixth moment there, plus a specified weighted cubic Maass moment. The separate polar evaluations vanish in a generic coincident-shift limit because the test has a fifth-order zero at the two half-unit points. [Kwan, *Spectral moment formulae II*](https://arxiv.org/abs/2310.09419)
+
+The [sixth-moment transform supplement](../papers/PaperB_Math_Physics/sprint_sixth_moment_transform.tex) proves that the dual transform and its contribution on each fixed band of the dual ordinate are `O(L log^2 T)` for Gaussian width `L = T^theta`, with `0 < theta < 1`. A complex shift of an outgoing Schrödinger solution absorbs the exponential reweighting and supplies the needed power of the primary ordinate. The same supplement evaluates all eight coalescing main terms, with leading term `(2 sqrt(pi)/9) T L log^3 T`, and identifies the full reweighted spectral side as a finite sum of logarithmically twisted harmonic cubic moments with error `O(L log^4 T)`. In the displayed normalizations, the untwisted diagonal supplies half the leading coefficient. The larger logarithmic twists and the growing dual ordinates must account for the difference. Extracting the sixth moment also requires separating the Maass contribution at the relevant scale. [Qi, *Proof of the strong Ivić conjecture*](https://arxiv.org/abs/2201.03198)
 
 For the proposed fourth-rung formula, the algebraic comparison beats both of the named benchmark slopes throughout the open interval from `1/2` to `1`. This comparison leaves the eighth moment and the claimed analytic implication as inputs to be established. A lower bound for a fixed moment cannot justify an optimization requiring uniform upper bounds for growing moment orders. [Guth–Maynard](https://annals.math.princeton.edu/2026/203-2/p06)
 
 ## Reproduction
 
-Run the following from the repository root. The first script gives a rational certificate and the other two give illustrative high-precision scorecards. The Lean companion checks the algebraic normalization, the binary reduction, the scalar denominator, the contour coordinates and polynomial cancellation, the trace metric and Wronskian, and the fourth-rung inequalities.
+Run the following from the repository root. The first script gives a rational certificate and the remaining scripts reproduce the high-precision scorecards. The Lean companion checks the algebraic normalization, the binary reduction, the scalar denominator, the contour coordinates and polynomial cancellation, the trace metric and Wronskian, the fourth-rung inequalities, and the cubic sign sums in the coalescing main terms.
 
 ```sh
 python scripts/zero_density_squeeze/certify_sl5_systole.py
 python scripts/directions_BCD_completion/check_flat_drift.py
 python scripts/phase3_explorations/check_analytic_bridges.py
+python scripts/phase3_explorations/check_sixth_moment_transform.py
 (cd lean && lake build)
 latexmk -pdf -interaction=nonstopmode -halt-on-error papers/PaperB_Math_Physics/sprint_flat_drift.tex
 latexmk -pdf -interaction=nonstopmode -halt-on-error papers/PaperB_Math_Physics/sprint_analytic_bridges.tex
+latexmk -pdf -interaction=nonstopmode -halt-on-error papers/PaperB_Math_Physics/sprint_sixth_moment_transform.tex
 ```
