@@ -1,0 +1,33 @@
+{
+  "suite": "Master Post-RH Directions B, C, and D (Pure Mathematics & Mathematical Physics)",
+  "inputs_assumed": [
+    "GL_1 RH & Dirichlet GRH (Alpoge Nov 2026)"
+  ],
+  "assumes_GL2_GRH_or_GRC_or_PCC": false,
+  "precision_digits": 50,
+  "max_working_digits": 135,
+  "all_passed": true,
+  "scripts": [
+    {
+      "script": "dirB_gl2_sym2_zde_dwork_and_que.py",
+      "description": "Direction B: sym^2 Conductor Collision (Q^12->Q^8), 11^11 Dwork Annihilator & Watson QUE Rate",
+      "passed": true,
+      "return_code": 0,
+      "elapsed_seconds": 0.215
+    },
+    {
+      "script": "dirC_hilbert_polya_ii91_and_blaschke_completeness.py",
+      "description": "Direction C: II_{9,1}\\H^9 Two-Band Resonances, Pure-Blaschke Completeness & Carleson T^{-1/2} Decay",
+      "passed": true,
+      "return_code": 0,
+      "elapsed_seconds": 2.986
+    },
+    {
+      "script": "dirD_sixth_moment_s6_and_ads3_sym_bootstrap.py",
+      "description": "Direction D: 135-Digit 20-Coset S_6 Pole Cancellation (42/9!), Bianchi AdS_3 Lock & N=4 SYM Inversion",
+      "passed": true,
+      "return_code": 0,
+      "elapsed_seconds": 3.22
+    }
+  ]
+}

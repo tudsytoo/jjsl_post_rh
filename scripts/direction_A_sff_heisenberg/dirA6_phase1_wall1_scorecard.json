@@ -1,0 +1,112 @@
+{
+  "status": "PASS",
+  "track_1B_friedberg_bruhat": {
+    "SL_2": {
+      "total_W": 2,
+      "surviving_2_pow_n_minus_1": 2,
+      "killed": 0,
+      "surviving_perms": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    "SL_3": {
+      "total_W": 6,
+      "surviving_2_pow_n_minus_1": 4,
+      "killed": 2,
+      "surviving_perms": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          0
+        ]
+      ]
+    },
+    "SL_4": {
+      "total_W": 24,
+      "surviving_2_pow_n_minus_1": 8,
+      "killed": 16,
+      "surviving_perms": "8 cells"
+    },
+    "SL_5": {
+      "total_W": 120,
+      "surviving_2_pow_n_minus_1": 16,
+      "killed": 104,
+      "surviving_perms": "16 cells"
+    }
+  },
+  "track_1A_borel_bergman": {
+    "R_zeros": 20,
+    "C3_eig_min": 0.6194374632155262,
+    "C3_eig_max": 1.336815405509639,
+    "C3_cond": 2.1581119723856763,
+    "M_sweep": [
+      {
+        "M": 10,
+        "sqrt_G_rr": 3.1622776601683795,
+        "mean_norm_amp": 0.4175583293047092,
+        "Q_BB_exact": 4.419438042139028,
+        "Q_diag": 4.324781981492005,
+        "off_diag_ratio": 1.021886897663768
+      },
+      {
+        "M": 25,
+        "sqrt_G_rr": 5.0,
+        "mean_norm_amp": 0.37239525039678884,
+        "Q_BB_exact": 3.9236236240629916,
+        "Q_diag": 3.6359240475079186,
+        "off_diag_ratio": 1.079126948967007
+      },
+      {
+        "M": 50,
+        "sqrt_G_rr": 7.0710678118654755,
+        "mean_norm_amp": 0.425491295941243,
+        "Q_BB_exact": 5.457570083060528,
+        "Q_diag": 5.0421391560238344,
+        "off_diag_ratio": 1.08239180121405
+      },
+      {
+        "M": 100,
+        "sqrt_G_rr": 10.0,
+        "mean_norm_amp": 0.5731266078144106,
+        "Q_BB_exact": 9.871826566645003,
+        "Q_diag": 9.191622994021609,
+        "off_diag_ratio": 1.0740025535279036
+      },
+      {
+        "M": 200,
+        "sqrt_G_rr": 14.142135623730951,
+        "mean_norm_amp": 0.7980478666882813,
+        "Q_BB_exact": 19.2623610118544,
+        "Q_diag": 17.92117056209785,
+        "off_diag_ratio": 1.0748383285070164
+      }
+    ]
+  },
+  "wall1_verdict": {
+    "raw_arthur_SNR": "O(T^{-2} log T) -- buried under O(T^3) cuspidal + O(T^2 log T) P_{2,1}",
+    "track_1B_kuznetsov_SNR": "O(T^{-2} log T) -- 4 Friedberg Bruhat cells simplify geometric side, but generic SL_3 cusp forms remain O(T^3)",
+    "track_1A_borel_bergman_SNR": "EXACT 0% cuspidal & 0% P_{2,1} Maass leakage (strict L^2 orthogonality); M^{1/2} Siegel growth cancelled identically"
+  }
+}

@@ -1,0 +1,23 @@
+name: Lean 4 CI (JJSLPostRH)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-lean:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lean
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build JJSLPostRH with lean-action
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          use-github-cache: true

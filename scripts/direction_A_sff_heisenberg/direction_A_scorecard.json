@@ -1,0 +1,32 @@
+{
+  "suite": "Direction A: SL_3(Z) Pair-Correlation Reciprocity & Post-Heisenberg Spectral Form Factor",
+  "inputs_assumed": [
+    "GL_1 RH & Dirichlet GRH (Alpoge Nov 2026)"
+  ],
+  "assumes_PCC_or_TwinPrime_or_GRC": false,
+  "precision_digits": 50,
+  "all_passed": true,
+  "scripts": [
+    {
+      "script": "dirA1_cartan_heisenberg_phase_transition.py",
+      "description": "Engine A1: Cartan Pair Factorization, Liouville Bound & Sharp Heisenberg Transition at tau_H=1",
+      "passed": true,
+      "return_code": 0,
+      "elapsed_seconds": 0.712
+    },
+    {
+      "script": "dirA2_sff_ramp_plateau_and_sl3_reciprocity.py",
+      "description": "Engine A2: Antidiagonal Heat Isolation, SL_3(Z) Flat Spectrum & Unfolded SFF Ramp-to-Plateau",
+      "passed": true,
+      "return_code": 0,
+      "elapsed_seconds": 3.184
+    },
+    {
+      "script": "dirA3_lehmer_1956_pair_and_jet_multiplicity_sieve.py",
+      "description": "Engine A3: 50-Digit 1956 Lehmer Pair (7005.08), Coupled Conditioning & Balanced Jet-Schur Orthogonality",
+      "passed": true,
+      "return_code": 0,
+      "elapsed_seconds": 1.066
+    }
+  ]
+}

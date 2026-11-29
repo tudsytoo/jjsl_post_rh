@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "bijection_max_err": 3.1776437161565096e-14,
+  "deligne_global_max_ratio": 2.8243501271260008,
+  "deligne_per_prime": [
+    {
+      "p": 3,
+      "max_abs_E_over_sqrt_p": 1.1547005383792517
+    },
+    {
+      "p": 5,
+      "max_abs_E_over_sqrt_p": 1.5397468601201747
+    },
+    {
+      "p": 7,
+      "max_abs_E_over_sqrt_p": 1.5650993587157387
+    },
+    {
+      "p": 11,
+      "max_abs_E_over_sqrt_p": 1.972187982443247
+    },
+    {
+      "p": 13,
+      "max_abs_E_over_sqrt_p": 1.6128153387893873
+    },
+    {
+      "p": 29,
+      "max_abs_E_over_sqrt_p": 2.591104799343683
+    },
+    {
+      "p": 53,
+      "max_abs_E_over_sqrt_p": 2.5164041931824523
+    },
+    {
+      "p": 101,
+      "max_abs_E_over_sqrt_p": 2.36983635472965
+    }
+  ],
+  "collapse_2D_errors": {
+    "diag_m_eq_n": 1.2545520178264269e-14,
+    "m_eq_0_minus_p": 1.1916163935586911e-14,
+    "abs_minus_p": 2.1316282072803006e-14
+  },
+  "wall3_exponents": [
+    {
+      "tau": 1.01,
+      "K_exp_tau_minus_1": 0.010000000000000009,
+      "max_delta_1D_fixed_a": 0.006666666666666672,
+      "max_delta_2D_a_k_avg": 0.51,
+      "beats_GRH_log2_length": true,
+      "beats_uncond_sqrt_T": true
+    },
+    {
+      "tau": 1.05,
+      "K_exp_tau_minus_1": 0.050000000000000044,
+      "max_delta_1D_fixed_a": 0.03333333333333336,
+      "max_delta_2D_a_k_avg": 0.55,
+      "beats_GRH_log2_length": true,
+      "beats_uncond_sqrt_T": true
+    },
+    {
+      "tau": 1.1,
+      "K_exp_tau_minus_1": 0.10000000000000009,
+      "max_delta_1D_fixed_a": 0.06666666666666672,
+      "max_delta_2D_a_k_avg": 0.6000000000000001,
+      "beats_GRH_log2_length": true,
+      "beats_uncond_sqrt_T": true
+    },
+    {
+      "tau": 1.25,
+      "K_exp_tau_minus_1": 0.25,
+      "max_delta_1D_fixed_a": 0.16666666666666666,
+      "max_delta_2D_a_k_avg": 0.75,
+      "beats_GRH_log2_length": true,
+      "beats_uncond_sqrt_T": true
+    },
+    {
+      "tau": 1.5,
+      "K_exp_tau_minus_1": 0.5,
+      "max_delta_1D_fixed_a": 0.3333333333333333,
+      "max_delta_2D_a_k_avg": 1.0,
+      "beats_GRH_log2_length": true,
+      "beats_uncond_sqrt_T": true
+    }
+  ]
+}

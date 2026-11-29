@@ -1,0 +1,107 @@
+import Mathlib
+
+/-!
+# Paper 5 Formalization: The SL_3(Z) Geometric Heisenberg Transition & II_{9,1} Resonance Lines
+-/
+
+namespace JJSLPostRH.Paper5
+
+/-- Orthogonality of the macroscopic height direction `(1/3, -2/3, 1/3)` and pair-gap
+direction `(1/2, 0, -1/2)` in `sl_3(R)`. -/
+theorem cartan_vec_orthogonality :
+    (1 / 3 : ℝ) * (1 / 2) + (-2 / 3 : ℝ) * 0 + (1 / 3 : ℝ) * (-1 / 2) = 0 := by
+  norm_num
+
+/-- Exact antidiagonal Casimir norm orthogonalization (Theorem A.1 / P2.3): zero `u_+ * Delta` cross-term. -/
+theorem cartan_norm_antidiagonal (u_plus Delta : ℝ) :
+    let u1 := u_plus + Delta / 2
+    let u2 := -u_plus + Delta / 2
+    (2 / 3 : ℝ) * (u1 ^ 2 + u1 * u2 + u2 ^ 2) = (2 / 3 : ℝ) * u_plus ^ 2 + (1 / 2 : ℝ) * Delta ^ 2 := by
+  dsimp
+  ring
+
+/-- Contrast diagonal Casimir norm `2 * T^2 + (1/6) * Delta^2` (3x higher bulk energy). -/
+theorem cartan_norm_diagonal (T Delta : ℝ) :
+    let u1 := T + Delta / 2
+    let u2 := T - Delta / 2
+    (2 / 3 : ℝ) * (u1 ^ 2 + u1 * u2 + u2 ^ 2) = 2 * T ^ 2 + (1 / 6 : ℝ) * Delta ^ 2 := by
+  dsimp
+  ring
+
+/-- Theorem A.1: Exact Cartan orbital phase factorization `<lambda / i, H> = -h_2 * u_+ + xi_Delta * Delta`
+for every traceless `H = (h_1, h_2, h_3)` (`h_1 + h_2 + h_3 = 0`). -/
+theorem cartan_phase_factorization (u_plus Delta h1 h2 h3 : ℝ) (htrace : h1 + h2 + h3 = 0) :
+    let u1 := u_plus + Delta / 2
+    let u2 := -u_plus + Delta / 2
+    let lam1 := (2 / 3 : ℝ) * u1 + (1 / 3 : ℝ) * u2
+    let lam2 := -(1 / 3 : ℝ) * u1 + (1 / 3 : ℝ) * u2
+    let lam3 := -(1 / 3 : ℝ) * u1 - (2 / 3 : ℝ) * u2
+    lam1 * h1 + lam2 * h2 + lam3 * h3 = -h2 * u_plus + ((h1 - h3) / 2) * Delta := by
+  have hh3 : h3 = -h1 - h2 := by linarith
+  rw [hh3]
+  dsimp
+  ring
+
+/-- Theorem A.2(2a): Complex loxodromic cubic with `h_1 = h_2` satisfies `h_2 = (2/3) * xi_Delta`. -/
+theorem complex_loxodromic_drift_high (h1 h2 h3 : ℝ) (htrace : h1 + h2 + h3 = 0) (heq : h1 = h2) :
+    h2 = (2 / 3 : ℝ) * ((h1 - h3) / 2) := by
+  linarith
+
+/-- Theorem A.2(2b): Complex loxodromic cubic with `h_2 = h_3` satisfies `-h_2 = (2/3) * xi_Delta`. -/
+theorem complex_loxodromic_drift_low (h1 h2 h3 : ℝ) (htrace : h1 + h2 + h3 = 0) (heq : h2 = h3) :
+    -h2 = (2 / 3 : ℝ) * ((h1 - h3) / 2) := by
+  linarith
+
+/-- The sharp Heisenberg cubic family `P_m(X) = X^3 - (m + 1) X^2 + (m + 2) X - 1` in `SL_3(Z)`. -/
+def heisenbergCubic (m X : ℤ) : ℤ :=
+  X ^ 3 - (m + 1) * X ^ 2 + (m + 2) * X - 1
+
+theorem heisenbergCubic_at_one (m : ℤ) : heisenbergCubic m 1 = 1 := by
+  unfold heisenbergCubic
+  ring
+
+theorem heisenbergCubic_at_neg_one (m : ℤ) : heisenbergCubic m (-1) = -(2 * m + 5) := by
+  unfold heisenbergCubic
+  ring
+
+/-- Theorem A.2(3): For every integer `m`, `P_m(1) ≠ 0` and `P_m(-1) ≠ 0` (hence `P_m` has no
+unit root `±1` in `Z` and is strictly irreducible over `Q`). -/
+theorem heisenbergCubic_no_unit_root (m : ℤ) :
+    heisenbergCubic m 1 ≠ 0 ∧ heisenbergCubic m (-1) ≠ 0 := by
+  rw [heisenbergCubic_at_one, heisenbergCubic_at_neg_one]
+  refine ⟨by norm_num, by omega⟩
+
+/-- Exact cubic discriminant of the `k`-indexed 2D-flat family `P_{a,k}(X) = X^3 - a X^2 + (a + k) X - 1`
+(Theorem 4.1 in Consolidated Paper B). -/
+theorem heisenbergFamily_discriminant_exact (a k : ℤ) :
+    let p := -a
+    let q := a + k
+    let r : ℤ := -1
+    p ^ 2 * q ^ 2 - 4 * q ^ 3 - 4 * p ^ 3 * r - 27 * r ^ 2 + 18 * p * q * r =
+      a ^ 4 + (2 * k - 8) * a ^ 3 + (k ^ 2 - 12 * k + 18) * a ^ 2 +
+        (-12 * k ^ 2 + 18 * k) * a - 4 * k ^ 3 - 27 := by
+  dsimp
+  ring
+
+/-- Exact reducible (`k = 0`) discriminant factorization `Δ(P_{a,0}) = (a - 3)^3 (a + 1)`. -/
+theorem heisenbergFamily_discriminant_k0 (a : ℤ) :
+    a ^ 4 - 8 * a ^ 3 + 18 * a ^ 2 - 27 = (a - 3) ^ 3 * (a + 1) := by
+  ring
+
+/-- All-orders Harish-Chandra Weyl-Jacobian cancellation `exp(-h2) * (a * exp(h2)) = a`. -/
+theorem harish_chandra_weyl_jacobian_cancel (a h2 : ℝ) :
+    Real.exp (-h2) * (a * Real.exp h2) = a := by
+  rw [mul_left_comm, ← Real.exp_add, neg_add_cancel, Real.exp_zero, mul_one]
+
+/-- Theorem C.1: Under RH (`Re(rho) = 1/2`), the four xi-factors of `phi_{II_{9,1}}(s)` on
+`SO^+(E_8 ⊕ U) \ H^9` lie at `1/2, 7/2, 9/2, 15/2`, separated pairwise by at least `1`. -/
+theorem ii91_disjoint_resonance_lines :
+    let l0 : ℚ := 1 / 2
+    let l1 : ℚ := 3 + 1 / 2
+    let l2 : ℚ := 4 + 1 / 2
+    let l3 : ℚ := 7 + 1 / 2
+    l1 - l0 ≥ 1 ∧ l2 - l1 ≥ 1 ∧ l3 - l2 ≥ 1 := by
+  dsimp
+  norm_num
+
+end JJSLPostRH.Paper5

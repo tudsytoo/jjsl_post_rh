@@ -1,0 +1,51 @@
+{
+  "suite": "JJSL SL_n(Z) Rung-by-Rung Zero-Density Squeeze Program (Tracks S1-S6)",
+  "unconditional_rigor": true,
+  "assumes_RH_GRH_GRC": false,
+  "precision_digits": 50,
+  "all_passed": true,
+  "scripts": [
+    {
+      "script": "trackS1_all_rank_borel_bergman_duality.py",
+      "description": "Track S1: All-Rank (n!)^2->1 Borel-Bergman Collapse (up to 14,400->1 on SL_5) & Zero Orthonormality",
+      "passed": true,
+      "return_code": 0,
+      "elapsed_seconds": 5.721
+    },
+    {
+      "script": "trackS2_gln_moment_density_cascade.py",
+      "description": "Track S2: Exact Two-Regime GL_n(Z) Moment=>Density Squeeze Cascade & sigma=3/4 Phase Transition",
+      "passed": true,
+      "return_code": 0,
+      "elapsed_seconds": 0.477
+    },
+    {
+      "script": "trackS3_diagonal_ladder_minimax.py",
+      "description": "Track S3: Keating-Snaith Constants, Crossover Heights & Simultaneous Diagonal Minimax Envelope",
+      "passed": true,
+      "return_code": 0,
+      "elapsed_seconds": 0.078
+    },
+    {
+      "script": "trackS4_mahler_systoles_and_twn_audit.py",
+      "description": "Track S4: Exact SL_4(Z) Systole Proof, Asymptotic pi/(2*sqrt(3n)) Mahler Law & Jana/TWN Audit",
+      "passed": true,
+      "return_code": 0,
+      "elapsed_seconds": 1.223
+    },
+    {
+      "script": "trackS5_automorphic_poincare_dispersion_machine.py",
+      "description": "Track S5: Truncation-Free Poincare-Schur Unfolding, Matrix Bessel Gain & 2^{n-1} Kloosterman Collapse",
+      "passed": true,
+      "return_code": 0,
+      "elapsed_seconds": 0.117
+    },
+    {
+      "script": "trackS6_siegel_cusp_penetration_and_schur_cancellation.py",
+      "description": "Track S6: Exterior-Wedge Siegel Cusp Penetration Along varpi_{n-1}^v & M^{(n-1)(1-sigma)/2} Cancellation",
+      "passed": true,
+      "return_code": 0,
+      "elapsed_seconds": 0.724
+    }
+  ]
+}

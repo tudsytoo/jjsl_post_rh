@@ -1,0 +1,18 @@
+# Lean / Lake build caches
+lean/.lake/
+.lake/
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Python caches
+__pycache__/
+*.pyc
+.venv/
+.DS_Store

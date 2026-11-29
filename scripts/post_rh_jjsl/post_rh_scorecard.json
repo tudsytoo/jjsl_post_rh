@@ -1,0 +1,32 @@
+{
+  "suite": "Post-RH Jorgenson-Lang Program (Directions #1, #2, and #4)",
+  "inputs_assumed": [
+    "GL_1 RH & Dirichlet GRH (Alpoge Nov 2026)"
+  ],
+  "assumes_GL2_GRH_or_GRC_or_PCC": false,
+  "precision_digits": 50,
+  "all_passed": true,
+  "scripts": [
+    {
+      "script": "ws1_sl3_maass_isolation_engine.py",
+      "description": "Workstream 1 (Dir #1): Post-RH SL_3 Borel Lock, One-Sided sym^2 Maass Sieve & Pure GL_2 Four Chapters",
+      "passed": true,
+      "return_code": 0,
+      "elapsed_seconds": 2.943
+    },
+    {
+      "script": "ws2_pair_correlation_and_jet_bergman.py",
+      "description": "Workstream 2 (Dir #2): Unconditional 576->1 Jet-Bergman Multiplicity Collapse, Lehmer Sieve & Pair Orthogonality",
+      "passed": true,
+      "return_code": 0,
+      "elapsed_seconds": 3.944
+    },
+    {
+      "script": "ws4_unitary_theta_chain_and_gl2_audit.py",
+      "description": "Workstream 3 (Dir #4): U(1)->U(6) Chowla-Selberg Theta Lab, Isobaric GL_7 Positivity & Ramanujan 2411 Slope Audit",
+      "passed": true,
+      "return_code": 0,
+      "elapsed_seconds": 0.647
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "suite": "JJSL Clean-Review Attacks 1 & 3 (Zero-Restriction & RH Audit)",
+  "unconditional_rigor": true,
+  "assumes_RH_GRH_GRC": false,
+  "precision_digits": 50,
+  "all_passed": true,
+  "scripts": [
+    {
+      "script": "attack0_jjsl_root_parabolic_identities.py",
+      "description": "JJSL Parabolic Root & Casimir Symbolic Audit",
+      "passed": true,
+      "return_code": 0,
+      "elapsed_seconds": 0.212
+    },
+    {
+      "script": "attack1_sl3_unmasking_and_sonine.py",
+      "description": "Attack 1: Heat-Eisenstein Unmasking, Schur Model Space & Epstein-Sonine Dual Packing",
+      "passed": true,
+      "return_code": 0,
+      "elapsed_seconds": 0.595
+    },
+    {
+      "script": "attack3_sl3_bilinear_engine.py",
+      "description": "Attack 3: SL_3(Z) Plastic Systole, Flicker-Matz Constants & Corank-2 Bilinear Formula",
+      "passed": true,
+      "return_code": 0,
+      "elapsed_seconds": 32.279
+    },
+    {
+      "script": "attack_synthesis_vandermonde_and_siegel.py",
+      "description": "Synthesis: Vandermonde-Casimir All-Positive Inequality & Off-Line Poisson Mass Audit",
+      "passed": true,
+      "return_code": 0,
+      "elapsed_seconds": 178.184
+    },
+    {
+      "script": "attack4_non_An_lie_ladders.py",
+      "description": "Non-A_n Real Ladders: Lorentzian II_{9,1} (H^9), Sp_4(Z), G_2(Z) & Universal GK Barrier",
+      "passed": true,
+      "return_code": 0,
+      "elapsed_seconds": 3.287
+    },
+    {
+      "script": "attack5_exact_borel_gram_and_explicit_bounds.py",
+      "description": "Exact 36->1 Borel Bergman Collapse at Zeta Zeros & A_2 Zero-Free Region",
+      "passed": true,
+      "return_code": 0,
+      "elapsed_seconds": 0.677
+    }
+  ]
+}
