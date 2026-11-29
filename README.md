@@ -12,13 +12,16 @@ A self-contained research package containing two consolidated manuscripts, a `so
 - **Paper A (Pure Mathematics — 12 pp.)**: `papers/PaperA_Pure_Math/main.pdf` (`main.tex`)
   - *Post-RH Higher-Rank Eisenstein Series: All-Rank Borel–Bergman Collapse, $\mathrm{GL}_2$ Spectral Isolation, and $\mathrm{SL}_n(\mathbb{Z})$ Geodesic Systoles*
   - Highlights: Unconditional $(n!)^2\to 1$ Borel–Bergman & multiple-zero Pascal–Hankel jet collapse; exterior-wedge Siegel cusp calibration ($\tau_n = \frac{n-1}{2}\log M$); Friedberg's $n!\to 2^{n-1}$ Bruhat annihilation; post-RH collapse of Jorgenson–Lang's *Four Chapters* onto $\operatorname{Re}(s)=\frac{2}{3}$ & effective Bombieri–Vinogradov for level-1 $\mathrm{SL}_2(\mathbb{Z})$ Maass forms; non-GRC $\mathrm{GL}_7$ Landau square & $\Delta_{12}\bmod 11^{13}$ critical-slope stabilization; exact $\mathrm{SL}_4(\mathbb{Z})$ geodesic systole reversal ($R_{\mathrm{sys}}(\mathrm{SL}_4) = 0.3373778\dots < R_{\mathrm{sys}}(\mathrm{SL}_3) = 0.3443977\dots$ at $X^4\pm X+1$, $\Delta=+229$); Parseval trinomial law $\sqrt{n}\,R(X^n-X-1)\to\frac{\pi}{2\sqrt{3}}$; and the Universal Gindikin–Karpelevich Barrier.
-- **Paper B (Mathematical Physics — 10 pp.)**: `papers/PaperB_Math_Physics/main.pdf` (`main.tex`)
-  - *Higher-Rank Automorphic Geometry, the $\mathrm{SL}_3(\mathbb{Z})$ Heisenberg Transition, Lax–Phillips Blaschke Scattering, and Holographic Correlators*
-  - Highlights: Orthogonal Cartan phase split $\langle\lambda/i,H\rangle = -h_2 u_+ + \xi_\Delta\Delta$; three-regime cubic orbit trichotomy & sharp Liouville family $P_m(X) = X^3-(m+1)X^2+(m+2)X-1$ switching on at exact Heisenberg time $\tau_H = 1$; exact Harish-Chandra Weyl-Jacobian cancellation giving a $-1$ Poisson defect (error $\frac{1}{4\pi L^3} = 7.96\times 10^{-17}$ at $T=10^5$); true Arthur weight $-\frac{1}{\zeta(2)}(\tau-1)\log T$ arithmetic ramp-cancelling defect & exact 2D Kloosterman–Airy collapse ($\mathcal{E}_p(0,n)=+p$, $|\mathcal{E}_p(m,n)|=p$); pure-Blaschke completeness vs. Carleson non-similarity on $\mathcal{H}(\tilde{c}_{21})$ & $\mathrm{II}_{9,1}$; Bianchi $\mathrm{AdS}_3$ resonance lock & $\mathcal{N}=4$ $SU(n)$ SYM Green's inversion.
+- **Paper B**: [PDF](papers/PaperB_Math_Physics/main.pdf) and [LaTeX](papers/PaperB_Math_Physics/main.tex)
+  - *Cubic Flat Weights and the Small-Drift Threshold on $\mathrm{SL}_3(\mathbb Z)$*
+  - Exact class-number–regulator mass and finite local factors for cubic flats, including an explicit formula at quadratic collisions of any index.
+  - The total Weyl-normalized arithmetic mass in the narrow drift strip has order $T^{\tau-1+o(1)}$ for $\tau>1$. The separate Weyl model has a theta-series profile at the critical scale.
+  - Root-vector completeness and a bounded-similarity obstruction for the zeta model space.
+
 
 ### 2. Lean 4 + Mathlib4 Formalization (`lean/`)
 Kernel-verified against `leanprover/lean4:v4.14.0` + `mathlib4 @ v4.14.0` (`0` errors, `0` warnings, `0` `sorry`s, `0` custom `axiom`s; $\mathrm{GL}_1$-RH/GRH is passed explicitly as a `structure AlpogeGL1GRH`):
-- `lean/JJSLPostRH/Paper5HeisenbergAndBlaschke.lean` — Cartan phase factorization, loxodromic drift law, irreducible Heisenberg cubics, exact discriminant $\Delta(P_{a,0})=(a-3)^3(a+1)$, Harish-Chandra Weyl-Jacobian cancellation, and $\mathrm{II}_{9,1}$ resonance bands.
+- `lean/JJSLPostRH/Paper5HeisenbergAndBlaschke.lean` — Cartan identities, cubic drift and discriminant identities, quadratic local mass, and auxiliary scattering identities.
 - `lean/JJSLPostRH/Paper6BorelBergmanAndMoments.lean` — Polymorphic $|W|^2\to 1$ Maass–Selberg collapse, coweight sums, Freudenthal–de Vries norm, Siegel cusp sum, and $2 + \frac{1}{n}$ zero-density crossover.
 - `lean/JJSLPostRH/Paper7PostRHGL2AndDwork.lean` — Post-RH *Four Chapters* collapse, $\mathrm{SL}_3$ Weyl-chamber Cauchy–Schwarz, non-GRC $\mathrm{GL}_7$ Landau square, critical-slope Hecke eigenform law, and $\Delta_{12}\bmod 11^{13}$ Dwork certificate.
 - `lean/JJSLPostRH/Paper8SystolesAndLieBarriers.lean` — Universal GK string-length barrier, $\mathrm{SL}_4$ Vieta trace bound, and $\Delta(X^4+X+1) = +229$.
