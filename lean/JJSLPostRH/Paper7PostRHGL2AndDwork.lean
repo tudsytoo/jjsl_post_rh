@@ -1,27 +1,82 @@
 import Mathlib
 
 /-!
-# Paper 7 Formalization: Post-RH Four Chapters Collapse, GL_7 Landau Square, & 11^11 Dwork Certificate
+# Paper 7 Formalization: Maass scattering deductions, GL_7 Landau square, and the Delta congruence
 -/
 
 namespace JJSLPostRH.Paper7
 
-/-- Explicit hypothesis bundle encapsulating Levent Alpöge's November 2026 proof of RH/GRH
-for abelian Dedekind/Dirichlet L-functions `ζ_F(w)` (`Re(ρ_F) = 1/2`). -/
-structure AlpogeGL1GRH where
-  re_zetaF_zero : ℝ
-  on_critical_line : re_zetaF_zero = 1 / 2
+open Filter Topology
 
-/-- Theorem P1.3: Under `AlpogeGL1GRH`, Stratum 0 in *Four Chapters* locks onto `Re(s) = 1/3`,
-Stratum 2 (continuous SL_2-Eisenstein branch cuts) collapses onto `Re(s) = 2/3`, and a Maass
-cusp-form pole `(1 + 2 * beta_m)/3` enters `(2/3, 1)` iff `beta_m > 1/2`. -/
-theorem four_chapters_post_rh_collapse (hRH : AlpogeGL1GRH) (beta_m : ℝ) :
-    (2 / 3 : ℝ) * hRH.re_zetaF_zero = 1 / 3 ∧
-    (1 + 2 * hRH.re_zetaF_zero) / 3 = 2 / 3 ∧
-    ((2 / 3 : ℝ) < (1 + 2 * beta_m) / 3 ↔ (1 / 2 : ℝ) < beta_m) := by
-  rw [hRH.on_critical_line]
-  refine ⟨by norm_num, by norm_num, ?_⟩
-  constructor <;> intro h <;> linarith
+/-- An assumed critical-line condition for a set of abelian zeros.
+This records the input to the two real-coordinate calculations. -/
+theorem abelian_scattering_abscissae (zeros : Set ℂ)
+    (onLine : ∀ ρ ∈ zeros, ρ.re = 1 / 2) (ρ : ℂ) (hρ : ρ ∈ zeros) :
+    (2 / 3 : ℝ) * ρ.re = 1 / 3 ∧ (1 + 2 * ρ.re) / 3 = 2 / 3 := by
+  rw [onLine ρ hρ]
+  norm_num
+
+/-- The affine coordinate transports the open right half of the critical strip. -/
+theorem maass_pole_abscissa (beta : ℝ) :
+    ((2 / 3 : ℝ) < (1 + 2 * beta) / 3 ∧ (1 + 2 * beta) / 3 < 1) ↔
+      (1 / 2 : ℝ) < beta ∧ beta < 1 := by
+  constructor <;> rintro ⟨hleft, hright⟩ <;> constructor <;> linarith
+
+/-- Given a local denominator factorization and continuity of its unit factor, the
+rescaled scattering block has a nonzero limit if its heat multiplier and numerator
+are nonzero. The functional equation and global constant term supply these inputs
+in Paper A. -/
+theorem maass_rescaled_pole
+    (ρ : ℂ) (order : ℕ) (heat numerator denominator unit : ℂ → ℂ)
+    (hheat : ContinuousAt heat ρ) (hnum : ContinuousAt numerator ρ)
+    (hunit : ContinuousAt unit ρ)
+    (hheat₀ : heat ρ ≠ 0) (hnum₀ : numerator ρ ≠ 0) (hunit₀ : unit ρ ≠ 0)
+    (hfactor : ∀ᶠ z in 𝓝[≠] ρ, denominator z = (z - ρ) ^ order * unit z) :
+    Tendsto (fun z => (z - ρ) ^ order * (heat z * numerator z / denominator z))
+      (𝓝[≠] ρ) (𝓝 (heat ρ * numerator ρ / unit ρ)) ∧
+      heat ρ * numerator ρ / unit ρ ≠ 0 := by
+  refine ⟨?_, div_ne_zero (mul_ne_zero hheat₀ hnum₀) hunit₀⟩
+  have hlimit : Tendsto (fun z => heat z * numerator z / unit z)
+      (𝓝[≠] ρ) (𝓝 (heat ρ * numerator ρ / unit ρ)) :=
+    ((hheat.mul hnum).div hunit hunit₀).continuousWithinAt
+  apply hlimit.congr'
+  filter_upwards [self_mem_nhdsWithin, hfactor] with z hz hden
+  have hzρ : z ≠ ρ := hz
+  have hpow : (z - ρ) ^ order ≠ 0 := pow_ne_zero _ (sub_ne_zero.mpr hzρ)
+  change heat z * numerator z / unit z =
+    (z - ρ) ^ order * (heat z * numerator z / denominator z)
+  rw [hden, div_mul_eq_div_div_swap, mul_div_cancel₀ _ hpow]
+
+/-- A nonzero limit after multiplication by a positive power of `z - ρ`
+rules out a continuous extension at `ρ`. -/
+theorem maass_pole_obstructs_continuity
+    (ρ leading : ℂ) (order : ℕ) (block : ℂ → ℂ) (horder : 0 < order)
+    (hlimit : Tendsto (fun z => (z - ρ) ^ order * block z) (𝓝[≠] ρ) (𝓝 leading))
+    (hleading : leading ≠ 0) :
+    ¬ ContinuousAt block ρ := by
+  intro hblock
+  have hpower : ContinuousAt (fun z : ℂ => (z - ρ) ^ order) ρ :=
+    (continuousAt_id.sub continuousAt_const).pow order
+  have hzero : Tendsto (fun z => (z - ρ) ^ order * block z) (𝓝[≠] ρ) (𝓝 0) := by
+    have hcont : Tendsto (fun z => (z - ρ) ^ order * block z)
+        (𝓝[≠] ρ) (𝓝 ((ρ - ρ) ^ order * block ρ)) :=
+      (hpower.mul hblock).continuousWithinAt
+    simpa only [sub_self, zero_pow (ne_of_gt horder), zero_mul] using hcont
+  exact hleading (tendsto_nhds_unique hlimit hzero)
+
+/-- The unramified Satake square allows complex reciprocal roots, provided
+their sum is real. -/
+theorem complex_satake_power_sum_square
+    (a b : ℂ) (hab : a * b = 1) (hreal : (a + b).im = 0) :
+    (2 + 2 * (a + b) + (a^2 + 1 + b^2)).re = (1 + (a + b).re)^2 := by
+  have hsquare :
+      2 + 2 * (a + b) + (a^2 + 1 + b^2) = (1 + a + b)^2 := by
+    calc
+      _ = (1 + a + b)^2 + 2 * (1 - a * b) := by ring
+      _ = _ := by rw [hab]; ring
+  have hsum : (1 + a + b : ℂ) = 1 + (a + b) := add_assoc _ _ _
+  rw [hsquare, hsum, pow_two, Complex.mul_re]
+  simp [Complex.add_re, Complex.add_im, hreal, pow_two]
 
 /-- Theorem P1.2 (Gate 1 Weyl-Chamber Volume Bound on `SL_3`):
 For `h_1 + h_2 + h_3 = 0`, `8*(h_1^2 + h_2^2 + h_3^2) - (2*(h_1 - h_3))^2 = 12 * h_2^2 ≥ 0`. -/
