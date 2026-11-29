@@ -11,6 +11,7 @@ This Lean 4 + Mathlib4 (`v4.14.0`) library formalizes the algebraic, root-theore
    - Orthogonal $\mathfrak{sl}_3$ Cartan decomposition (`cartan_vec_orthogonality`), antidiagonal vs.\ diagonal Casimir norms (`cartan_norm_antidiagonal`, `cartan_norm_diagonal`), and orbital phase split $\langle\lambda/i, H\rangle = -h_2 u_+ + \xi_\Delta\Delta$ (`cartan_phase_factorization`);
    - Complex loxodromic identity $|h_2| = \frac{2}{3}\xi_\Delta$ (`complex_loxodromic_drift_high`, `complex_loxodromic_drift_low`);
    - Non-reducibility at $\pm 1$ for all $m \in \mathbb{Z}$ of the sharp Heisenberg cubic family $P_m(X) = X^3 - (m+1)X^2 + (m+2)X - 1$ (`heisenbergCubic_no_unit_root`);
+   - Cubic drift coordinate and outer-root gap (`cubic_drift_coordinate`, `cubic_outer_gap_squared`), and the normalized quadratic local mass (`quadratic_local_mass_normalized`).
    - Pairwise gap $\ge 1$ of the four $\mathrm{SO}^+(E_8\oplus U)\backslash\mathbb{H}^9$ critical lines $\{\frac{1}{2}, \frac{7}{2}, \frac{9}{2}, \frac{15}{2}\}$ (`ii91_disjoint_resonance_lines`).
 2. `JJSLPostRH/Paper6BorelBergmanAndMoments.lean` (**Paper 6 — All-Rank Borel--Bergman & Moments**):
    - Abstract all-rank $(n!)^2 \to 1$ Maass--Selberg vanishing collapse over any finite Weyl group $W$ (`borel_maass_selberg_collapse`);

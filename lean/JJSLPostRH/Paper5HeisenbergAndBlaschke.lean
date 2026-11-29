@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Paper 5 Formalization: The SL_3(Z) Geometric Heisenberg Transition & II_{9,1} Resonance Lines
+# Cartan coordinates, cubic orbital weights, and auxiliary scattering identities
 -/
 
 namespace JJSLPostRH.Paper5
@@ -87,6 +87,46 @@ theorem heisenbergFamily_discriminant_exact (a k : ℤ) :
 theorem heisenbergFamily_discriminant_k0 (a : ℤ) :
     a ^ 4 - 8 * a ^ 3 + 18 * a ^ 2 - 27 = (a - 3) ^ 3 * (a + 1) := by
   ring
+
+/-- Solving the cubic at a nonzero middle root gives the drift coordinate. -/
+theorem cubic_drift_coordinate (a k x : ℝ) (hx : x ≠ 0)
+    (hroot : x ^ 3 - a * x ^ 2 + (a + k) * x - 1 = 0) :
+    k = a * (x - 1) - x ^ 2 + x⁻¹ := by
+  apply (mul_right_cancel₀ hx)
+  rw [add_mul, inv_mul_cancel₀ hx]
+  linear_combination hroot
+
+/-- The outer-root discriminant follows from their sum and product. -/
+theorem cubic_outer_gap_squared (a x u v : ℝ) (hsum : u + v = a - x)
+    (hprod : u * v = x⁻¹) :
+    (u - v) ^ 2 = (a - x) ^ 2 - 4 * x⁻¹ := by
+  rw [← hsum, ← hprod]
+  ring
+
+/-- At a quadratic collision the local unit orbits sum to the stated
+Weyl-normalized geometric factor. -/
+theorem quadratic_local_mass_normalized (p chi : ℝ) (e : ℕ) (hp : 1 < p) :
+    (1 + (p - chi) * (∑ j ∈ Finset.range e, p ^ j)) / p ^ e =
+      1 + (1 - chi) / (p - 1) * (1 - (p ^ e)⁻¹) := by
+  have hp0 : p ≠ 0 := by linarith
+  have hm : p - 1 ≠ 0 := by linarith
+  have hpow : p ^ e ≠ 0 := pow_ne_zero _ hp0
+  have hsum := geom_sum_mul p e
+  have hseries : (∑ j ∈ Finset.range e, p ^ j) = (p ^ e - 1) / (p - 1) :=
+    (eq_div_iff hm).2 hsum
+  calc
+    _ = (p ^ e + (1 - chi) * (∑ j ∈ Finset.range e, p ^ j)) / p ^ e := by
+      congr 1
+      linear_combination hsum
+    _ = _ := by
+      rw [hseries]
+      field_simp [hm, hpow]
+      ring
+
+/-- In the split quadratic case the normalized factor is one at every index. -/
+theorem split_quadratic_local_mass (p : ℝ) (e : ℕ) (hp : 1 < p) :
+    (1 + (p - 1) * (∑ j ∈ Finset.range e, p ^ j)) / p ^ e = 1 := by
+  simpa using quadratic_local_mass_normalized p 1 e hp
 
 /-- All-orders Harish-Chandra Weyl-Jacobian cancellation `exp(-h2) * (a * exp(h2)) = a`. -/
 theorem harish_chandra_weyl_jacobian_cancel (a h2 : ℝ) :
