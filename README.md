@@ -12,6 +12,7 @@ A self-contained research package containing two consolidated manuscripts, a `so
 - **Paper A (Pure Mathematics)**: [PDF](papers/PaperA_Pure_Math/main.pdf) and [LaTeX](papers/PaperA_Pure_Math/main.tex)
   - Same-sign Borel–Bergman collapse, a finite-height jet determinant, and packet-size-independent rank bounds.
   - Pole detection with multiplicity for the heat-smoothed spherical Maass scattering block on the real $\mathrm{SL}_3$ quotient.
+  - Alternating-block Gram kernels for Maass zeros, exact normalization of a rank-six cusp packet, and the unfolded generic packet comparison.
   - The balanced Weyl-sum coefficient in every even degree, a rational-interval certificate for the positive translation-length minima in degrees three and four, the trinomial asymptotic, and the type-A trivial-Levi scattering factor.
 - **Paper B (Mathematical Physics — 10 pp.)**: `papers/PaperB_Math_Physics/main.pdf` (`main.tex`)
   - *Higher-Rank Automorphic Geometry, the $\mathrm{SL}_3(\mathbb{Z})$ Heisenberg Transition, Lax–Phillips Blaschke Scattering, and Holographic Correlators*
@@ -22,6 +23,7 @@ Builds against `leanprover/lean4:v4.14.0` and Mathlib4 `v4.14.0`. The Lean decla
 - `lean/JJSLPostRH/Paper5HeisenbergAndBlaschke.lean` — Cartan identities, Heisenberg cubics, spectral-pinch inequalities, and residue coordinates.
 - `lean/JJSLPostRH/Paper6BorelBergmanAndMoments.lean` — finite Weyl-sum collapse, same-sign chamber denominators, coweight sums, density crossover algebra, and the sixth-order shift coefficient.
 - `lean/JJSLPostRH/Paper7PostRHGL2AndDwork.lean` — affine Maass pole coordinates, the nonzero rescaled local limit, the $\mathrm{GL}_7$ square, and the Dwork congruence.
+- `lean/JJSLPostRH/PaperAAlternatingBlocks.lean` — block-permutation descent, trace-zero exponents, cusp-scale cancellation, and the local Hecke tail.
 - `lean/JJSLPostRH/Paper8SystolesAndLieBarriers.lean` — type-A denominator shifts, quartic coefficient identities, and the discriminant $229$.
 
 **Build locally:**

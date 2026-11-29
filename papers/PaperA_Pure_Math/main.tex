@@ -21,7 +21,7 @@
 \maketitle
 
 \begin{abstract}
-We study two ways to detect zero data in spherical Eisenstein series on arithmetic quotients of $\mathrm{SL}_n(\mathbb R)$. For any same-sign packet of zeta-zero ordinates, the Maass--Selberg Gram matrix reduces to a single Bergman kernel in every rank. We compute the finite-height jet determinant and a rank bound uniform in packet size. For an even level-one Hecke--Maass form, a mixed $P_{2,1}$-to-$P_{1,2}$ heat projection detects every standard $L$-zero in the critical strip with its multiplicity. We also evaluate a balanced Weyl-shift model, certify positive translation-length minima in degrees three and four, and prove a trinomial small-length asymptotic. The analytic deductions and the scope of the accompanying Lean lemmas are specified separately.
+We study two ways to detect zero data in spherical Eisenstein series on arithmetic quotients of $\mathrm{SL}_n(\mathbb R)$. For any same-sign packet of zeta-zero ordinates, the Maass--Selberg Gram matrix reduces to a single Bergman kernel in every rank. We compute the finite-height jet determinant and a rank bound uniform in packet size. For an even level-one Hecke--Maass form, a mixed $P_{2,1}$-to-$P_{1,2}$ heat projection detects every standard $L$-zero in the critical strip with its multiplicity. Alternating two- and one-dimensional Levi blocks give an all-rank Gram formula for Maass zeros. In rank six we compute the pairing and norm for a packet in the last maximal cusp and isolate the remaining generic packet estimate. We also evaluate a balanced Weyl-shift model, certify positive translation-length minima in degrees three and four, and prove a trinomial small-length asymptotic. The analytic deductions and the scope of the accompanying Lean lemmas are specified separately.
 \end{abstract}
 
 \tableofcontents
@@ -29,7 +29,7 @@ We study two ways to detect zero data in spherical Eisenstein series on arithmet
 \section{Introduction}
 Jorgenson and Lang proposed heat--Eisenstein series as a way to organize the spectral data of lower-rank Levi subgroups inside higher-rank quotients~\cite{JJSL1593,JJSLFourChapters}. Here the maximal-parabolic lift detects zeros of an individual $\mathrm{GL}_2$ form in rank two. Separately, the minimal-parabolic lift makes the geometry of packets of zeta zeros explicit in every rank. The resulting kernel exists for parameters on either side of the critical line. A zero restriction would require an estimate on the lifted object beyond its Gram positivity.
 
-The fixed Maass block and the same-sign Borel calculation are unconditional. When used below, abelian RH or GRH is identified as such~\cite{Alpoge2026}. The ordinary sixth zeta moment, zero-density estimates and rates of quantum unique ergodicity require additional analytic input. The model or local calculations below specify which parts are available.
+The fixed Maass block and the two same-sign Gram formulas are unconditional. When used below, abelian RH or GRH is identified as such~\cite{Alpoge2026}. The ordinary sixth zeta moment, zero-density estimates and rates of quantum unique ergodicity require additional analytic input. The model or local calculations below specify which parts are available.
 
 \section[Notation and Small-Rank Intuition]{Notation and Small-Rank Intuition ($n = 2, 3$)}\label{sec:notation}
 
@@ -293,6 +293,120 @@ $\pm2ir_i$, $\pm2ir_j$, $\pm2i(r_i+r_j)$, $\pm2i(r_i-r_j)$. Multiply the corresp
 \end{proof}
 Fix the third form in Watson's formula~\cite{Watson2002}. After the exponential factors cancel, Stirling gives an archimedean factor of order $r_i^{-1}$. A rate $O_{\phi,\epsilon}(r_i^{-1/2+\epsilon})$ for the period follows where the finite normalized central-value quotient is $O_{\phi,\epsilon}(r_i^\epsilon)$, after reparametrizing $\epsilon$. An exceptional-set count needs an estimate for those finite values. The conductor comparison alone gives neither that estimate nor a zero-density slope.
 
+\section[Maass Gram kernels and the rank-six packet test]{Alternating Levi Blocks and the $\mathrm{GL}_6$ Packet Test}\label{sec:maass-alternating}
+
+\begin{theorem}[An all-rank Gram formula for Maass zeros]\label{thm:maass-alternating}
+Fix an even level-one Hecke--Maass form $\phi$ with unit norm. On $\mathrm{GL}_{3m}$ with adelic norm-one quotient, or its real level-one model, take the standard parabolic $P$ with block sizes $(2,1)^m$ and cuspidal inducing data $(\phi,\mathbf 1)^m$. Set $v_j=m+1/3-j$ for $1\le j\le 2m$, so the weighted sum of the $v_j$ with block sizes as weights is zero. Let $E_\rho$ denote the spherical Eisenstein series with block exponents $v_j\rho$, where $\rho$ is a nontrivial zero of $L(s,\phi)$ with positive ordinate. For a finite packet of such zeros and a common sufficiently regular cutoff $T$, write $\Psi_\rho=\Lambda^T E_\rho$. With $d=2m-1$ and $\tau_m(T)=\langle v,T\rangle$,
+\begin{equation}\label{eq:maass-alternating-gram}
+ \langle\Psi_\rho,\Psi_\eta\rangle=
+     C_m\frac{e^{(\rho+\bar\eta)\tau_m(T)}}{(\rho+\bar\eta)^d},
+ \qquad C_m>0 .
+\end{equation}
+In particular the modulus of the normalized overlap is
+\begin{equation}\label{eq:maass-alternating-overlap}
+ \left(\frac{2\sqrt{\Re\rho\,\Re\eta}}{|\rho+\bar\eta|}\right)^{2m-1}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The spherical intertwining scalar for a block permutation is, up to nonvanishing epsilon factors, the product over its inverted block pairs of $\Lambda(z,\pi_i\times\widetilde\pi_j)/\Lambda(1+z,\pi_i\times\widetilde\pi_j)$, with $z=(j-i)\rho$~\cite[\S6]{LapidMueller}. The standard, zeta and self-convolution factors that occur are regular at these numerator arguments. Indeed, the only possible completed poles are at $0,1$, and $\Im z>0$. The denominators are nonzero in $\Re(1+z)>1$. Every nonidentity block permutation inverts an adjacent pair. The two blocks in that pair have opposite types, and the mixed factor vanishes at $z=\rho$ by self-duality of $\phi$.
+
+In Langlands' truncated inner product formula~\cite[Proposition~15.3]{ArthurIntro}, each chamber denominator has factors of the form $a\rho+b\bar\eta$ with $a,b$ nonzero real numbers. This follows by taking the simple differences of the permuted block exponents, up to positive coroot normalizations. Opposite signs are required to cancel the real parts. With those signs the imaginary contributions agree in sign, so none of the factors vanish. The formula thus specializes regularly, leaving only the identity pair. For that pair each adjacent block difference is $\rho+\bar\eta$, up to a fixed positive normalization. This gives~\eqref{eq:maass-alternating-gram}. Dividing by the diagonal norms removes the truncation height from the modulus and proves~\eqref{eq:maass-alternating-overlap}.
+\end{proof}
+
+For a $\Delta$-separated packet the normalized Gram matrix $G$ satisfies
+$\|G-I\|\le 2\sum_{k\ge1}(1+(k\Delta/2)^2)^{-(2m-1)/2}$
+when $m>1$. Thus increasing rank improves conditioning even for growing packets. The same Laguerre argument as in~\eqref{eq:pascal_hankel} gives finite-height jet determinants with $d=2m-1$, $a=2\Re\rho$ and $c_{\mathrm{vol},n}$ replaced by $C_m$. These conclusions do not depend on the zeros being on the critical line.
+
+\subsection{A packet in the last maximal cusp}
+
+The first case with improved conditioning is $m=2$. We can compute both sides of the packet estimate exactly for a test packet translated into the $(5,1)$ cusp of the real quotient. Put $Q=P_{5,1}$ and
+\[
+ a_t=\operatorname{diag}(e^{t/6},\ldots,e^{t/6},e^{-5t/6}).
+\]
+Take a fixed smooth compactly supported Levi function $f$ and a fixed smooth compactly supported function $\eta$ on the height line. In the $Q$-coordinates $(n,a_t,g_5)$ define the incomplete Eisenstein packet $F_H$ by periodizing the seed
+$e^{5t/2}\eta(t-H)f(g_5)$ over $(\Gamma\cap Q)\backslash\Gamma$.
+The exponent $5t/2$ is the half-sum of the $Q$-roots at $a_t$. Let $E_{\rho,5}$ be the $(2,1,2)$ Eisenstein series on the Levi. Its exponents are the first three exponents of $E_\rho$ recentered to have weighted sum zero.
+
+\begin{proposition}[Exact cancellation of the cusp translation scale]\label{prop:maass-cusp}
+For $H$ large, there is a common regular cutoff of the form
+$T_H=H\varpi_5^\vee+T_0$ such that $\Lambda^{T_H}F_H=F_H$.
+The norm of $F_H$ is a fixed measure constant times $\|\eta\|_2\|f\|_2$. Writing $\beta=\Re\rho$ and $\widehat E_{\rho,H}=\Lambda^{T_H}E_\rho/\|\Lambda^{T_H}E_\rho\|$, its pairing satisfies
+\begin{equation}\label{eq:maass-cusp-cancellation}
+ |\langle\widehat E_{\rho,H},F_H\rangle|
+ = c\,(2\beta)^{3/2}e^{-\beta\tau_2(T_0)}
+ \left|\int_{\mathbb R} e^{5\rho u/3}\overline{\eta(u)}\,du\right|
+ |\langle E_{\rho,5}, f\rangle|.
+\end{equation}
+The fixed constant $c>0$ depends on measure conventions but is independent of $H$ and $\rho$.
+\end{proposition}
+\begin{proof}
+Choose bounded representatives $g_5$ with bounded inverses over the support of $f$. If $\gamma\notin\Gamma\cap Q$, the first five entries of its bottom row form a nonzero integral vector $b$. The first five entries of the bottom row of $\gamma n a_t\operatorname{diag}(g_5,1)$ have length $e^{t/6}\|b g_5\|\gg e^{t/6}$. The full row length is unchanged by the final compact factor. As the last row has length $e^{-5t'/6}$ in the new $Q$-coordinates, its height is $t'\le -t/5+O(1)$. Thus two distinct $Q$-translates cannot meet the packet support for $H$ large. Unfolding its squared norm leaves exactly the identity term, with $e^{5t}$ canceled by the Haar factor $e^{-5t}$. On bounded representatives of the unipotent quotient the exterior-power estimate of the cusp calibration section gives all fundamental heights at most $jH/6+O(1)$. A sufficiently large fixed $T_0$ therefore leaves the packet support untouched by truncation.
+
+Take the $Q$-constant term of $E_\rho$. Cuspidality permits only arrangements in which whole inducing blocks go into the two $Q$-blocks. The identity arrangement leaves the last trivial block in the last position. The only other possibility for that position is the first trivial block, whose move across the next block already contributes a zero mixed factor. Thus
+\[
+ (E_\rho)_Q(a_t g_5)=e^{(5/2+5\rho/3)t}E_{\rho,5}(g_5).
+\]
+Here the last block exponent is $-5\rho/3$. Unfold against this constant term, using self-adjointness of truncation. Shifting $t=H+u$ gives a factor of modulus $e^{5\beta H/3}$ in the pairing. The diagonal formula~\eqref{eq:maass-alternating-gram} gives the norm of the truncated wave as
+$\sqrt{C_2}(2\beta)^{-3/2}e^{\beta\tau_2(T_H)}$,
+where $\tau_2(T_H)=5H/3+\tau_2(T_0)$. This gives~\eqref{eq:maass-cusp-cancellation}.
+\end{proof}
+
+The norm bound in this test is exact. Moving the packet further into the cusp supplies no growing normalized response since the height factor cancels. The arithmetic dependence of the remaining pairing lies in the lower-rank packet. For a fixed smooth height profile the integral in~\eqref{eq:maass-cusp-cancellation} decays rapidly in the ordinate by integration by parts. Modulating the profile to center on a high ordinate leaves its norm unchanged.
+
+There is a normalized form of the comparison. The alternating-block proof also applies to $(2,1,2)$ and gives Gram exponent $2$ for $E_{\rho,5}$. Choose a regular Levi cutoff $T_5$ leaving $f$ untouched, and take $T_0=(T_5,0)+A\varpi_5^\vee$ with $A$ above the support of $\eta$ and large enough for Proposition~\ref{prop:maass-cusp}. If necessary increase $T_5$ to satisfy the other chamber inequalities. Then $\tau_2(T_0)=\tau_5(T_5)+5A/3$, where $\tau_5$ is the scalar height for $(2,1,2)$. Replacing $E_{\rho,5}$ by its unit-norm truncated wave $\widehat E_{\rho,5}$ in~\eqref{eq:maass-cusp-cancellation} shows that, up to a fixed measure constant, the ratio of the two normalized packet responses is
+\[
+ \sqrt{2\beta},e^{-5\beta A/3}
+ \frac{\left|\int_{-\infty}^{A}e^{5\rho u/3}\overline{\eta(u)}\,du\right|}
+      {\|\eta\|_2}.
+\]
+Cauchy--Schwarz bounds this by $\sqrt{3/5}$, independently of the zero, the translating height, and the height profile. Thus this class of rank-six cusp packets gives at most a fixed multiple of the underlying normalized rank-five response.
+
+\subsection{Generic Hecke packets in rank six}
+
+The generic packet gives a different test. For a prime $p$, put $p$ at the last position of the generic Fourier index and $1$ at the other positions. The Hecke eigenvalue in the convention with inducing Satake twists $p^{-s_j}$ is
+\[
+ H_{m,\rho}(p)=p^{-s_{2m}}
+ (1+\lambda_\phi(p)p^{-\rho})\sum_{j=0}^{m-1}p^{-2j\rho}.
+\]
+Indeed the prime eigenvalue is the sum of the twisted Satake parameters, with the trivial block contributing $1$ and the Maass block contributing $\lambda_\phi(p)$ before the twist. Equivalently one can use the first index with the contragredient exponents~\cite[Proposition~4.10]{GSWFirst}. After the common leading twist is removed, the only change in the geometric factor with $m$ is the tail $p^{-2m\rho}/(1-p^{-2\rho})$.
+
+For $m=2$, the first Fourier coefficient in the completed Whittaker convention of~\cite[Theorem~4.12]{GSWFirst} is, up to a factor independent of $\rho$,
+\begin{equation}\label{eq:maass-gl6-first}
+ A_6(\rho)=
+ \bigl[
+ \Lambda(1+\rho,\phi)^3
+ \Lambda(1+2\rho,\phi\times\widetilde\phi)
+ \Lambda_{\mathbb Q}(1+2\rho)
+ \Lambda(1+3\rho,\phi)
+ \bigr]^{-1}.
+\end{equation}
+The two fixed adjoint factors have been absorbed in the constant. The three adjacent pairs give the cube, the two pairs of distance two give the self-convolution and zeta factors, and the outer pair gives the last standard factor. In~\eqref{eq:maass-gl6-first} the completions use the gamma convention of that theorem.
+
+For a fixed $\phi$ and $\beta$ bounded below by any positive constant, the finite Euler factors in~\eqref{eq:maass-gl6-first} are bounded above and away from zero. Stirling therefore gives, uniformly for large positive $\gamma=\Im\rho$,
+\[
+ |A_6(\beta+i\gamma)|\asymp_{\phi,\beta_0}
+     e^{11\pi\gamma/2}\gamma^{-11\beta},\qquad \beta_0\le\beta<1.
+\]
+The degree times the shift distance, counted with multiplicity, sums to
+$3\cdot 2+2\cdot(4+1)+3\cdot2=22$. Each real gamma factor contributes the exponential $e^{-\pi |\Im s|/4}$ and power $(\Re s-1)/2$, with real parts of the fixed representation shifts summing to zero. This is the size in the completed Whittaker normalization, so a comparison with packet norms must retain the Whittaker integral in that same normalization.
+
+To make the remaining estimate explicit, let $P_{p,h}$ be a generic Poincar\'e series with character $(1,1,1,1,p)$ and a common compact torus seed $h$, and set $F=\sum_p b_p P_{p,h}$. Take truncation above its support. Unfolding, with the Eisenstein vector in the first argument of the inner product, gives
+\begin{equation}\label{eq:maass-gl6-generic}
+ \langle\widehat E_\rho,F\rangle
+ =\frac{A_6(\rho)}{\|\Lambda^TE_\rho\|}
+   \sum_p\overline{b_p}\,p^{-5/2}H_{2,\rho}(p)\,
+          \mathcal W_{p,h}(\rho).
+\end{equation}
+Here $\mathcal W_{p,h}$ is the torus integral of the archimedean spherical Whittaker function at that Fourier index against $\bar h$, with the unfolded Haar measure. The factor $p^{-5/2}$ is the Fourier-index factor in~\cite[Proposition~4.10]{GSWFirst}. In the same seed normalization the identity part of $\|F\|^2$ is a fixed measure constant times $\|h\|_2^2\sum_p|b_p|^2$. The other Bruhat terms belong to the full norm.
+
+For a separated packet $S$ of zeros, the Gram estimate gives
+\[
+ \sum_{\rho\in S}|\langle\widehat E_\rho,F\rangle|^2
+ \le \|G_S\|_{\mathrm{op}}\,\|F\|^2 .
+\]
+A lower bound for~\eqref{eq:maass-gl6-generic} on a right-hand substrip must be compared with an upper bound for the full packet norm in this same normalization. The last-cusp test proves that translating that test packet alone gives no gain, and the local Hecke sum isolates the part that saturates. Neither calculation estimates the oscillatory generic Whittaker integrals against the nonidentity terms in the packet norm. The present argument therefore yields a Gram theorem and a packet comparison, with the Maass zero-density estimate left open.
+
 \section[Positive Translation Lengths and the Type-A Scattering Barrier]{Positive Translation Lengths and the Type-$A$ Scattering Barrier}\label{sec:systoles}
 
 For a monic polynomial $P$ with roots $z_j$ and constant term $(-1)^n$, write
@@ -336,9 +450,12 @@ The cross-block shifts in the standard root product are differences of the cente
 More generally the same sign argument applies whenever a local or global normalizing factor has been independently written as a product of strings with positive slopes and denominator shift at least one. A classification of such strings for other root data, or a trace-positivity argument that goes beyond this pole-location calculation, is a separate question. The Vandermonde trace annihilator and Sonine-space comparisons in the exploratory calculations would require their own global trace and transform estimates.
 
 \section{Verification}
-Lean checks the finite Weyl-sum identity, the same-sign chamber-denominator lemma, the affine pole and local noncancellation deductions, and the stated elementary coefficient and congruence identities. Its local pole calculation takes the analytic factorization and numerator input as hypotheses. The Eisenstein continuation, formula for the mixed constant term, and family estimates are proved or invoked in the text. The systole script uses exact rational enclosures after polynomial root isolation; the Lean discriminant and coefficient lemmas are separate from this certificate.
+Lean checks the finite Weyl-sum identity, the same-sign chamber-denominator lemma, the affine pole and local noncancellation deductions, the alternating-block descent and normalization identities, and the stated elementary coefficient and congruence identities. Its local pole calculation takes the analytic factorization and numerator input as hypotheses. The Eisenstein continuation, formula for the mixed constant term, and family estimates are proved or invoked in the text. The systole script uses exact rational enclosures after polynomial root isolation; the Lean discriminant and coefficient lemmas are separate from this certificate.
 
 \begin{thebibliography}{99}
+\bibitem{ArthurIntro} J.~Arthur, \emph{An introduction to the trace formula}, in Harmonic Analysis, the Trace Formula, and Shimura Varieties, Clay Math. Proc. \textbf{4}, Amer. Math. Soc., 2005, 1--263.
+\bibitem{GSWFirst} D.~Goldfeld, E.~Stade and M.~Woodbury, \emph{The first coefficient of Langlands Eisenstein series for $\mathrm{SL}(n,\mathbb Z)$}, arXiv:2303.05442.
+\bibitem{LapidMueller} E.~Lapid and W.~M\"uller, \emph{Spectral asymptotics for arithmetic quotients of $\mathrm{SL}(n,\mathbb R)/\mathrm{SO}(n)$}, Duke Math. J. \textbf{149} (2009), 117--155.
 \bibitem{Banks1997} W.~D.~Banks, \emph{Twisted symmetric-square $L$-functions and the nonexistence of Siegel zeros on $\mathrm{GL}(3)$}, Duke Math. J. \textbf{87} (1997), 343--353.
 \bibitem{ErdosTuran1950} P.~Erd\H{o}s and P.~Tur\'an, \emph{On the distribution of roots of polynomials}, Ann. of Math. (2) \textbf{51} (1950), 105--119.
 \bibitem{GoldfeldGLn} D.~Goldfeld, \emph{Automorphic Forms and $L$-Functions for the Group $\mathrm{GL}(n,\mathbb R)$}, Cambridge University Press, 2006.
