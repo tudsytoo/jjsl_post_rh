@@ -21,61 +21,17 @@
 \maketitle
 
 \begin{abstract}
-Following Levent Alp\"oge's Lean-verified proof of the Riemann Hypothesis (RH) for $\zeta_{\mathbb{Q}}(s)$ and Generalized Riemann Hypothesis (GRH) for Dirichlet $L$-functions (November 2026), we revisit and extend Jorgenson and Lang's higher-rank Eisenstein program on $\mathrm{SL}_n(\mathbb{Z})\backslash\mathrm{SL}_n(\mathbb{R})/\mathrm{SO}(n)$. Throughout, we strictly distinguish \emph{unconditional} results (requiring no $\mathrm{GL}_1$-RH) from \emph{post-$\mathrm{GL}_1$-RH} results, and we never assume Grand RH or the Generalized Ramanujan Conjecture (GRC) for $\mathrm{GL}_2/\mathrm{GL}_n$ cusp forms.
-
-We establish four interconnected results:
-\begin{enumerate}[leftmargin=*,nosep]
-  \item \textbf{All-rank $(n!)^2 \to 1$ Borel--Bergman collapse and Siegel cusp calibration (Unconditional):} Specializing minimal-parabolic Borel Eisenstein series $E_{B_n}(g;\nu)$ at the Weyl-scaled zero rays $\nu^{(n)}_{\rho} = (1-\bar{\rho})\rho_{B_n}$ (and Taylor jets up to order $m_0 - 1$ at any multiple zero) annihilates all $(n!)^2 - 1$ non-identity Weyl cross-terms in Arthur's Maass--Selberg formula, leaving a single order-$(n-1)$ Bergman kernel with Pascal--Hankel determinant $\prod_{r=0}^{m_0-1}\binom{n-2+r}{r}$. Pairing this with an exterior-wedge Siegel cusp cutoff $T_{\mathrm{tr}}(M) = (\log M)\varpi_{n-1}^\vee + C_n\rho_{B_n}^\vee$ cancels the leading Schur growth $M^{\frac{n-1}{2}(1-\sigma)}$ identically for all $n \ge 2$, while Friedberg's compatibility law annihilates $n! - 2^{n-1}$ Bruhat cells. In rank $5$ ($\mathrm{SL}_6(\mathbb{Z})$), the resulting $20$-coset $S_6/(S_3\times S_3)$ Weyl-shift sum cancels ninth-order poles of size $3.94\times 10^{102}$ down to Keating--Snaith's sixth-moment constant $c_9 = \frac{42}{9!} = \frac{1}{8640}$.
-  \item \textbf{Post-RH completion of Jorgenson--Lang's \emph{Four Chapters} and effective $\mathrm{GL}_2$ bounds:} Under $\mathrm{GL}_1$-RH/GRH, all continuous $\mathrm{SL}_2$-Eisenstein branch cuts in \emph{Four Chapters} collapse from $(\frac{1}{3},1)$ onto $\operatorname{Re}(s)=\frac{2}{3}$, making holomorphic continuation across $(\frac{2}{3},1)$ strictly equivalent to Grand RH for all spherical $\mathrm{SL}_2$ Maass cusp forms and rendering Humphries--Thorner's Bombieri--Vinogradov theorem ($\theta < \frac{1}{72}$) $100\%$ effective for all level-$1$ Maass forms without GRC.
-  \item \textbf{Non-GRC $\mathrm{GL}_7$ positivity, critical-slope $p$-stabilization, and $\mathrm{sym}^2$ zero density:} Auditing unitary theta chains against $\mathrm{GL}_2$ forms, we prove $\Lambda_{\mathbf{1}^{\boxplus 2}\boxplus f^{\boxplus 2}\boxplus\mathrm{sym}^2 f}(p^r) = (1+\alpha_p^r+\beta_p^r)^2\log p \ge 0$ without GRC, prove that critical-slope $p$-stabilization $f_\beta(z)=f(z)-u_p f(pz)$ restores $p^{m(k-1)}$-divisibility (verified $\bmod\,11^{13}$ on Ramanujan's $\Delta_{12}$), and establish an exact $Q^{12}\to Q^8$ conductor drop for $\mathrm{sym}^2\psi_i\times\mathrm{sym}^2\psi_j$ giving optimal $O(r_m^{-1/2+\epsilon})$ Quantum Unique Ergodicity for almost all $\psi_m$.
-  \item \textbf{Exact $\mathrm{SL}_3(\mathbb{Z})$ and $\mathrm{SL}_4(\mathbb{Z})$ geodesic systoles and the Universal Lie Barrier (Unconditional):} By Vieta root cutoffs and an exhaustive $3{,}025$-quartic certificate, we prove that the shortest irreducible closed geodesic on $\mathrm{SL}_4(\mathbb{Z})\backslash X_4$ ($R_{\mathrm{sys}}(\mathrm{SL}_4) = 0.3373778\dots$, achieved uniquely at $X^4\pm X+1$, $\Delta=+229$) is \emph{strictly shorter} than on $\mathrm{SL}_3(\mathbb{Z})\backslash X_3$ ($R_{\mathrm{sys}}(\mathrm{SL}_3) = 0.3443977\dots$), establish the asymptotic trinomial law $\sqrt{n}\,R(X^n-X-1)\to\frac{\pi}{2\sqrt{3}}$, and prove a Universal Gindikin--Karpelevich Barrier explaining why pure $L^2$ self-adjointness on any single Lie group cannot cross $\operatorname{Re}(\rho) = 1$.
-\end{enumerate}
-The algebraic, combinatorial, and finite modular-arithmetic backbones of all four parts are formally verified in Lean~4 + Mathlib4 (\texttt{JJSLPostRH}, zero \texttt{sorry}s, zero custom axioms).
+We study two ways to detect zero data in spherical Eisenstein series on arithmetic quotients of $\mathrm{SL}_n(\mathbb R)$. For any same-sign packet of zeta-zero ordinates, the Maass--Selberg Gram matrix reduces to a single Bergman kernel in every rank. We compute the finite-height jet determinant and a rank bound uniform in packet size. For an even level-one Hecke--Maass form, a mixed $P_{2,1}$-to-$P_{1,2}$ heat projection detects every standard $L$-zero in the critical strip with its multiplicity. We also evaluate a balanced Weyl-shift model, certify positive translation-length minima in degrees three and four, and prove a trinomial small-length asymptotic. The analytic deductions and the scope of the accompanying Lean lemmas are specified separately.
 \end{abstract}
 
 \tableofcontents
 
-\section{Introduction and Reader's Guide}
+\section{Introduction}
+Jorgenson and Lang proposed heat--Eisenstein series as a way to organize the spectral data of lower-rank Levi subgroups inside higher-rank quotients~\cite{JJSL1593,JJSLFourChapters}. Here the maximal-parabolic lift detects zeros of an individual $\mathrm{GL}_2$ form in rank two. Separately, the minimal-parabolic lift makes the geometry of packets of zeta zeros explicit in every rank. The resulting kernel exists for parameters on either side of the critical line. A zero restriction would require an estimate on the lifted object beyond its Gram positivity.
 
-\subsection{What Changed After $\mathrm{GL}_1$-RH---and What Remains Open}
-In November 2026, Levent Alp\"oge released a Lean-4 verified proof of the Riemann Hypothesis (RH) for $\zeta_{\mathbb{Q}}(s)$ and the Generalized Riemann Hypothesis (GRH) for Dirichlet $L$-functions~\cite{Alpoge2026}. Every nontrivial zero of $\zeta_{\mathbb{Q}}(s)$ or a Dirichlet $L$-function $L(s,\chi)$ is now known to lie on the critical line $\operatorname{Re}(s) = \frac{1}{2}$.
+The fixed Maass block and the same-sign Borel calculation are unconditional. When used below, abelian RH or GRH is identified as such~\cite{Alpoge2026}. The ordinary sixth zeta moment, zero-density estimates and rates of quantum unique ergodicity require additional analytic input. The model or local calculations below specify which parts are available.
 
-Rather than closing analytic number theory, this milestone sharpens three major frontiers that remain completely open:
-\begin{enumerate}[leftmargin=*]
-  \item \textbf{Non-abelian $\mathrm{GL}_2$ and $\mathrm{GL}_n$ $L$-functions:} Alp\"oge's proof operates on abelian ($\mathrm{GL}_1$) $L$-functions via chains of definite unitary theta lifts. Grand RH and the Generalized Ramanujan Conjecture (GRC) for $\mathrm{SL}_2(\mathbb{Z})$ Maass cusp forms $\psi_m$ and their symmetric powers $\mathrm{sym}^k\psi_m$ remain wide open.
-  \item \textbf{Higher moments of $\zeta(\frac{1}{2}+it)$:} Even knowing RH, the asymptotic formula for the sixth moment $\int_0^T |\zeta(\frac{1}{2}+it)|^6\,dt \sim \frac{42}{9!}a_3 T(\log\frac{T}{2\pi})^9$ conjectured by Conrey--Ghosh and Keating--Snaith~\cite{CFKRS2005} has never been proved, because controlling higher-rank off-diagonal terms requires untangling combinatorial explosions in $\mathrm{GL}_n$ spectral formulas.
-  \item \textbf{Higher-rank geometry of locally symmetric spaces:} The spaces $X_n = \mathrm{SL}_n(\mathbb{R})/\mathrm{SO}(n)$ modulo $\Gamma_n = \mathrm{SL}_n(\mathbb{Z})$ carry rich geodesic and spectral geometry whose basic invariants---such as exact geodesic systoles and optimal truncation profiles---are still poorly understood for $n \ge 4$.
-\end{enumerate}
-
-The unifying theme of this paper is the program initiated by Jorgenson and Lang~\cite{JJSL1593,JJSLFourChapters}: embedding $\zeta(s)$ and $\mathrm{GL}_2$ cusp forms as boundary waves (Eisenstein series) on $\Gamma_n\backslash X_n$. In rank $1$ ($\mathrm{SL}_2$), everything sits on a single vertical line; in higher rank ($\mathrm{SL}_n$, $n \ge 3$), extra Cartan directions allow one to decouple continuous $\mathrm{GL}_1$ strata from $\mathrm{GL}_2$ cusp forms, collapse $(n!)^2$-term Weyl sums to a single term, and isolate the exact arithmetic obstructions blocking a non-abelian extension of Alp\"oge's method.
-
-\subsection{Overview of Results and Verification Status}
-To keep hypothesis hygiene and formal verification completely transparent, Table~\ref{tab:overview} summarizes every main theorem in this paper, stating whether it is \emph{unconditional} or uses \emph{post-$\mathrm{GL}_1$-RH/GRH}~\cite{Alpoge2026}, and listing the corresponding Lean~4 theorem in our verified repository \texttt{JJSLPostRH}.
-
-\begin{table}[h]
-\centering
-\small
-\begin{tabular}{@{}llll@{}}
-\toprule
-Result & Section & Hypotheses & Formal / Numerical Verification \\
-\midrule
-$(n!)^2\to 1$ Borel--Bergman \& Jet Collapse & \S\ref{sec:borel_bergman} & Unconditional & Lean~4 (\texttt{borel\_maass\_selberg\_collapse}) + 50-digit ($n\le 5$) \\
-Siegel Cusp Calibration ($\tau_n = \frac{n-1}{2}\log M$) & \S\ref{sec:siegel_sixth} & Unconditional & Lean~4 (\texttt{siegel\_cusp\_tau\_cancellation}) + 50-digit \\
-Rung-$n$ Squeeze ($A_n^* = 2 + \frac{1}{n}$) & \S\ref{sec:siegel_sixth} & Moment $M_n(T)$ & Lean~4 (\texttt{gln\_squeeze\_peak\_slope}) \\
-$20$-Coset $\mathrm{SL}_6$ Sixth Moment ($c_9 = \frac{42}{9!}$) & \S\ref{sec:siegel_sixth} & Unconditional & 185-digit cancellation ($3.94\times 10^{102}\to O(1)$) \\
-Post-RH \emph{Four Chapters} \& Effective BV & \S\ref{sec:post_rh_gl2} & $\mathrm{GL}_1$-RH/GRH & Lean~4 (\texttt{four\_chapters\_post\_rh\_collapse}) \\
-$\mathrm{GL}_7$ Square \& $\Delta_{12}\bmod 11^{13}$ Stabilization & \S\ref{sec:post_rh_gl2} & Unconditional* & Lean~4 (\texttt{isobaric\_gl7\_landau\_nonneg}, \texttt{ramanujan\_delta\_11adic\_cert}) \\
-$\mathrm{sym}^2$ $Q^{12}\to Q^8$ Drop \& QUE Rate & \S\ref{sec:post_rh_gl2} & $\mathrm{GL}_1$-RH & Analytic + 50-digit Watson limit ($\pi$) \\
-$\mathrm{SL}_4(\mathbb{Z})$ Systole ($0.3374 < 0.3444$) & \S\ref{sec:systoles} & Unconditional & Lean~4 (\texttt{sl4\_vieta\_trace\_bound}, \texttt{sl4\_systole\_quartic\_disc}) + $3{,}025$ audit \\
-Parseval Law ($\sqrt{n}R \to \frac{\pi}{2\sqrt{3}}$) & \S\ref{sec:systoles} & Unconditional & Analytic + 50-digit ($n\le 101$) \\
-Universal GK String-Length Barrier & \S\ref{sec:systoles} & Unconditional & Lean~4 (\texttt{universal\_gk\_string\_length\_barrier}) \\
-\bottomrule
-\end{tabular}
-\caption{Summary of results, logical dependencies, and formal/numerical verification in \texttt{JJSLPostRH}. (*In Theorem~\ref{thm:gl7_dwork}, the algebraic square and $p$-stabilization are unconditional; $\zeta(s)^2\neq 0$ on $\operatorname{Re}(s)>\frac{1}{2}$ uses $\mathrm{GL}_1$-RH.)}
-\label{tab:overview}
-\end{table}
-
-\section{Notation and Small-Rank Intuition ($n = 2, 3$)}\label{sec:notation}
+\section[Notation and Small-Rank Intuition]{Notation and Small-Rank Intuition ($n = 2, 3$)}\label{sec:notation}
 
 Let $G_n = \mathrm{SL}_n(\mathbb{R})$, $K_n = \mathrm{SO}(n)$, $X_n = G_n/K_n$, and $\Gamma_n = \mathrm{SL}_n(\mathbb{Z})$. By the Iwasawa decomposition, every $g \in G_n$ factors as $g = n a k$ with $n$ upper-triangular unipotent, $a = \operatorname{diag}(a_1,\dots,a_n)$ positive diagonal with $\prod_{i=1}^n a_i = 1$, and $k \in K_n$. Writing $H(g) = (\log a_1, \dots, \log a_n) \in \mathfrak{a}_0 := \{H\in\mathbb{R}^n : \sum_{i=1}^n h_i = 0\}$, we equip $\mathfrak{a}_0$ with the standard trace inner product $\langle H, H'\rangle = \sum_{i=1}^n h_i h_i'$.
 
@@ -95,17 +51,17 @@ and admits meromorphic continuation to $\mathfrak{a}_{0,\mathbb{C}}^*$. Its cons
 \end{equation}
 
 \begin{example}[Why $(n!)^2$ blows up---and why specializing to a zero fixes it]\label{ex:n3_intuition}
-For $n = 2$, $S_2$ has $2$ elements, so the $L^2$-inner product of two Arthur-truncated Eisenstein series $\Lambda^T E_{B_2}$ has $2^2 = 4$ terms. For $n = 3$, $S_3$ has $6$ elements and the Maass--Selberg inner product has $6^2 = 36$ terms; for $n = 5$, it has $120^2 = 14{,}400$ terms.
+For $n = 2$, $S_2$ has $2$ elements, so the $L^2$-inner product of two Arthur-truncated Eisenstein series $\Lambda^T E_{B_2}$ has $2^2 = 4$ terms. For $n = 3$, $S_3$ has $6$ elements and the Maass--Selberg inner product has $6^2 = 36$ terms. For $n = 5$, it has $120^2 = 14{,}400$ terms.
 
 Now look at the intertwining factor $M(w,\nu)$ in~\eqref{eq:const_term} when we restrict $\nu$ to the one-dimensional ray $\nu = w_0 \rho_{B_n}$. On $\rho_{B_n}$, every positive root $\alpha_{ij}$ simply evaluates to its height $j - i \ge 1$. In particular, every \emph{simple} root $\alpha_j = \alpha_{j,j+1}$ evaluates to $1$, so $\langle\nu,\alpha_j^\vee\rangle = w_0$. If we set $w_0 = 1 - \bar{\rho}$ where $\rho$ is a nontrivial zero of $\zeta(s)$, then $\Lambda_{\mathbb{Q}}(w_0) = \Lambda_{\mathbb{Q}}(1 - \bar{\rho}) = \overline{\Lambda_{\mathbb{Q}}(\rho)} = 0$! Since every permutation $w \neq \mathrm{id}$ in $S_n$ must invert at least one adjacent pair $(j, j+1)$, the product $M(w, w_0\rho_{B_n})$ contains at least one factor $\Lambda_{\mathbb{Q}}(w_0)/\Lambda_{\mathbb{Q}}(1 + w_0) = 0$. Provided no other factor in $M(w,\nu)$ has a pole, \emph{every single one of the $n! - 1$ non-identity intertwining scalars vanishes identically}, collapsing all $(n!)^2$ terms to the single $(\mathrm{id},\mathrm{id})$ term!
 \end{example}
 
-\section{All-Rank $(n!)^2 \to 1$ Borel--Bergman Collapse and Multiple-Zero Jets}\label{sec:borel_bergman}
+\section[All-Rank Borel--Bergman Collapse and Multiple-Zero Jets]{All-Rank $(n!)^2 \to 1$ Borel--Bergman Collapse and Multiple-Zero Jets}\label{sec:borel_bergman}
 
-In Goldfeld's 1994 appendix to~\cite{JJSL1593}, constructing a tractable Hilbert-space Gram matrix for zero-specialized $\mathrm{GL}_n$ Eisenstein series was obstructed by the $(n!)^2$ Weyl cross-terms in Arthur's truncation formula~\cite{Arthur1982}. Example~\ref{ex:n3_intuition} gives the heuristic; the subtle analytical point is verifying that no $0/0$ indeterminacies occur in the denominators of $M(w,\nu)$ or in Arthur's chamber denominators $\langle w_1\nu_1 + w_2\bar{\nu}_2, \alpha_j^\vee\rangle$, even when $\rho$ is a multiple zero of multiplicity $m_0 \ge 2$ or lies off the critical line. Our first main theorem proves this unconditionally across all ranks $n \ge 2$.
+In Goldfeld's 1994 appendix to~\cite{JJSL1593}, constructing a tractable Hilbert-space Gram matrix for zero-specialized $\mathrm{GL}_n$ Eisenstein series was obstructed by the $(n!)^2$ Weyl cross-terms in Arthur's truncation formula~\cite{Arthur1982}. Example~\ref{ex:n3_intuition} gives the heuristic. The analytic point is verifying that no $0/0$ indeterminacies occur in the denominators of $M(w,\nu)$ or in Arthur's chamber denominators $\langle w_1\nu_1 + w_2\bar{\nu}_2, \alpha_j^\vee\rangle$, even when $\rho$ is a multiple zero of multiplicity $m_0 \ge 2$ or lies off the critical line. Our first main theorem proves this unconditionally across all ranks $n \ge 2$.
 
 \begin{theorem}[Unconditional All-Rank $(n!)^2 \to 1$ Borel--Bergman and Jet Collapse]\label{thm:all_rank_bergman}
-Let $\{\rho_1,\dots,\rho_R\}$ be any nontrivial zeros of $\zeta(s)$ in the critical strip $0 < \operatorname{Re}(s) < 1$ ($\operatorname{Im}\rho_r \neq 0$), set $w_r := 1 - \bar{\rho}_r$, and let $T = \sum_{j=1}^{n-1} T_j \varpi_j^\vee \in \mathfrak{a}_0^+$ be any regular Arthur truncation parameter.
+Let $\{\rho_1,\dots,\rho_R\}$ be nontrivial zeros of $\zeta(s)$ with ordinates of the same nonzero sign. Set $w_r=1-\bar\rho_r$ and take $T=\sum_{j=1}^{n-1} T_j\varpi_j^\vee$ in the regular range of the Maass--Selberg formula.
 \begin{enumerate}[leftmargin=*]
   \item \textbf{Exact $(n!)^2 \to 1$ Gram Collapse:} All $n! - 1$ non-identity intertwining scalars $M(w, w_r\rho_{B_n})$ ($w \in S_n\setminus\{\mathrm{id}\}$) vanish identically without $0/0$ indeterminacies. Consequently, the Maass--Selberg inner product of the truncated Eisenstein waves $\Psi^{(n)}_r := \Lambda^T E_{B_n}(\cdot; w_r\rho_{B_n})$ collapses to the single $(\mathrm{id},\mathrm{id})$ weighted Bergman kernel of order $n - 1$:
   \begin{equation}\label{eq:bergman_gram}
@@ -119,15 +75,17 @@ Let $\{\rho_1,\dots,\rho_R\}$ be any nontrivial zeros of $\zeta(s)$ in the criti
   \begin{equation}\label{eq:exp_decoupling}
     \big\|C^{(n)} - I_R\big\|_{\mathrm{op}} \;\le\; 2\sum_{k=1}^{R-1}\left(1 + \frac{k^2\Delta^2}{4(1-\sigma)^2}\right)^{-(n-1)/2} \;\xrightarrow{\;n\to\infty\;}\; 0.
   \end{equation}
-  \item \textbf{Higher-Multiplicity Jet Collapse ($m_0 \ge 2$):} Suppose $\rho_0 = \beta_0 + i\gamma_0$ has multiplicity $m_0 \ge 2$. Then the divided Taylor jets $\tilde{\Psi}^{(n)}_{0,k} := \frac{1}{k!}\partial_w^k|_{w=w_0}\Lambda^T E_{B_n}(\cdot; w\rho_{B_n})$ ($0 \le k \le m_0 - 1$) also suffer identical vanishing of all $(n!)^2 - 1$ non-identity Weyl pairs (which switch on sharply at order $k = m_0$), yielding
+  \item \textbf{Higher-Multiplicity Jet Collapse ($m_0 \ge 2$):} Suppose $\rho_0 = \beta_0 + i\gamma_0$ has multiplicity $m_0 \ge 2$. Then the divided Taylor jets $\tilde{\Psi}^{(n)}_{0,k} := \frac{1}{k!}\partial_w^k|_{w=w_0}\Lambda^T E_{B_n}(\cdot; w\rho_{B_n})$ ($0 \le k \le m_0 - 1$) also suffer identical vanishing of all $(n!)^2 - 1$ non-identity Weyl pairs (each vanishes to at least the required order), yielding
   \[
     \tilde{J}^{(n)}_{k,\ell}(\rho_0; T) \;:=\; \langle\tilde{\Psi}^{(n)}_{0,k}, \tilde{\Psi}^{(n)}_{0,\ell}\rangle_{L^2} \;=\; \frac{c_{\mathrm{vol},n}}{k!\,\ell!}\,\left.\frac{d^{k+\ell}}{dz^{k+\ell}}\left(\frac{e^{z\tau_n(T)}}{z^{n-1}}\right)\right|_{z = 2(1-\beta_0)}.
   \]
-  At $\beta_0 = \frac{1}{2}$ as $T \to 0^+$, the jet Gram determinant evaluates in closed form as a Pascal--Hankel product:
+  Put $d=n-1$, $a=2(1-\beta_0)$, $m=m_0$ and $\tau=\tau_n(T)$. The determinant at finite truncation height is
   \begin{equation}\label{eq:pascal_hankel}
-    \det_{0 \le k,\ell < m_0}\!\left[\frac{(n - 2 + k + \ell)!}{(n - 2)!\,k!\,\ell!}\right] \;=\; \prod_{r=0}^{m_0 - 1}\binom{n - 2 + r}{r}.
+    \det\tilde J^{(n)}=
+    (c_{\mathrm{vol},n}e^{a\tau})^{m}\,
+    a^{-md-m(m-1)}\prod_{j=0}^{m-1}\binom{d-1+j}{j}.
   \end{equation}
-  Moreover, at the balanced truncation height $\tau_n(T) = n - 1$, the zero-value wave and its first derivative jet are strictly orthogonal for every rank: $\langle\tilde{\Psi}^{(n)}_{0,0}, \tilde{\Psi}^{(n)}_{0,1}\rangle_{L^2} \equiv 0$.
+  Whenever $\tau=d/a$ is in the admissible range, the zeroth and first jets are orthogonal.
 \end{enumerate}
 \end{theorem}
 
@@ -138,19 +96,49 @@ For any positive root $\alpha_{ij} = e_i - e_j$ of height $m = j - i \ge 1$, $\l
 \emph{Step 2 (Order-$m_0$ vanishing of non-identity scalars).}
 Every permutation $w \in S_n \setminus \{\mathrm{id}\}$ has at least one descent $j \in \{1,\dots,n-1\}$ with $w(j) > w(j+1)$, contributing the height-$1$ factor $\Lambda_{\mathbb{Q}}(w_r)/\Lambda_{\mathbb{Q}}(1 + w_r)$. At $w_0 = 1 - \bar{\rho}_0$, the functional equation $\Lambda_{\mathbb{Q}}(1 - \bar{\rho}_0) = \overline{\Lambda_{\mathbb{Q}}(\rho_0)}$ ensures that $\Lambda_{\mathbb{Q}}(w)$ vanishes to order $m_0$ at $w = w_0$, while every other factor in $M(w, w\rho_{B_n})$ is holomorphic there. Hence $M(w, w\rho_{B_n}) = O((w - w_0)^{m_0})$ for all $w \neq \mathrm{id}$.
 
-\emph{Step 3 (Non-vanishing of Arthur's chamber denominators).}
-In Arthur's Maass--Selberg formula~\cite{Arthur1982}, the $(w_1, w_2)$ term carries denominator $\prod_{j=1}^{n-1}\langle w_1(w_r\rho_{B_n}) + w_2(\bar{w}_s\rho_{B_n}), \alpha_j^\vee\rangle$. Each factor has the form $d_1 w_r + d_2 \bar{w}_s$ for nonzero integers $d_1, d_2 \in \mathbb{Z}\setminus\{0\}$. For a single zero ($\rho_r = \rho_s = \rho_0$), its imaginary part is $(d_1 - d_2)\gamma_0$ and its real part is $(d_1 + d_2)(1-\beta_0)$. Since $\gamma_0 \neq 0$ and $1 - \beta_0 > 0$, simultaneous vanishing would force $d_1 - d_2 = d_1 + d_2 = 0$, contradicting $d_1, d_2 \neq 0$. Thus every non-identity $(w_1, w_2)$ term vanishes to order $\ge m_0$ at $w = w_0$. Applying Leibniz's rule up to order $m_0 - 1$ kills all $(n!)^2 - 1$ non-identity terms, leaving only $(\mathrm{id},\mathrm{id})$.
+\emph{Chamber denominators.}
+Every chamber factor in the Maass--Selberg sum has the form $d_1 w_r+d_2\bar w_s$ for nonzero real integers $d_1,d_2$. Its real part can vanish only if $d_1,d_2$ have opposite signs, since $\Re(w_r),\Re(w_s)>0$. Its imaginary part is then a sum of two nonzero contributions of the same sign. The factors stay nonzero in a neighborhood of the specialized pair. The two minimal-parabolic Eisenstein series are holomorphic there by the standard constant-term criterion. In this criterion, proper constant terms decompose into lower-rank minimal Eisenstein series. Holomorphy of their minimal constant terms propagates by induction in the Levi rank. At each stage a putative leading Laurent coefficient with zero proper constant terms is cuspidal, while unfolding makes it orthogonal to cusp forms. Thus the identity Weyl term gives the Gram formula and can be differentiated in the two parameters, with a conjugate parameter on the second side.
 
-\emph{Step 4 (Evaluation of $\tau_n$, decoupling, and Pascal--Hankel identity).}
-By~\eqref{eq:weyl_rho}, $\langle \rho_{B_n}, \varpi_j^\vee\rangle = \sum_{k=0}^{j-1}\frac{n - 1 - 2k}{2} = \frac{j(n - j)}{2}$, giving~\eqref{eq:bergman_gram}--\eqref{eq:tau_n}. For normalized vectors, $|C^{(n)}_{rs}| = \big(1 + \frac{(\gamma_r - \gamma_s)^2}{(2 - \beta_r - \beta_s)^2}\big)^{-(n-1)/2}$; Gershgorin's circle theorem yields~\eqref{eq:exp_decoupling}. Standard Chu--Vandermonde $LU$-factorization of the binomial matrix $\binom{n-2+k+\ell}{k}\binom{n-2+k+\ell}{\ell}$ gives~\eqref{eq:pascal_hankel}. Finally, $\frac{d}{dz}(e^{(n-1)z}/z^{n-1})\big|_{z=1} = (n-1)e^{n-1}(1 - 1) = 0$, proving balanced orthogonality.
+\emph{Decoupling and jets.}
+The normalized entry has modulus
+\[
+ \left(\frac{2\sqrt{\Re(w_r)\Re(w_s)}}{|w_r+\bar w_s|}\right)^d
+ \le \left(1+\frac{(\gamma_r-\gamma_s)^2}{4(1-\sigma)^2}\right)^{-d/2}.
+\]
+Ordering the ordinates and summing each row proves~\eqref{eq:exp_decoupling}. For the determinant, write
+\[
+ \frac{e^{\tau z}}{z^d}
+ =\frac{1}{\Gamma(d)}\int_0^\infty e^{(\tau-x)z}x^{d-1}\,dx.
+\]
+After differentiating and substituting $y=ax$, this is the Gram matrix of $(\tau-y/a)^j/j!$ for the probability measure $e^{-y}y^{d-1}dy/\Gamma(d)$, times $c_{\mathrm{vol},n}e^{a\tau}a^{-d}$. Monic Laguerre polynomials have squared norms $j!\Gamma(d+j)/\Gamma(d)$ in that measure. Multiplying by the squared leading coefficients $a^{-2j}/(j!)^2$ yields~\eqref{eq:pascal_hankel}. The first derivative vanishes precisely when $\tau=d/a$.
 \end{proof}
 
-\begin{table}[h]
+\begin{corollary}[A rank bound independent of packet size]
+For $n>2$, put $b=2(1-\sigma)/\Delta$. The bound in~\eqref{eq:exp_decoupling} is at most
+\[
+ b\sqrt\pi\,\frac{\Gamma((n-2)/2)}{\Gamma((n-1)/2)}.
+\]
+In particular, $\Delta\sqrt n\to\infty$ suffices for convergence to the identity for growing finite packets with a common lower real-part bound.
+\end{corollary}
+\begin{proof}
+Replace the decreasing summand by its integral over $[0,\infty)$ and evaluate the beta integral.
+\end{proof}
+
+\begin{remark}[Opposite signs]
+For a conjugate pair at a simple zero in rank one, the mixed Weyl terms are proportional to
+\[
+ \frac{c(v)e^{(u-v)\tau}-c(u)e^{-(u-v)\tau}}{u-v},
+ \qquad c(z)=\frac{\Lambda_{\mathbb Q}(z)}{\Lambda_{\mathbb Q}(1+z)}.
+\]
+They tend to $-c'(u)\ne0$ as $v\to u$ at the zero. The same-sign condition excludes this collision. In the opposite-sign case, the same proof applies to each pair for which the chamber denominators are nonzero.
+\end{remark}
+
+\begin{table}[ht]
 \centering
 \small
 \begin{tabular}{@{}lcccc@{}}
 \toprule
-Group $\Gamma_n$ & Weyl Pairs $(n!)^2$ & True Zeros $(\rho_1,\rho_2)$ Rel.\ Err. & Off-Line $\beta_2=0.78$ Err. & $m_0=3$ Jet Non-Id Err. \\
+Group $\Gamma_n$ & Weyl Pairs $(n!)^2$ & True-zero error & Off-line model error & Jet-model error \\
 \midrule
 $\mathrm{SL}_2(\mathbb{Z})$ & $4 \to 1$        & $0.0$                  & $0.0$                  & $0.0$ \\
 $\mathrm{SL}_3(\mathbb{Z})$ & $36 \to 1$       & $1.158\times 10^{-51}$ & $0.0$                  & $0.0$ \\
@@ -158,205 +146,214 @@ $\mathrm{SL}_4(\mathbb{Z})$ & $576 \to 1$      & $8.890\times 10^{-51}$ & $8.049
 $\mathrm{SL}_5(\mathbb{Z})$ & $14{,}400 \to 1$ & $1.903\times 10^{-51}$ & $2.149\times 10^{-50}$ & --- \\
 \bottomrule
 \end{tabular}
-\caption{50-digit direct evaluation of all $(n!)^2$ Arthur Maass--Selberg terms confirming the $(n!)^2\to 1$ collapse and $m_0=3$ Taylor-jet collapse.}
+\caption{Numerical checks of the Weyl-sum algebra. The off-line and multiple-zero inputs are model data.}
 \label{tab:borel_collapse}
 \end{table}
 
-\section{Siegel Cusp Calibration, Rung-$n$ Squeeze, and the $\mathrm{SL}_6(\mathbb{Z})$ Sixth-Moment Limit}\label{sec:siegel_sixth}
+\section{Cusp Calibration and a Balanced Weyl Sum}\label{sec:siegel_sixth}
 
-\subsection{Why Generic Packets Normally Suffer Exponential Cusp Penalties---and How to Cancel Them}
-To extract arithmetic information from $\Psi^{(n)}_r = \Lambda^T E_{B_n}(\cdot; w_r\rho_{B_n})$ via Bessel's inequality, one pairs $\Psi^{(n)}_r$ against a compactly supported Whittaker--Poincar\'e packet
+\begin{proposition}[Exterior-power cutoff and leading Hecke scale]
+Consider a Whittaker--Poincar\'e seed with bounded unipotent coordinates. Suppose its first diagonal entry is comparable to $M^{-(n-1)/n}$ and each remaining entry to $M^{1/n}$. For sufficiently large fixed $C$, set
 \[
-  \mathcal{P}_n(g) \;=\; \sum_{M < m \le 2M} b_m\, P_{(m,1,\dots,1)}^{\mathrm{unit}}(g; h),
+ T=(\log M)\varpi_{n-1}^{\vee}+C\rho_{B_n}.
 \]
-whose seed $h \in C_c^\infty([c_1,c_2]^{n-1})$ is supported near $y_1 \asymp M^{-1}$ and $y_2 \asymp \dots \asymp y_{n-1} \asymp 1$. If we choose the truncation parameter $T_{\mathrm{tr}}$ above the maximum cusp height reached by $\operatorname{supp}(\mathcal{P}_n)$, then Arthur truncation does not touch $\mathcal{P}_n$ and the inner product unfolds with \emph{zero truncation error} to exact $\mathrm{GL}_n$ Schur polynomials.
-
-However, a naive isotropic cutoff $T_1 = \dots = T_{n-1} = \log M$ inflates $\tau_n(T) = \frac{n(n^2-1)}{12}\log M$, causing the normalization factor $\|\Psi^{(n)}_r\|_{L^2} \asymp e^{(1-\sigma)\tau_n(T)}$ to grow like $M^{O(n^3)}$ and drown out the signal! Our next theorem shows that generic packets actually penetrate the Siegel cusp along a \emph{single} fundamental coweight $(\log M)\varpi_{n-1}^\vee$, giving $\tau_n = \frac{n-1}{2}\log M$---which cancels the leading Schur eigenvalue $M^{\frac{n-1}{2}(1-\sigma)}$ \emph{identically} across every rank $n \ge 2$.
-
-\begin{theorem}[Exterior-Wedge Siegel Calibration, Norm Cancellation, and $2^{n-1}$ Bruhat Collapse]\label{thm:siegel_calibration}
-\begin{enumerate}[leftmargin=*]
-  \item \textbf{Zero-Error Unfolding:} Whenever $\langle\varpi_j, T_{\mathrm{tr}}\rangle > \sup_{g\in\operatorname{supp}(\mathcal{P}_n)}\langle\varpi_j, H(g)\rangle$ for $1 \le j \le n-1$,
-  \[
-    \langle\mathcal{P}_n, \Lambda^{T_{\mathrm{tr}}}E_{B_n}(\cdot; w_r\rho_{B_n})\rangle \;=\; \langle\mathcal{P}_n, E_{B_n}(\cdot; w_r\rho_{B_n})\rangle,
-  \]
-  unfolding with identically zero truncation error to the $\mathrm{GL}_n$ Schur Hecke eigenvalues $\lambda_{B_n}((m,1,\dots,1); w_r\rho_{B_n})$.
-  \item \textbf{Exact Exterior-Wedge Cusp Penetration:} On $y_1 \asymp M^{-1}$, $y_2\asymp\dots\asymp y_{n-1}\asymp 1$, the diagonal part satisfies $a(M) \asymp \operatorname{diag}(M^{-(n-1)/n}, M^{1/n},\dots,M^{1/n})$. By bottom-up Gram--Schmidt orthogonalization of rows,
-  \[
-    e^{\langle\varpi_j, H(\gamma g)\rangle} \;=\; \big\|(e_{j+1}^T \wedge \dots \wedge e_n^T)\,\gamma g\big\|^{-1} \qquad (1 \le j \le n-1).
-  \]
-  Maximizing over $\gamma \in \mathrm{SL}_n(\mathbb{Z})$ selects the $n - j$ smallest singular values of $a(M)$, namely $M^{-(n-1)/n}(M^{1/n})^{n-j-1} = M^{-j/n}$. Hence
-  \begin{equation}\label{eq:siegel_height}
-    \sup_{\gamma \in \mathrm{SL}_n(\mathbb{Z}),\, g \in \operatorname{supp}(h)} \langle\varpi_j, H(\gamma g)\rangle \;=\; \frac{j}{n}\log M + O_n(1), \qquad T_{\mathrm{tr}}(M) \;=\; (\log M)\varpi_{n-1}^\vee + C_n\rho_{B_n}^\vee.
-  \end{equation}
-  Summing over $\rho_{B_n} = \sum_{j=1}^{n-1}\varpi_j$ yields the exact linear-in-$n$ truncation height
-  \begin{equation}\label{eq:tau_linear}
-    \tau_n\big(T_{\mathrm{tr}}(M)\big) \;=\; \left(\sum_{j=1}^{n-1}\frac{j}{n}\right)\log M + O_n(1) \;=\; \frac{n - 1}{2}\log M + O_n(1).
-  \end{equation}
-  \item \textbf{Identical Norm Cancellation and Friedberg Bruhat Annihilation:} Dividing the Hecke eigenvalue $\lambda_{B_n}((m,1,\dots,1); w_r\rho_{B_n}) = m^{+\frac{n-1}{2}w_r}\sum_{d_1\cdots d_n=m}\prod_{k=1}^{n-1}d_k^{-(n-k)w_r}$ by $\sqrt{G^{(n)}_{rr}(T_{\mathrm{tr}}(M))} \asymp_n (1-\sigma)^{-(n-1)/2}M^{+\frac{n-1}{2}(1-\sigma)}$ cancels the growth factor $M^{+\frac{n-1}{2}(1-\sigma)}$ identically for every $n \ge 2$ and $\sigma\in(0,1)$. Simultaneously, in the Kuznetsov expansion of $\|\mathcal{P}_n\|_{L^2}^2$, Friedberg's unipotent compatibility law~\cite{Friedberg1987} ($w(i) < w(i+1) \implies w(i+1) = w(i)+1$) forces exactly $n! - 2^{n-1}$ of the $n!$ Bruhat--Kloosterman cells to vanish identically.
-\end{enumerate}
-\end{theorem}
-
-\subsection{Pre-RH Moment-to-Density Cascade and the $\mathrm{SL}_6(\mathbb{Z})$ Sixth-Moment Constant}
-To understand how higher-rank moments constrain hypothetical off-line zeros without assuming RH, we record the exact rung-$n$ trade-off between Ingham--H\"older and Hal\'asz--H\"older bounds, followed by our $185$-digit extraction of Keating--Snaith's sixth-moment constant directly from the $\mathrm{SL}_6(\mathbb{Z})$ Weyl group.
-
-\begin{theorem}[Rung-$n$ Moment-to-Density Cascade and Diagonal Minimax Law]\label{thm:moment_cascade}
-Assume only the $2n$-th moment bound $M_n(T) := \int_0^T |\zeta(\frac{1}{2}+it)|^{2n}\,dt \ll_{n,\epsilon} T^{1+\epsilon}$ (no RH assumed). Then the zero-counting function $N(\sigma,T)$ obeys $N(\sigma,T) \ll_{n,\epsilon} T^{B_n(\sigma)+\epsilon}$ with
+This cutoff leaves the periodized support untouched by Arthur truncation and gives
 \[
-  B_n(\sigma) \;=\; \min\!\left(\frac{2(n+1)(1-\sigma)}{n + 2 - 2\sigma},\;\; \frac{2(1-\sigma)}{2(1-\sigma) + n(4\sigma - 3)}\right) \qquad \left(\sigma > \frac{3}{4}\text{ for the second branch}\right).
+ \tau_n(T)=\tfrac{n-1}{2}\log M+O_n(1).
 \]
-The two branches intersect uniquely at $\sigma_{\mathrm{cross}}(n) = \frac{3n+2}{4n+2} \searrow \frac{3}{4}^+$, where both branches evaluate identically to $\frac{1}{2}$ and the normalized density slope peaks at
-\[
-  \sup_{\frac{1}{2} < \sigma < 1} \frac{B_n(\sigma)}{1 - \sigma} \;=\; \frac{B_n(\sigma_{\mathrm{cross}}(n))}{1 - \sigma_{\mathrm{cross}}(n)} \;=\; 2 + \frac{1}{n} \;\xrightarrow{\;n\to\infty\;}\; 2.
-\]
-Retaining Rudnick--Soundararajan's unconditional $(\log T)^{n^2}$ critical-line bulk~\cite{RS2005} and optimizing over all $n \ge 1$ for fixed $\sigma > \frac{3}{4}$ selects $n_{\mathrm{opt}}(T) \asymp \sqrt{\log T / \log\log T}$, giving $N_{\min}(\sigma,T) = \exp\!\big((2+o(1))\frac{2(1-\sigma)}{4\sigma-3}\sqrt{(\log T)(\log\log T)}\big) = T^{o(1)}$.
-\end{theorem}
-
-\begin{theorem}[$20$-Coset $\mathrm{SL}_6(\mathbb{Z})$ Ninth-Order Pole Cancellation to $c_9 = \frac{42}{9!}$]\label{thm:sixth_moment_sl6}
-Let $u = (\alpha_1,\alpha_2,\alpha_3,-\beta_1,-\beta_2,-\beta_3) \in \mathbb{C}^6$ with $u_j = c_j\epsilon \to 0$ (distinct generic $c_j$), and let $L = \log\frac{T}{2\pi}$. In the $\binom{6}{3} = 20$-coset $S_6/(S_3\times S_3)$ Weyl-shift sum governing the sixth-moment Borel constant term,
-\begin{equation}\label{eq:20coset}
-  \mathcal{M}_6(L; u) \;:=\; \sum_{\substack{I \subset \{1,\dots,6\} \\ |I| = 3}} \exp\!\left(-L\left(\sum_{r=1}^3 \alpha_r - \sum_{i\in I} u_i\right)\right) \prod_{i \in I,\, j \notin I} \zeta(1 + u_i - u_j),
-\end{equation}
-all nine polar orders $\epsilon^{-9}, \epsilon^{-8}, \dots, \epsilon^{-1}$ cancel identically by $S_6$-symmetry, leaving a finite degree-$9$ polynomial $P_9(L)$ whose leading coefficient matches Conrey--Ghosh and Keating--Snaith's geometric constant~\cite{CFKRS2005}:
-\[
-  \lim_{\epsilon \to 0} \mathcal{M}_6(L; c\epsilon) \;=\; P_9(L) \;=\; \frac{42}{9!}\,L^9 + O(L^8) \;=\; \frac{1}{8640}\,L^9 + O(L^8).
-\]
-In $185$-digit arithmetic at $\epsilon = 10^{-12}$, individual coset terms reach $3.94 \times 10^{+102}$ while the $20$-term sum cancels to $O(1)$ and yields $\Delta^9 P_9 / 9! = \frac{1}{8640}$ to relative error $8.76 \times 10^{-10}$.
-\end{theorem}
-
-\section{Post-RH \emph{Four Chapters}, Non-GRC $\mathrm{GL}_7$ Positivity, and $\mathrm{sym}^2$ QUE}\label{sec:post_rh_gl2}
-
-We now turn to the central post-RH frontier in pure mathematics: non-abelian $\mathrm{GL}_2$ Maass cusp forms $\psi_m \in \mathcal{B}_0(\mathrm{SL}_2(\mathbb{Z}))$ (and holomorphic eigenforms $f \in S_k(\mathrm{SL}_2(\mathbb{Z}))$), whose $L$-functions are \emph{not} covered by Alp\"oge's $\mathrm{GL}_1$ proof.
-
-\subsection{Clearing the Continuous $\mathrm{GL}_1$ Fog in Jorgenson--Lang's \emph{Four Chapters}}
-In~\cite{JJSLFourChapters}, Jorgenson and Lang embedded $\mathrm{SL}_2$ Maass cusp forms into the maximal-parabolic ($P_{2,1}$) heat-Eisenstein series $E_{P_{2,1},\Gamma_3,K}(t, s_1\rho_P, s_2\rho_P; x, w)$ on $\mathrm{SL}_3(\mathbb{Z})$ ($F=\mathbb{Q}$) and $\mathrm{SL}_3(\mathbb{Z}[i])$ ($F=\mathbb{Q}(i)$, where $\zeta_{\mathbb{Q}(i)}(w) = \zeta_{\mathbb{Q}}(w)L(w,\chi_{-4})$). Expanding along the $\mathrm{SL}_2$ Levi quotient produces three singular strata:
-\begin{itemize}[leftmargin=*,nosep]
-  \item \textbf{Stratum 0 (constant mode):} poles at $s = \frac{2}{3}\rho_F$;
-  \item \textbf{Stratum 1 ($\mathrm{SL}_2$ Maass cusp forms $\psi_m$):} poles at $s = \frac{1 + 2\rho(\psi_m)}{3}$;
-  \item \textbf{Stratum 2 (continuous $\mathrm{SL}_2$-Eisenstein integral):} vertical branch cuts $s(r) = \frac{1 + 2\rho_F \mp 2ir}{3}$ ($r \in \mathbb{R}$).
-\end{itemize}
-Before RH was proved, potential off-line zeros of $\zeta_F$ caused Stratum~2 branch cuts to sweep across the entire strip $(\frac{1}{3}, 1)$, obscuring Stratum~1. Under $\mathrm{GL}_1$-RH/GRH, that entire $\mathrm{GL}_1$ fog collapses onto a single vertical wall.
-
-\begin{theorem}[Post-RH Completion of \emph{Four Chapters} and Pure $\mathrm{GL}_2$ Equivalence]\label{thm:four_chapters_post_rh}
-Under $\mathrm{GL}_1$-RH/GRH~\cite{Alpoge2026}, $\operatorname{Re}(\rho_F) = \frac{1}{2}$ holds for both $F = \mathbb{Q}$ and $F = \mathbb{Q}(i)$. Consequently:
-\begin{enumerate}[leftmargin=*]
-  \item Every Stratum~$0$ pole locks onto $\operatorname{Re}(s) = \frac{1}{3}$, and \emph{all} Stratum~$2$ continuous $\mathrm{SL}_2$-Eisenstein branch cuts collapse identically onto the single vertical line $\operatorname{Re}(s(r)) = \frac{1 + 2(1/2)}{3} = \frac{2}{3}$.
-  \item The open strip $\frac{2}{3} < \operatorname{Re}(s_i) < 1$ of the Levi-truncated series $E^{\mathrm{trunc}}_{P_{2,1},\Gamma_3,K}$ is $100\%$ free of $\mathrm{GL}_1$ singularities: holomorphic continuation across $\operatorname{Re}(s_i) > \frac{2}{3}$ is \emph{strictly equivalent} to Grand RH for all spherical $\mathrm{SL}_2$ Maass cusp forms $\{\psi_m\}_{m\ge 1}$.
-\end{enumerate}
-\end{theorem}
-
-\begin{corollary}[Effective Bombieri--Vinogradov Theorem for $\mathrm{SL}_2(\mathbb{Z})$ Maass Forms Without GRC]\label{cor:effective_bv}
-For every level-$1$ Hecke--Maass cusp form $\psi_m \in \mathcal{B}_0(\mathrm{SL}_2(\mathbb{Z}))$, any fixed $\theta < \frac{1}{72}$, and any $A > 0$,
-\[
-  \sum_{q \le x^\theta}\max_{\gcd(a,q)=1}\max_{y\le x}\left|\sum_{\substack{n\le y \\ n\equiv a\pmod q}} |\lambda_{\psi_m}(n)|^2\Lambda(n) - \frac{y}{\varphi(q)}\right| \;\ll_{A,\psi_m}\; \frac{x}{(\log x)^A},
-\]
-with an \emph{effectively computable} implied constant, without assuming GRC or $\mathrm{GL}_2$-GRH.
-\end{corollary}
-
+For a zero of real part $\beta$, the truncated wave has normalizing scale $M^{(n-1)(1-\beta)/2}$.
+\end{proposition}
 \begin{proof}
-In Humphries--Thorner~\cite[Theorem~1.4 and Corollary~6.4]{HT2024}, ineffectiveness enters exclusively through potential real Siegel zeros of $L(s, \psi_m \times (\tilde{\psi}_m\otimes\chi))$ for primitive quadratic characters $\chi\bmod q$. Since $\mathbb{Q}$ has no unramified quadratic extension, $\psi_m$ is non-dihedral, so $L(s, \psi_m\times(\tilde{\psi}_m\otimes\chi)) = L(s,\chi)L(s, (\mathrm{sym}^2\psi_m)\otimes\chi)$. Ramakrishnan--Wang~\cite{RW2003} excludes Siegel zeros of $L(s, (\mathrm{sym}^2\psi_m)\otimes\chi)$ effectively, while~\cite{Alpoge2026} eliminates all zeros of $L(s,\chi)$ in $\operatorname{Re}(s) > \frac{1}{2}$.
+In bottom-up Iwasawa decomposition, $e^{-\langle\varpi_j,H(\gamma g)\rangle}$ is the norm of the wedge of the last $n-j$ rows of $\gamma g$. Before multiplying by $g$ this wedge is a nonzero integral vector. Multiplication by a bounded unipotent matrix with bounded inverse changes its norm by bounded factors in the exterior power. The smallest singular value of the remaining exterior-power diagonal is comparable to $M^{-j/n}$. This gives an upper height bound $\frac jn\log M+O_n(1)$ uniformly in $\gamma$. The stated $T$ supplies the fundamental-weight bounds. Increasing $C$ makes every proper-parabolic truncation indicator zero on the support. Self-adjointness of sufficiently regular truncation then transfers it from the Eisenstein wave to the packet in the pairing. Summing the heights of the cutoff gives the claimed scalar value and the diagonal Gram formula gives the normalizing scale. In the usual Schur normalization, the largest monomial in the coefficient for $(m,1,\ldots,1)$ is $m^{(n-1)w/2}$ with $\Re w=1-\beta$. For $m\asymp M$ its size has the same power of $M$. This comparison concerns the leading monomial and leaves the divisor sum and the packet integrals to be estimated.
 \end{proof}
 
-\subsection{Auditing Unitary Theta Chains for $\mathrm{GL}_2$: The $\mathrm{GL}_7$ Square and Dwork Stabilization}
+For generic Whittaker data, Friedberg's support condition~\cite{Friedberg1987} permits only permutations whose ascending runs are consecutive integer intervals. Such intervals must occur in decreasing order, so the admissible patterns are indexed by compositions of $n$, of which there are $2^{n-1}$. Admissibility counts possible cells. A particular packet can give zero on an admissible cell.
+
+\begin{lemma}[Minimax of the proposed density exponents]\label{thm:moment_cascade}
+Let $n\ge1$ and take the smaller of
+\[
+ B_{\mathrm{IH}}=\frac{2(n+1)(1-\sigma)}{n+2-2\sigma},\qquad
+ B_{\mathrm{HH}}=\frac{2(1-\sigma)}{2(1-\sigma)+n(4\sigma-3)}
+\]
+on $\sigma>3/4$, and use $B_{\mathrm{IH}}$ on $1/2<\sigma\le3/4$. Divided by $1-\sigma$, the resulting maximum is $2+1/n$ at $\sigma=(3n+2)/(4n+2)$.
+\end{lemma}
+\begin{proof}
+The normalized first branch increases and the second decreases. Equating their denominators after cross-multiplication gives the crossover, where both original exponents equal $1/2$.
+\end{proof}
+The lemma is an algebraic optimization of candidate exponents. An application requires independent estimates for the zero count with these exponents. Even if both fixed-order estimates hold, selecting $n=n(T)$ requires uniform moment and error bounds in $n$. Lower bounds for moments~\cite{RS2005} supply no such uniform upper bound.
+
+\begin{theorem}[Balanced Weyl-shift sum in every even degree]\label{thm:sixth_moment_sl6}
+Let $m\ge1$ be an integer and let $F$ be holomorphic near zero with $F(0)=1$. For $2m$ small shifts $u_i$, define
+\[
+ S_m(L,u)=\sum_{|I|=m}e^{L\sum_{i\in I}u_i}
+              \prod_{i\in I,\,j\notin I}\frac{F(u_i-u_j)}{u_i-u_j}.
+\]
+All diagonal singularities are removable, and $S_m(L,0)$ is a polynomial of degree $m^2$ in $L$ with leading coefficient
+$\prod_{j=0}^{m-1}j!/(m+j)!$.
+In particular $m=3$ and $F(z)=z\zeta(1+z)$ give $42/9!=1/8640$ for the formal sixth-moment shift sum.
+\end{theorem}
+\begin{proof}
+Multiply by the full Vandermonde. The result is holomorphic and alternating, hence divisible by each diagonal factor and by their product. On a generic line $u_i=\epsilon c_i$, each denominator has total degree $m^2$ in $\epsilon$. Only the constant term of each $F$ can contribute to the coefficient of $L^{m^2}$ in the coalescent limit. In this case Laplace expansion identifies the sum with the alternant divided by the Vandermonde, whose columns are $x^j$ and $x^j e^{Lx}$ for $0\le j<m$. The coalescent determinant has coefficient rows of degrees $0,\ldots,2m-1$. The first $m$ columns leave the block $L^{k-j}/(k-j)!$ with $m\le k\le2m-1$, $0\le j<m$. Its determinant has factor $L^{m^2}$. Multiplying row $k$ of the remaining determinant by $k!$ gives the evaluations of the monic falling factorials of degrees $j$ at $m,\ldots,2m-1$. Their Vandermonde gives the claimed product.
+\end{proof}
+This calculation accounts for the geometric coefficient of the shift model. A sixth-moment asymptotic also requires its arithmetic factor and control of off-diagonal terms~\cite{CFKRS2005}.
+
+\section[The GL2 Heat Projection and Arithmetic Inputs]{The $\mathrm{GL}_2$ Heat Projection and Arithmetic Inputs}\label{sec:post_rh_gl2}
+
+\begin{theorem}[Exact pole detection by a fixed real spherical Maass block]\label{thm:four_chapters_post_rh}
+Let $P=P_{2,1}$ and $Q=P_{1,2}$ on $\mathrm{SL}_3$, and let $\phi$ be an even, unit-norm level-one Hecke--Maass cusp form of Laplace eigenvalue $\lambda_\phi$. Induce from $P$ with normalized exponents $(u/3,u/3,-2u/3)$, and put $w=1+u$. Lift the Levi heat kernel with time $t>0$ via $P$. Project its Levi input onto $\phi$, take the constant term along $Q$ with the unipotent quotient of mass one, and pair at unit $Q$-height with the transported unit-norm form $\phi_Q$. The resulting scalar is
+\begin{equation}\label{eq:maass-coefficient}
+ B_{t,\phi}(w)=e^{-t\lambda_\phi}\frac{\Lambda(w-1,\phi)}{\Lambda(w,\phi)}.
+\end{equation}
+Every zero $\rho$ of $\Lambda(w,\phi)$ in $0<\Re w<1$ gives a pole of exactly the same order. In the affine coordinate $s=(1+2w)/3$, the pole is at $(1+2\rho)/3$. Holomorphy of $B_{t,\phi}$ in $2/3<\Re s<1$ is equivalent to GRH for this $L$-function.
+\end{theorem}
+
+\begin{proof}
+For a Levi function $f$, use the unnormalized classical summation of the normalized induced section $a^{\lambda_P(u)+\rho_P}f(m_P(g))$, with identity constant-term coefficient one. Write $H_t(z,y)$ for the Levi heat kernel. Applying the lift to the $z$-variable and pairing the $y$-variable with $\phi$ amounts to lifting $e^{-t\lambda_\phi}\phi$. Equivalently, define the lift first on each spectral vector and apply the heat projector there. In the convergence region the result is $e^{-t\lambda_\phi}E_P(g,u;\phi)$. The projected expression continues by the ordinary Eisenstein continuation. Constants, continuous modes, and all other cusp forms are orthogonal to the input vector.
+
+In the mixed constant term along $Q$, cuspidality leaves the Weyl element transporting the $2$-block to the $2$-block. The spherical intertwining scalar is $\Lambda(u,\phi)/\Lambda(1+u,\phi)$~\cite[\S10.11]{GoldfeldGLn}. At unit $Q$-height the height factor is one, and pairing the transported vector with $\phi_Q$ gives its squared norm. This proves~\eqref{eq:maass-coefficient}. The real Levi quotient includes the determinant-$-1$ identification, which accounts for the even parity condition~\cite[\S6]{MillerSL3}.
+
+At a zero $\rho$ of order $m$, write $\Lambda(w,\phi)=(w-\rho)^m U(w)$ with $U(\rho)\ne0$. By the standard functional equation,
+$\Lambda(\rho-1,\phi)=\varepsilon_\phi\Lambda(2-\rho,\widetilde\phi)\ne0$ since $\Re(2-\rho)>1$. The heat multiplier is nonzero, and the leading Laurent coefficient in $w$ is $e^{-t\lambda_\phi}\Lambda(\rho-1,\phi)/U(\rho)$. This also handles multiple zeros. Holomorphy of the block excludes exactly the right-half zeros in the critical strip. The functional equation then excludes the left-half zeros as well.
+\end{proof}
+
+\begin{corollary}[Heat-smoothed cuspidal scattering]\label{cor:maass-family}
+For fixed $t>0$, the direct sum of the blocks~\eqref{eq:maass-coefficient} over the even level-one Maass spectrum extends holomorphically in trace norm to $1/2<\Re w<1$ if and only if every $L$-function in this spectrum satisfies GRH.
+\end{corollary}
+\begin{proof}
+Under family GRH, on each compact substrip, $1/L(w,\phi)$ has a polynomial bound in $1+|r_\phi|$, where $\lambda_\phi=1/4+r_\phi^2$. For a proof use a zero-free disk centered at $2+i\Im w$ in $\Re z>1/2$. Convexity bounds $\Re\log L$ from above by $O(\log(2+|r_\phi|))$, and the absolutely convergent Euler product bounds the chosen logarithm at the center. Borel--Carath\'eodory on a slightly smaller disk gives the reciprocal bound uniformly on a given compact substrip. The functional equation and Stirling give a polynomial bound for the completed quotient. The heat multiplier and the Weyl bound for the number of Levi eigenvalues imply local normal convergence in trace norm. In the converse direction each scalar matrix coefficient of a holomorphic extension is holomorphic, so Theorem~\ref{thm:four_chapters_post_rh} applies.
+\end{proof}
+
+\paragraph{The real scattering operator under abelian RH.}
+On the constant Levi vector its scalar is
+$\Lambda_{\mathbb Q}(w-3/2)/\Lambda_{\mathbb Q}(w+1/2)$, by telescoping. On the unitary Levi principal series with parameter $ir$, it is
+\[
+ C(w,r)=\prod_{\pm}\frac{\Lambda_{\mathbb Q}(w-1\pm ir)}
+                              {\Lambda_{\mathbb Q}(w\pm ir)}.
+\]
+Under abelian RH the zero-induced denominator locations have real $s$-parts $1/3$ and $2/3$, respectively. In $1/2<\Re w<1$ the constant block is holomorphic, and the numerator of $C(w,r)$ has no poles there for real $r$. A zero-free-disc bound for the inverse zeta factors and Stirling, using the functional equation in the numerator, bound $C(w,r)$ by a fixed power of $1+|r|$ locally uniformly in the open strip. Consequently the heat-smoothed continuous multiplier $e^{-t(1/4+r^2)}C(w,r)$ is holomorphic as a bounded multiplication operator. For example, Cauchy estimates on compactly contained discs give convergent Taylor series in the supremum norm over $r$. The direct sum of these two blocks with Corollary~\ref{cor:maass-family} therefore gives a holomorphic family on this strip exactly when the even level-one family satisfies Maass GRH.
+
+There is also an explicit two-leg version of the cuspidal calculation. Use a real orthonormal Hecke basis and lift both variables of the cuspidal Levi heat kernel separately with characters $w_1,w_2$. On finite spectral sums, the two $Q$-constant terms, tested against $\phi_Q$ on both legs, give exactly
+\[
+ e^{-t\lambda_\phi}
+ \frac{\Lambda(w_1-1,\phi)}{\Lambda(w_1,\phi)}
+ \frac{\Lambda(w_2-1,\phi)}{\Lambda(w_2,\phi)}.
+\]
+This coefficient is already stable once the finite sum includes $\phi$. Fixing the other parameter in the convergence region displays the same uncanceled poles in either leg. These operator statements use the prescribed mixed constant term. Poles of an unprojected integrand do not by themselves give branch cuts of its integral. Identification with the two-parameter heat--Eisenstein series of Jorgenson--Lang~\cite{JJSLFourChapters} requires matching their exact kernel and truncation conventions.
+
+\begin{corollary}[Effective level of distribution after Dirichlet GRH]
+Let $\phi$ be a level-one Hecke--Maass cusp form. Under Dirichlet GRH, for fixed $\theta<1/72$ and $A>0$,
+\[
+ \sum_{q\le x^\theta}\max_{(a,q)=1}\max_{y\le x}
+ \left|\sum_{\substack{n\le y\\n\equiv a\; (q)}}
+       |\lambda_\phi(n)|^2\Lambda_{\mathrm{vM}}(n)-\frac{y}{\varphi(q)}\right|
+ \ll_{A,\theta,\phi} \frac{x}{(\log x)^A}
+\]
+with effective implied constants. Here $\Lambda_{\mathrm{vM}}$ is the von Mangoldt function.
+\end{corollary}
+\begin{proof}
+Humphries--Thorner's level of distribution is $\theta<1/(9n^3)$ for degree $n$~\cite[Theorems 2.5 and 8.2, and \S8.2 of arXiv:2103.05634]{HT2024}. Their proof uses an effective logarithmic zero-free region apart from a possible simple real zero of a quadratic twist. At level one the representation is non-dihedral, since induction from a quadratic field has conductor divisible by the field discriminant. For primitive quadratic $\chi$ the self-convolution factors as $L(s,\chi)L(s,\mathrm{sym}^2\phi\otimes\chi)$. Dirichlet GRH excludes the exceptional zero of the first factor. The second is cuspidal on $\mathrm{GL}_3$ and the effective real zero-free region of Hoffstein--Ramakrishnan and Banks~\cite{HR95,Banks1997} excludes the exception after shrinking the constant, since the conductor is polynomially bounded in $q$ for fixed $\phi$. The exceptional term in the progression argument thus disappears and the remaining estimates are effective.
+
+The coefficients in that theorem are logarithmic-derivative coefficients, namely $|\alpha_p^k+\beta_p^k|^2\log p$ at $p^k$. They agree with the displayed Hecke expression at primes. The Kim--Sarnak bound $|\alpha_p|,|\beta_p|\le p^{7/64}$~\cite{KimSarnak} bounds the total higher-prime-power difference up to $x$, without restricting the progression, by $O(x^{1/2+7/32}(\log x)^4)$. Indeed $|\lambda_\phi(p^k)|\le(k+1)p^{7k/64}$, and at most $x^{1/2}\log_2 x$ pairs $(p,k)$ with $k\ge2$ occur. Multiplication by $x^\theta$ still gives a power saving. This proves the claimed formulation.
+\end{proof}
+
+\subsection[The Landau Square and Critical-Slope Stabilization]{Auditing Unitary Theta Chains for $\mathrm{GL}_2$: The $\mathrm{GL}_7$ Square and Dwork Stabilization}
 Can Alp\"oge's compact definite unitary theta chain $\mathcal{U}(X_0) \to \dots \to \mathcal{U}(X_m)$ and Landau $[Y, Y^{3/2}]$ oscillation method be extended directly to a non-CM $\mathrm{GL}_2$ cusp form $f$? Auditing the three structural gates yields two positive resolutions and isolates one precise $p$-adic obstruction.
 
 \begin{theorem}[Non-GRC $\mathrm{GL}_7$ Landau Positivity and Critical-Slope $p$-Stabilization]\label{thm:gl7_dwork}
 Let $f$ be a self-contragredient $\mathrm{GL}_2$ Hecke eigenform with Satake parameters $\alpha_p, \beta_p$ ($\alpha_p\beta_p = 1$, $\alpha_p+\beta_p \in \mathbb{R}$, without assuming $|\alpha_p| = 1$).
 \begin{enumerate}[leftmargin=*]
-  \item \textbf{Unconditional Landau Positivity ($\Pi_f$ Identity):} Define the isobaric $\mathrm{GL}_7$ sum $\Pi_f := \mathbf{1}^{\boxplus 2} \boxplus f^{\boxplus 2} \boxplus \mathrm{sym}^2 f$, so $L(s,\Pi_f) = \zeta(s)^2 L(s,f)^2 L(s,\mathrm{sym}^2 f)$. By Hecke and Gelbart--Jacquet~\cite{GJ1978}, $L(s,f)$ and $L(s,\mathrm{sym}^2 f)$ are entire, $\zeta(s)^2\neq 0$ on $\operatorname{Re}(s)>\frac{1}{2}$ by~\cite{Alpoge2026}, and every unramified prime-power von Mangoldt coefficient is an exact real square:
+  \item \textbf{Unconditional Landau Positivity ($\Pi_f$ Identity):} Define the isobaric $\mathrm{GL}_7$ sum $\Pi_f := \mathbf{1}^{\boxplus 2} \boxplus f^{\boxplus 2} \boxplus \mathrm{sym}^2 f$. Its standard $L$-function is
+  \[
+  L(s,\Pi_f) = \zeta(s)^2 L(s,f)^2 L(s,\mathrm{sym}^2 f).
+  \]
+  By Hecke and Gelbart--Jacquet~\cite{GJ1978}, $L(s,f)$ and $L(s,\mathrm{sym}^2 f)$ are entire, $\zeta(s)^2\neq 0$ on $\operatorname{Re}(s)>\frac{1}{2}$ by~\cite{Alpoge2026}, and every unramified prime-power von Mangoldt coefficient is an exact real square. The power sums are real by the recurrence $S_r=(\alpha_p+\beta_p)S_{r-1}-S_{r-2}$, with real initial terms:
   \begin{equation}\label{eq:gl7_square}
     \Lambda_{\Pi_f}(p^r) \;=\; \big[2 + 2(\alpha_p^r + \beta_p^r) + (\alpha_p^{2r} + 1 + \beta_p^{2r})\big]\log p \;\equiv\; (1 + \alpha_p^r + \beta_p^r)^2\log p \;\ge\; 0.
   \end{equation}
   \item \textbf{Ordinary Unit-Root Trap vs.\ Critical-Slope Restoration:} Whereas $50\%$ of primes are inert in $\mathbb{Q}(i)$ (giving symmetric positive $p$-adic slope), for Ramanujan's $\Delta_{12} \in S_{12}(\mathrm{SL}_2(\mathbb{Z}))$ only $5$ of the $358$ primes $p \le 2411$ ($\{2,3,5,7,2411\}$) are supersingular ($p \mid \tau(p)$), while $353/358$ ($98.6\%$) are ordinary ($p \nmid \tau(p)$), carrying a Dwork $p$-adic unit root $u_p \in \mathbb{Z}_p^\times$ ($u_p + v_p = \tau(p)$, $u_p v_p = p^{11}$) that blocks naive $p$-divisibility accumulation. Passing to the critical-slope $p$-stabilization $f_\beta(z) := f(z) - u_p f(pz) \in S_k(\Gamma_0(p))$ satisfies:
   \begin{enumerate}[label=(\alph*),nosep]
-    \item $L(s,f_\beta) = (1 - u_p p^{-s})L(s,f)$ with $|u_p|_{\mathbb{C}} = p^{(k-1)/2}$ (introducing zero off-line zeros);
+    \item $L(s,f_\beta) = (1 - u_p p^{-s})L(s,f)$ with $|u_p|_{\mathbb{C}} = p^{(k-1)/2}$ (whose added zeros have real part $(k-1)/2$ in the classical normalization);
     \item $a_{pm}(f_\beta) = v_p\,a_m(f_\beta)$, hence $U_p^m f_\beta = v_p^m f_\beta \equiv 0 \pmod{p^{m(k-1)}}$ in $\mathbb{Z}_p[[q]]$. On $\Delta_{12}$ at $p = 11$, $u_{11} \equiv 9{,}129{,}973{,}994{,}164 \pmod{11^{13}}$ satisfies $11 \nmid u_{11}$ and $11^{11} \mid v_{11}$, forcing $a_{11n}(\Delta_\beta) \equiv 0 \pmod{11^{11}}$ for all $n \ge 1$;
-    \item \emph{Level-Inflation Law:} Classical stabilization across $r$ distinct primes inflates discriminant covolumes by $\prod_{j=1}^r p_j^2$, isolating fixed-tame-level Coleman overconvergent projectors as the required non-abelian replacement.
+    \item \emph{Level index.} Classical stabilization at distinct primes places the resulting form at level dividing their product $N$ in the level-one case. The corresponding index $[\mathrm{SL}_2(\mathbb Z):\Gamma_0(N)]$ is $\prod_{p\mid N}(p+1)$. How to use the divisibility in an integral theta-lift argument at fixed tame level remains open.
   \end{enumerate}
 \end{enumerate}
 \end{theorem}
 
-\subsection{Symmetric-Square Conductor Collision and Almost-Everywhere Optimal QUE}
-\begin{theorem}[$Q^{12}\to Q^8$ Conductor Drop and Semiclassical QUE Rate]\label{thm:sym2_que}
-Let $\mathcal{S}(Q) = \{\psi_m \in \mathcal{B}_0(\mathrm{SL}_2(\mathbb{Z})) : r_m \le Q\}$.
-\begin{enumerate}[leftmargin=*]
-  \item Although $C(\mathrm{sym}^2\psi_m) \asymp Q^2$ suggests the naive $\mathrm{GL}_3\times\mathrm{GL}_3$ conductor $Q^{12}$, the nine pairwise archimedean shifts of $\{-2ir_i, 0, 2ir_i\} + \{-2ir_j, 0, 2ir_j\}$ exhibit an exact $0 + 0 = 0$ collision, dropping the off-diagonal analytic conductor of $L(s, \mathrm{sym}^2\psi_i \times \mathrm{sym}^2\psi_j)$ from $Q^{12}$ to $Q^8$ (and diagonal conductor to $Q^6$, with the $\zeta(s)$ factor locked on $\operatorname{Re}(s)=\frac{1}{2}$ by~\cite{Alpoge2026}), sharpening the spectral-aspect Rankin--Selberg zero-density slope from $118.7(1-\sigma)$ to $81.8(1-\sigma)$.
-  \item In Watson's triple-product identity~\cite{Watson2002} for $|\langle|\psi_m|^2, \psi_k\rangle|^2$, all exponential factors $e^{-2\pi r_m}$ cancel identically with exact Stirling limit $\lim_{r_m\to\infty} r_m W_{\mathrm{arch}}(r_m, r_k) = \pi$, yielding the optimal Berry random-wave QUE rate $|\langle|\psi_m|^2, \psi_k\rangle| \ll_{\psi_k,\epsilon} r_m^{-1/2+\epsilon}$ for all $r_m \le Q$ outside an exceptional set of size $O(Q^\delta)$.
-\end{enumerate}
-\end{theorem}
-
-\section{Exact $\mathrm{SL}_3(\mathbb{Z})$ and $\mathrm{SL}_4(\mathbb{Z})$ Systoles and the Universal Lie Barrier}\label{sec:systoles}
-
-Every theorem in this final section is **$100\%$ unconditional** (no RH or GRH used).
-
-\subsection{Why $\mathrm{SL}_4(\mathbb{Z})$ Has a Strictly Shorter Systole Than $\mathrm{SL}_3(\mathbb{Z})$}
-For $\gamma \in \mathrm{SL}_n(\mathbb{Z})$ with complex eigenvalues $\lambda_1,\dots,\lambda_n$ ($\prod_i\lambda_i = 1$), the minimal Riemannian translation length $\inf_{x\in X_n} d_{X_n}(x, \gamma x)$ has positive floor $R(\gamma) := \big(\sum_{i=1}^n(\log|\lambda_i|)^2\big)^{1/2}$ whenever $\max_i|\lambda_i| > 1$. One might expect higher-rank matrices to have longer minimal closed geodesics; remarkably, the reverse occurs at $n = 4$, because two pairs of complex conjugate roots in $\mathbb{C}^4$ can sit closer to the unit circle than any non-cyclotomic cubic can in $\mathbb{C}^3$.
-
-\begin{theorem}[Exact Geodesic Systoles of $\mathrm{SL}_3(\mathbb{Z})$ and $\mathrm{SL}_4(\mathbb{Z})$]\label{thm:sl3_sl4_systoles}
-\begin{enumerate}[leftmargin=*]
-  \item \textbf{Rank $2$ ($\mathrm{SL}_3(\mathbb{Z})$):} Among all monic cubics $P(X) = X^3 - aX^2 + bX - 1 \in \mathbb{Z}[X]$, exactly $5$ satisfy $R(P) = 0$. The unique positive minimum occurs at $X^3 - X - 1$ and $X^3 + X^2 - 1$ ($\Delta = -23$, real root $\eta_{\mathrm{plastic}} = 1.3247179572\dots$~\cite{Smyth1971}):
-  \[
-    R_{\mathrm{sys}}\big(\mathrm{SL}_3(\mathbb{Z})\big) \;=\; \sqrt{\frac{3}{2}}\,\log\eta_{\mathrm{plastic}} \;=\; 0.34439773648954549296\dots
-  \]
-  \item \textbf{Rank $3$ ($\mathrm{SL}_4(\mathbb{Z})$):} Block-embedding $\mathrm{SL}_3(\mathbb{Z}) \hookrightarrow \mathrm{SL}_4(\mathbb{Z})$ gives $R_{\mathrm{sys}}(\mathrm{SL}_4(\mathbb{Z})) \le R_{\mathrm{sys}}(\mathrm{SL}_3(\mathbb{Z})) < 0.35$. Any monic quartic $P(X) = X^4 + c_3 X^3 + c_2 X^2 + c_1 X + 1 \in \mathbb{Z}[X]$ with $R(P) < 0.35$ satisfies $|\log|\lambda_i|| < 0.35$, hence $\max(|\lambda_i|, |\lambda_i|^{-1}) < e^{0.35} = 1.4190675\dots$. By Vieta's formulas,
-  \[
-    |c_3| \le \lfloor 4 e^{0.35}\rfloor = 5, \qquad |c_1| \le \lfloor 4 e^{0.35}\rfloor = 5, \qquad |c_2| \le \lfloor 6 e^{0.70}\rfloor = 12,
-  \]
-  reducing the entire infinite problem to a provably complete check of $11 \times 25 \times 11 = 3{,}025$ integer quartics. Exhaustive squarefree factorization and $50$-digit root evaluation across all $3{,}025$ quartics prove that $19$ have $R(P) = 0$ and the exact global systole is achieved uniquely by the four irreducible totally complex quartics $X^4 \pm X + 1$ and $X^4 \pm X^3 + 1$ ($\Delta = +229$):
-  \[
-    R_{\mathrm{sys}}\big(\mathrm{SL}_4(\mathbb{Z})\big) \;=\; 0.33737780357156190144\dots \;<\; R_{\mathrm{sys}}\big(\mathrm{SL}_3(\mathbb{Z})\big).
-  \]
-\end{enumerate}
-\end{theorem}
-
-\begin{theorem}[Parseval--Dilogarithm Asymptotic Systole Law]\label{thm:parseval_systole}
-For odd $n \ge 3$, the companion matrix of $X^n - X - 1$ lies in $\mathrm{SL}_n(\mathbb{Z})$ and satisfies
+\subsection{Symmetric-square conductor and triple-product scale}
+\begin{proposition}
+For two level-one Maass forms with spectral parameters $r_i,r_j\ge0$, the archimedean conductor at bounded evaluation height of their symmetric-square convolution is comparable to
 \[
-  \lim_{\substack{n\to\infty \\ n\text{ odd}}} \sqrt{n}\,R(X^n - X - 1) \;=\; \frac{\pi}{2\sqrt{3}} \;=\; 0.9068996821171089\dots,
+  (1+r_i)^2(1+r_j)^2(1+r_i+r_j)^2(1+|r_i-r_j|)^2.
 \]
-proving $R_{\mathrm{sys}}(\mathrm{SL}_n(\mathbb{Z})) \le (\frac{\pi}{2\sqrt{3}} + o(1))n^{-1/2} \to 0$. At $n = 10$, Lehmer's Salem polynomial~\cite{Lehmer1933} already reaches $R(L_{10}) = \sqrt{2}\log(1.176280818\dots) = 0.22961688877\dots$.
-\end{theorem}
-
+Thus it is $O(Q^8)$ for $r_i,r_j\le Q$, is of order $Q^8$ when both parameters and their gap are comparable to $Q$, and is of order $Q^6$ when both parameters are comparable to $Q$ and their gap is bounded.
+\end{proposition}
 \begin{proof}
-On $|z| = 1$ ($z = e^{i\theta}$, $\theta \in (-\pi,\pi)$), $\log(1+e^{i\theta}) = \sum_{k=1}^\infty \frac{(-1)^{k-1}}{k}e^{ik\theta}$ has $L^2$-mean $\sum_{k=1}^\infty k^{-2} = \frac{\pi^2}{6}$ by Parseval's identity, while $\operatorname{Im}\log(1+e^{i\theta}) = \frac{\theta}{2}$ has $L^2$-mean $\frac{1}{2\pi}\int_{-\pi}^\pi\frac{\theta^2}{4}\,d\theta = \frac{\pi^2}{12}$. Subtracting gives $\frac{1}{2\pi}\int_{-\pi}^\pi (\log|1+e^{i\theta}|)^2\,d\theta = \frac{\pi^2}{12}$. Because the roots of $X^n = X + 1$ satisfy $\log|\lambda_j| = \frac{1}{n}\log|1 + e^{2\pi ij/n}| + O(\frac{\log n}{n^2})$, Riemann summation yields $\sum_{j=1}^n (\log|\lambda_j|)^2 = \frac{\pi^2}{12n} + O(\frac{\log n}{n^2})$.
+The multiset of nine shifts consists of zero and the four pairs
+$\pm2ir_i$, $\pm2ir_j$, $\pm2i(r_i+r_j)$, $\pm2i(r_i-r_j)$. Multiply the corresponding gamma-conductor factors.
+\end{proof}
+Fix the third form in Watson's formula~\cite{Watson2002}. After the exponential factors cancel, Stirling gives an archimedean factor of order $r_i^{-1}$. A rate $O_{\phi,\epsilon}(r_i^{-1/2+\epsilon})$ for the period follows where the finite normalized central-value quotient is $O_{\phi,\epsilon}(r_i^\epsilon)$, after reparametrizing $\epsilon$. An exceptional-set count needs an estimate for those finite values. The conductor comparison alone gives neither that estimate nor a zero-density slope.
+
+\section[Positive Translation Lengths and the Type-A Scattering Barrier]{Positive Translation Lengths and the Type-$A$ Scattering Barrier}\label{sec:systoles}
+
+For a monic polynomial $P$ with roots $z_j$ and constant term $(-1)^n$, write
+$R(P)^2=\sum_j(\log|z_j|)^2$.
+For semisimple matrices this is squared translation length in the Cartan metric used here. Cyclotomic products have zero length. The irreducible minimizing polynomials below are attained by their companion matrices.
+
+\begin{theorem}[Positive minima in degrees three and four]\label{thm:sl3_sl4_systoles}
+In degree three the minimizing monic integral polynomials of positive length are $X^3-X-1$ and $X^3+X^2-1$. The minimum is $\sqrt{3/2}\log\eta$, where $\eta$ is the positive root of $X^3-X-1$. In degree four the minimizers are $X^4\pm X+1$ and $X^4\pm X^3+1$, with discriminant $229$. The respective minima belong to $(0.34439,0.34441)$ and $(0.33737,0.33739)$.
+\end{theorem}
+\begin{proof}
+Write $h_j=\log|z_j|$. If $R(P)<0.35$, then $\sum h_j=0$ and the Taylor bound
+$e^x\le1+x+e^B x^2/2$ for $|x|\le B$ gives
+$\sum e^{\pm h_j}\le n+e^{0.35}R(P)^2/2<n+1$.
+Thus the outer coefficients have absolute value at most $n$. For quartics, $\sum_{i<j}(h_i+h_j)^2=2R(P)^2$ and the same bound with $B=0.7$ gives $|c_2|\le6$. This leaves $49$ cubics and $1{,}053$ quartics. The accompanying script \texttt{certify\_low\_rank\_systoles.py} checks these boxes with rational real and complex root isolators for squarefree factors, counting multiplicities. It excludes zero-length polynomials by cyclotomic factorization. For a rational bound $x>0$ on a squared modulus it encloses $\tfrac12\log x$ by the first $16$ terms of the $\operatorname{atanh}((x-1)/(x+1))$ series with its geometric tail bound. Summing interval squares separates the stated candidates from every other positive-length polynomial at the rational thresholds $0.346$ and $0.340$, respectively. Inversion and sign change give equality within the listed degree-four family, and inversion gives equality in the cubic pair. The two nonreal roots of $X^3-X-1$ have modulus $\eta^{-1/2}$.
 \end{proof}
 
-\subsection{Vandermonde--Casimir Positivity, Sonine Dual-Packing, and Why Single-Group Positivity Hits a Wall}
-Below the systole $R_{\mathrm{sys}}(\mathrm{SL}_3(\mathbb{Z}))$, one can design differential annihilators that turn the trace formula into an unconditional sum-of-positives inequality; yet across \emph{every} simple Lie group in the Killing--Cartan classification, pure $L^2$ spectral self-adjointness cannot cross $\operatorname{Re}(\rho) = 1$.
-
-\begin{theorem}[Vandermonde--Casimir Positivity, Sonine Dual-Packing, and the Universal GK Barrier]\label{thm:vc_gk_barrier}
-\begin{enumerate}[leftmargin=*]
-  \item \textbf{Vandermonde--Casimir Trace Inequality:} For any $S_3$-invariant $g_0 \in C_c^{10}(B_{R/2}(0))$ with $R < R_{\mathrm{sys}}(\mathrm{SL}_3(\mathbb{Z}))$, setting $g_2 = -(\partial_{\alpha_1^\vee}\partial_{\alpha_2^\vee}\partial_{\alpha_1^\vee+\alpha_2^\vee})^2(\Delta_{\mathfrak{a}_0}-\|\rho_{B_3}\|^2)g_0$, $f_2 = \mathcal{A}^{-1}(g_2)$, and $h_2 = f_2 * f_2^*$ annihilates all hyperbolic/loxodromic orbits, all negative-sign $S_3$-reflection walls, the $3$-cycle origin term, and the constant mode $\mathbf{1}$, giving an unconditional sum-of-positives trace bound on $\Gamma_3\backslash X_3$.
-  \item \textbf{Epstein--Burnol Sonine Dual-Packing:} Extending Burnol's co-Poisson transform~\cite{Burnol2004} to radial Sonine spaces $\mathcal{K}_\lambda^{(n)}$ for unimodular lattices $L = \mathbb{Z}^n g$, $\mathcal{F}_n(\mathcal{P}'_{n,g}\Phi) = \mathcal{P}'_{n,(g^T)^{-1}}(I_n\Phi)$ shifts the spanning threshold strictly above $1$ to $\lambda_{\mathrm{crit}}(g) = \sqrt{\mu_1(L)\mu_1(L^*)}$ ($\sqrt{2}$ on $E_8$), while $\operatorname{Ep}_{2^{-1/4}D_4}(w)$ and $\operatorname{Ep}_{E_8}(w)$ prove that Sonine positivity and $\mathcal{F}_n$-unitarity alone allow zeros strictly off $\operatorname{Re}(w) = n/2$.
-  \item \textbf{Universal Gindikin--Karpelevich String-Length Barrier:} For any split or quasi-split simple algebraic group $G/\mathbb{Q}$ of any Killing--Cartan type ($A_n, B_n, C_n, D_n, E_{6,7,8}, F_4, G_2$) and any maximal parabolic $P = MN$ inducing $\mathbf{1}_M$, decomposing $\Sigma(N_P)$ into $\alpha_M$-root strings of lengths $\ell_j \ge 1$ telescopes $c_P(z)$ (unitary axis $\operatorname{Re}(z) = 0$) into $\prod_j \Lambda_{\mathbb{Q}}(k_j z - \frac{\ell_j-1}{2})/\Lambda_{\mathbb{Q}}(k_j z + \frac{\ell_j+1}{2})$ ($k_j > 0$). Every $\zeta$-zero pole satisfies
-  \[
-    \operatorname{Re}(z_{\mathrm{pole}}) \;=\; \frac{\operatorname{Re}(\rho) - (\ell_j + 1)/2}{k_j} \;\le\; \frac{\operatorname{Re}(\rho) - 1}{k_j} \;<\; 0 \qquad (\text{for }\operatorname{Re}(\rho) < 1).
-  \]
-  Thus residual $L^2(\Gamma\backslash G/K)$ self-adjointness enforces $\operatorname{Re}(\rho) \le 1$ (the Prime Number Theorem) across every reductive group, but never crosses $\operatorname{Re}(z)=0$ to force $\operatorname{Re}(\rho) = \frac{1}{2}$ on its own---explaining why genuine arithmetic input (such as Alp\"oge's growing unitary theta chains) is unavoidable.
-\end{enumerate}
+\begin{theorem}[Trinomial limit]\label{thm:parseval_systole}
+For $P_n(X)=X^n-X-1$,
+\[
+ \lim_{n\to\infty}\sqrt n\,R(P_n)=\frac{\pi}{2\sqrt3}.
+\]
+For odd $n$ the companion matrix has determinant one. Block embedding the preceding odd degree supplies the same asymptotic upper bound for the positive translation-length infimum in even degree.
 \end{theorem}
+\begin{proof}
+At every root $z_j$, $n\log|z_j|=\log|1+z_j|$. Every root has $1/2<|z_j|<2$. Also $|1+z_j|\ge1/(2n)$, since otherwise $|z_j|^n\ge(1-1/(2n))^n\ge1/2$. Thus the radii tend uniformly to one. Erd\H{o}s--Tur\'an angular discrepancy is $O(n^{-1/2})$ for the normalized counting measure because the coefficient norm is $3$ and the leading and constant coefficients have modulus one~\cite{ErdosTuran1950}. On arcs away from angle $\pi$, $\log^2|1+z_j|$ therefore has the limit given by uniform angular measure. For the omitted arc use dyadic annuli $|\arg z_j-\pi|\asymp2^{-k}$ down to $1/n$, with angles interpreted modulo $2\pi$. Each has normalized population $O(2^{-k}+n^{-1/2})$, and there $\log^2|1+z_j|=O((1+k)^2)$. The remaining inner arc contributes $O(n^{-1/2}\log^2 n)$ by the root bound. The tail is uniformly integrable, since summing the discrepancy terms costs $O(n^{-1/2}\log^3 n)$. Hence $n R(P_n)^2$ tends to the mean of $\log^2|1+e^{i\theta}|$. Parseval for $\log(1+e^{i\theta})$ gives complex squared mean $\pi^2/6$. Its imaginary part is $\theta/2$ on $(-\pi,\pi)$ and has squared mean $\pi^2/12$. Subtracting proves the claim.
+\end{proof}
 
-\section{Methodology, Lean 4 Formalization, and Disclosure}\label{sec:disclosure}
-In accordance with modern mathematical publishing and arXiv disclosure standards, we document the verification architecture underlying this manuscript:
-\begin{itemize}[leftmargin=*,nosep]
-  \item \textbf{AI-Assisted Research Workflow:} Generative AI tools were used during exploration, numerical script authoring, LaTeX drafting, and Lean~4 autoformalization. All mathematical statements, proofs, code, and references have been reviewed and are presented under full human accountability.
-  \item \textbf{Kernel-Verified Lean~4 Suite (\texttt{JJSLPostRH}):} The companion Lean~4 + Mathlib4 package (\texttt{leanprover/lean4:v4.14.0}, \texttt{mathlib4 @ v4.14.0}) compiles cleanly via \texttt{lake build} ($5702/5702$ targets, $0$ errors, $0$ \texttt{sorry}s, $0$ custom axioms), passing Alp\"oge's $\mathrm{GL}_1$-RH/GRH explicitly as a Lean \texttt{structure} (\texttt{AlpogeGL1GRH}).
-  \item \textbf{Reproducible High-Precision Numerics:} All numerical tables (Table~\ref{tab:borel_collapse}, the $185$-digit $20$-coset cancellation in Theorem~\ref{thm:sixth_moment_sl6}, and the exhaustive $3{,}025$-quartic systole audit in Theorem~\ref{thm:sl3_sl4_systoles}) are generated by deterministic Python/\texttt{mpmath} scripts archived alongside the Lean repository.
-\end{itemize}
+\begin{proposition}[Type-$A$ trivial-Levi scattering]\label{thm:vc_gk_barrier}
+For the split maximal parabolic of block sizes $p,q$, use the difference $u$ of the normalized block exponents. The spherical scalar for trivial Levi data has the telescoped form
+\[
+ \prod_{r=0}^{\min(p,q)-1}
+ \frac{\Lambda_{\mathbb Q}(u-(p+q-2)/2+r)}
+      {\Lambda_{\mathbb Q}(u+(p+q)/2-r)}.
+\]
+All candidate denominator poles from nontrivial zeta zeros lie in $\Re u<0$.
+\end{proposition}
+\begin{proof}
+The cross-block shifts in the standard root product are differences of the centered strings of lengths $p,q$. By symmetry their multiset is the sum of centered strings of lengths $p+q-1,p+q-3,\ldots,|p-q|+1$: the multiplicities on both sides are the same trapezoidal convolution of two intervals. The factor $\Lambda(u+h)/\Lambda(u+1+h)$ telescopes on each string. The smallest surviving denominator shift is $(|p-q|+2)/2\ge1$, so $\Re\rho<1$ implies the assertion.
+\end{proof}
+
+More generally the same sign argument applies whenever a local or global normalizing factor has been independently written as a product of strings with positive slopes and denominator shift at least one. A classification of such strings for other root data, or a trace-positivity argument that goes beyond this pole-location calculation, is a separate question. The Vandermonde trace annihilator and Sonine-space comparisons in the exploratory calculations would require their own global trace and transform estimates.
+
+\section{Verification}
+Lean checks the finite Weyl-sum identity, the same-sign chamber-denominator lemma, the affine pole and local noncancellation deductions, and the stated elementary coefficient and congruence identities. Its local pole calculation takes the analytic factorization and numerator input as hypotheses. The Eisenstein continuation, formula for the mixed constant term, and family estimates are proved or invoked in the text. The systole script uses exact rational enclosures after polynomial root isolation; the Lean discriminant and coefficient lemmas are separate from this certificate.
 
 \begin{thebibliography}{99}
+\bibitem{Banks1997} W.~D.~Banks, \emph{Twisted symmetric-square $L$-functions and the nonexistence of Siegel zeros on $\mathrm{GL}(3)$}, Duke Math. J. \textbf{87} (1997), 343--353.
+\bibitem{ErdosTuran1950} P.~Erd\H{o}s and P.~Tur\'an, \emph{On the distribution of roots of polynomials}, Ann. of Math. (2) \textbf{51} (1950), 105--119.
+\bibitem{GoldfeldGLn} D.~Goldfeld, \emph{Automorphic Forms and $L$-Functions for the Group $\mathrm{GL}(n,\mathbb R)$}, Cambridge University Press, 2006.
+\bibitem{HR95} J.~Hoffstein and D.~Ramakrishnan, \emph{Siegel zeros and cusp forms}, Int. Math. Res. Not. IMRN (1995), 279--308.
+\bibitem{KimSarnak} H.~H.~Kim, \emph{Functoriality for the exterior square of $\mathrm{GL}_4$ and the symmetric fourth of $\mathrm{GL}_2$}, J. Amer. Math. Soc. \textbf{16} (2003), 139--183, Appendix~2 by H.~H.~Kim and P.~Sarnak.
+\bibitem{MillerSL3} S.~D.~Miller, \emph{On the existence and temperedness of cusp forms for $\mathrm{SL}_3(\mathbb Z)$}, J. Reine Angew. Math. \textbf{533} (2001), 127--169.
 \bibitem{Alpoge2026} L.~Alp\"oge, \emph{A formal proof of the Generalized Riemann Hypothesis for Dirichlet $L$-functions}, companion note \texttt{remark.pdf} and Lean 4 verification archive (refactored in \texttt{lsernau/grh-lean}), November 2026.
 \bibitem{Arthur1982} J.~Arthur, \emph{On a family of distributions obtained from Eisenstein series II: Explicit formulas}, Amer.\ J.\ Math.\ \textbf{104} (1982), 1289--1336.
-\bibitem{Burnol2004} J.-F.~Burnol, \emph{Two complete and minimal systems associated with the zeros of the Riemann zeta function}, J.\ Th\'eor.\ Nombres Bordeaux \textbf{16} (2004), no.~1, 65--94.
 \bibitem{CFKRS2005} J.~B.~Conrey, D.~W.~Farmer, J.~P.~Keating, M.~O.~Rubinstein, and N.~C.~Snaith, \emph{Integral moments of $L$-functions}, Proc.\ London Math.\ Soc.\ (3) \textbf{91} (2005), 33--104.
 \bibitem{Friedberg1987} S.~Friedberg, \emph{Poincar\'e series, Kloosterman sums, trace formulas, and automorphic forms for $\mathrm{GL}(n)$}, in \emph{S\'eminaire de Th\'eorie des Nombres, Paris 1985--86}, Progress in Mathematics, Vol.~71, Birkh\"auser, Boston, 1987, pp.~53--66.
 \bibitem{GJ1978} S.~Gelbart and H.~Jacquet, \emph{A relation between automorphic representations of $\mathrm{GL}(2)$ and $\mathrm{GL}(3)$}, Ann.\ Sci.\ \'Ec.\ Norm.\ Sup\'er.\ (4) \textbf{11} (1978), 471--542.
 \bibitem{HT2024} P.~Humphries and J.~Thorner, \emph{Zeros of Rankin--Selberg $L$-functions in families}, Compos.\ Math.\ \textbf{160} (2024), no.~5, 1041--1072.
 \bibitem{JJSL1593} J.~Jorgenson and S.~Lang, \emph{Explicit Formulas for Regularized Products and Series} (with an Appendix by D.~Goldfeld), Lecture Notes in Math.\ \textbf{1593}, Springer, 1994.
-\bibitem{JJSLFourChapters} J.~Jorgenson and S.~Lang, \emph{Four Chapters on $\mathrm{SL}_n(\mathbb{C})$ Heat-Eisenstein Series}, unpublished manuscript, 2001--2005.
-\bibitem{Lehmer1933} D.~H.~Lehmer, \emph{Factorization of certain cyclotomic functions}, Ann.\ of Math.\ (2) \textbf{34} (1933), 461--479.
-\bibitem{RW2003} D.~Ramakrishnan and S.~Wang, \emph{On the exceptional zeros of Rankin--Selberg $L$-functions}, Compos.\ Math.\ \textbf{135} (2003), no.~2, 211--244.
+\bibitem{JJSLFourChapters} J.~Jorgenson and S.~Lang, \emph{Heat Eisenstein Series on $\mathrm{SL}_n(\mathbb{C})$}, Mem. Amer. Math. Soc. \textbf{201} (2009), no.~946.
 \bibitem{RS2005} Z.~Rudnick and K.~Soundararajan, \emph{Lower bounds for moments of $L$-functions}, Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{102} (2005), 6837--6838.
-\bibitem{Smyth1971} C.~J.~Smyth, \emph{On the product of the conjugates outside the unit circle of an algebraic integer}, Bull.\ London Math.\ Soc.\ \textbf{3} (1971), 169--175.
 \bibitem{Watson2002} T.~C.~Watson, \emph{Rankin triple products and quantum chaos}, Ph.D.\ thesis, Princeton University, 2002.
 \end{thebibliography}
 

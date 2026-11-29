@@ -32,6 +32,28 @@ theorem borel_maass_selberg_collapse {W R : Type*} [Fintype W] [DecidableEq W] [
   · intro he
     exact absurd (Finset.mem_univ e) he
 
+/-- The two real components of a same-sign chamber denominator cannot both vanish.
+The sign convention is that the second spectral parameter is conjugated. -/
+theorem same_sign_chamber_denominator
+    (a b x y r s : ℝ) (ha : a ≠ 0) (hx : 0 < x) (hy : 0 < y)
+    (hr : 0 < r) (hs : 0 < s) :
+    ¬ (a * x + b * y = 0 ∧ a * r - b * s = 0) := by
+  rintro ⟨hreal, himag⟩
+  have hnonzero := mul_ne_zero ha
+    (ne_of_gt (add_pos (mul_pos hx hs) (mul_pos hy hr)))
+  apply hnonzero
+  calc
+    a * (x * s + y * r) = (a * x + b * y) * s + (a * r - b * s) * y := by ring
+    _ = 0 := by rw [hreal, himag]; ring
+
+/-- The degree-six confluent Vandermonde block with entries `1 / (k-j)!`,
+for rows `k = 3,4,5` and columns `j = 0,1,2`. -/
+theorem balanced_sixth_shift_coefficient :
+    (1 / 6 : ℚ) * ((1 / 6) * (1 / 6) - (1 / 2) * (1 / 24)) -
+      (1 / 2 : ℚ) * ((1 / 24) * (1 / 6) - (1 / 2) * (1 / 120)) +
+      ((1 / 24) * (1 / 24) - (1 / 6) * (1 / 120)) = 1 / 8640 := by
+  norm_num
+
 /-- Auxiliary first-power finite sum `2 * ∑_{k=0}^{j-1} k = j * (j - 1)` in `ℝ`. -/
 lemma sum_range_id_real (j : ℕ) :
     2 * (∑ k ∈ Finset.range j, (k : ℝ)) = (j : ℝ) * ((j : ℝ) - 1) := by
