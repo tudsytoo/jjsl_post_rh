@@ -41,6 +41,8 @@ The [spectral separation supplement](../papers/PaperB_Math_Physics/sprint_sixth_
 
 The [joint main terms supplement](../papers/PaperB_Math_Physics/sprint_sixth_moment_joint_main_terms.tex) combines the balanced weights by Poisson summation, canceling the leading square-factor densities exactly. It then evaluates the Kuznetsov diagonal and the divisor Voronoï zero frequency with errors of order `L log^8 T`. After extracting the sixth-moment Euler product and the Gaussian mass, their coefficients of `log^9 T` are `22471/371589120` and `61/1161216`. Their sum is `13997/14336` of the conjectured local sixth-moment coefficient. The nonzero Voronoï frequencies would have coefficient `113/41287680` in the same normalization if the local conjecture holds. The supplement gives their exact Poisson congruence sum and isolates the extra moduli at which the Poisson frequency can be zero. [Conrey–Ghosh](https://aimath.org/~kaur/publications/35.pdf)
 
+The [fourth-moment audit and zero-Poisson supplement](../papers/PaperB_Math_Physics/sprint_sixth_moment_zero_poisson.tex) recovers Ingham's coefficient from the same balanced projection. For the sixth moment it regroups the negative-sign zero-Poisson sector by `h = gc` and reverses divisor Voronoï. The discrete and smooth measures cancel at leading order above the first integer. The remaining integral supplies `1/387072` after stripping the Euler product, Gaussian mass and nine logarithms, with error `O(L log^8 T)`. The evaluated sectors together give `14317/14336` of the conjectural coefficient. The remaining sum has both Poisson and Voronoï frequencies nonzero and its regrouped coefficients retain a modular phase even in the coprime sector. The supplement gives the averaged estimate on that sum that would improve the October 2026 exponent `37/30`. No new sixth-moment upper bound is established. [De Faveri–Pandey](https://arxiv.org/abs/2610.01035)
+
 For the proposed fourth-rung formula, the algebraic comparison beats both of the named benchmark slopes throughout the open interval from `1/2` to `1`. This comparison leaves the eighth moment and the claimed analytic implication as inputs to be established. A lower bound for a fixed moment cannot justify an optimization requiring uniform upper bounds for growing moment orders. [Guth–Maynard](https://annals.math.princeton.edu/2026/203-2/p06)
 
 ## Reproduction
@@ -56,6 +58,7 @@ python scripts/phase3_explorations/check_sixth_moment_low_twists.py
 python scripts/phase3_explorations/check_sixth_moment_centered_dual.py
 python scripts/phase3_explorations/check_sixth_moment_spectral_separation.py
 python scripts/phase3_explorations/check_sixth_moment_joint_main_terms.py
+python scripts/phase3_explorations/check_sixth_moment_zero_poisson.py
 (cd lean && lake build)
 latexmk -pdf -interaction=nonstopmode -halt-on-error papers/PaperB_Math_Physics/sprint_flat_drift.tex
 latexmk -pdf -interaction=nonstopmode -halt-on-error papers/PaperB_Math_Physics/sprint_analytic_bridges.tex
@@ -64,4 +67,5 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error papers/PaperB_Math_Physics/
 latexmk -pdf -interaction=nonstopmode -halt-on-error papers/PaperB_Math_Physics/sprint_sixth_moment_centered_dual.tex
 latexmk -pdf -interaction=nonstopmode -halt-on-error papers/PaperB_Math_Physics/sprint_sixth_moment_spectral_separation.tex
 latexmk -pdf -interaction=nonstopmode -halt-on-error papers/PaperB_Math_Physics/sprint_sixth_moment_joint_main_terms.tex
+latexmk -pdf -interaction=nonstopmode -halt-on-error papers/PaperB_Math_Physics/sprint_sixth_moment_zero_poisson.tex
 ```

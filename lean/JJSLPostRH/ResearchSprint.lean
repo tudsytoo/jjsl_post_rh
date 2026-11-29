@@ -177,4 +177,13 @@ theorem balanced_sixth_moment_fractions :
       113 / 41287680 := by
   norm_num
 
+/-- Rational volumes for the fourth-moment audit and the negative
+zero-Poisson sector of the sixth-moment projection. -/
+theorem zero_poisson_moment_fractions :
+    (2 : ℚ) * (1 / 24) * 6 = 1 / 2 ∧
+      (8640 : ℚ) * (13997 / 123863040 + 1 / 387072) = 14317 / 14336 ∧
+      (1 / 8640 : ℚ) - (13997 / 123863040 + 1 / 387072) =
+        19 / 123863040 := by
+  norm_num
+
 end JJSLPostRH.ResearchSprint
