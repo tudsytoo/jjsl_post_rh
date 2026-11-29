@@ -24,9 +24,9 @@ The modules check the stated algebraic and local analytic deductions. For exampl
    - Type-A denominator shifts (`typeA_denominator_shift`) and the sum of squared pair coordinates (`sl4_pair_sum_squares`).
    - Vieta trace bounds on $\mathrm{SL}_4(\mathbb{Z})$ characteristic quartics (`sl4_vieta_trace_bound`), exact discriminant $+229$ of $X^4 + X + 1$ (`sl4_systole_quartic_disc`), and the string-length sign inequality $\operatorname{Re}(z_{\mathrm{pole}}) < 0$ for all string lengths $\ell \ge 1$ (`universal_gk_string_length_barrier`).
 
-5. `JJSLPostRH/PaperAAlternatingBlocks.lean` (**Alternating blocks and rank-six packets**):
-   - Adjacent descent and vanishing of the corresponding product.
-   - Weighted trace-zero exponents, the last-cusp exponent and its normalization cancellation, and the local geometric-sum tail.
+5. `JJSLPostRH/PaperAAlternatingBlocks.lean` (**Alternating Rankin–Selberg blocks and rank-six packets**):
+   - Adjacent descent and vanishing of the inversion product from the two mixed-factor orientations (`alternating_inversion_product_zero`).
+   - Weighted trace-zero exponents for any block list (`block_weighted_trace`) and for paired alternating lists (`alternating_weighted_trace_general`), the last-cusp exponent and its normalization cancellation, and the local geometric-sum tail.
 
 ## Building Locally (Requires `elan` / Lean `v4.14.0`)
 ```bash

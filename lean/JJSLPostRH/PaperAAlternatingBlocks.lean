@@ -1,11 +1,12 @@
 import JJSLPostRH.Paper6BorelBergmanAndMoments
 
 /-!
-# Algebra for the alternating Maass block construction
+# Algebra for alternating Rankin–Selberg blocks
 
 The global intertwining, Maass--Selberg and packet-unfolding identities are
-the analytic inputs in Paper A. Here we check the permutation argument,
-the exponent normalization, and the local geometric sum.
+the analytic inputs in Paper A. Here we check the permutation argument for
+both orientations of the mixed factor, the exponent normalization for any two
+block sizes, and the local geometric sum in the Maass example.
 -/
 
 open scoped BigOperators
@@ -46,22 +47,61 @@ theorem product_vanishes_at_descent {n : ℕ} {R : Type*} [CommMonoidWithZero R]
   apply Finset.prod_eq_zero (Finset.mem_univ i.castSucc)
   exact Finset.prod_eq_zero (Finset.mem_univ i.succ) (hinv i hi)
 
-/-- The block exponents with unit adjacent steps have weighted trace zero. -/
+/-- Both orientations of the mixed factor vanish on adjacent pairs, so a
+nonidentity permutation has zero product over its inversions. -/
+theorem alternating_inversion_product_zero {n : ℕ} {R : Type*} [CommMonoidWithZero R]
+    (w : Equiv.Perm (Fin (n + 1))) (hw : w ≠ Equiv.refl _)
+    (factor : Fin (n + 1) → Fin (n + 1) → R)
+    (hπσ : ∀ j : Fin n, j.val % 2 = 0 → factor j.castSucc j.succ = 0)
+    (hσπ : ∀ j : Fin n, j.val % 2 = 1 → factor j.castSucc j.succ = 0) :
+    (∏ i : Fin (n + 1), ∏ j : Fin (n + 1),
+      if i < j ∧ w j < w i then factor i j else 1) = 0 := by
+  apply product_vanishes_at_descent w hw
+  intro j hj
+  rw [if_pos ⟨Fin.castSucc_lt_succ j, hj⟩]
+  rcases Nat.mod_two_eq_zero_or_one j.val with h | h
+  · exact hπσ j h
+  · exact hσπ j h
+
+/-- Subtracting the block-size-weighted mean from the indices gives trace zero. -/
+theorem block_weighted_trace {n : ℕ} (size : Fin n → ℝ)
+    (hsize : (∑ j, size j) ≠ 0) :
+    (∑ i, size i * ((∑ j, size j * (j.val : ℝ)) / (∑ j, size j) - (i.val : ℝ))) = 0 := by
+  simp only [mul_sub, Finset.sum_sub_distrib]
+  rw [← Finset.sum_mul, mul_comm (∑ j, size j), div_mul_cancel₀ _ hsize, sub_self]
+
+/-- Unit-spaced exponents centered at `m + b / (a + b)` have weighted trace
+zero on an alternating list of block sizes `a, b`. -/
+theorem alternating_weighted_trace_general (m : ℕ) (a b : ℝ) (hab : a + b ≠ 0) :
+    (∑ j ∈ Finset.range m,
+      (a * ((m : ℝ) + b / (a + b) - 2 * (j : ℝ) - 1) +
+        b * ((m : ℝ) + b / (a + b) - 2 * (j : ℝ) - 2))) = 0 := by
+  have hcenter : (a + b) * (b / (a + b)) = b := by
+    rw [mul_comm, div_mul_cancel₀ _ hab]
+  calc
+    _ = ∑ j ∈ Finset.range m, (a + b) * ((m : ℝ) - 1 - 2 * (j : ℝ)) := by
+      apply Finset.sum_congr rfl
+      intro j _
+      linear_combination hcenter
+    _ = (a + b) * ∑ j ∈ Finset.range m, ((m : ℝ) - 1 - 2 * (j : ℝ)) := by
+      rw [Finset.mul_sum]
+    _ = 0 := by
+      rw [Finset.sum_sub_distrib, ← Finset.mul_sum]
+      simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+      have hsum := JJSLPostRH.Paper6.sum_range_id_real m
+      have hrefl : (m : ℝ) * ((m : ℝ) - 1) - 2 * (∑ j ∈ Finset.range m, (j : ℝ)) = 0 := by
+        nlinarith
+      rw [hrefl, mul_zero]
+
+/-- The weighted trace identity for the Maass and trivial block example. -/
 theorem alternating_weighted_trace (m : ℕ) :
     (∑ j ∈ Finset.range m,
       (2 * ((m : ℝ) - 2 * (j : ℝ) - 2 / 3) +
         ((m : ℝ) - 2 * (j : ℝ) - 5 / 3))) = 0 := by
-  calc
-    _ = ∑ j ∈ Finset.range m, (3 * (m : ℝ) - 3 - 6 * (j : ℝ)) := by
-      apply Finset.sum_congr rfl
-      intro j _
-      ring
-    _ = (m : ℝ) * (3 * (m : ℝ) - 3) -
-          6 * (∑ j ∈ Finset.range m, (j : ℝ)) := by
-      rw [Finset.sum_sub_distrib, ← Finset.mul_sum]
-      simp [Finset.sum_const, nsmul_eq_mul]
-    _ = 0 := by
-      nlinarith [JJSLPostRH.Paper6.sum_range_id_real m]
+  convert alternating_weighted_trace_general m 2 1 (by norm_num) using 1
+  apply Finset.sum_congr rfl
+  intro j _
+  ring
 
 /-- At the last maximal cusp of GL6 the exponent per unit height is
 the negative of the last block exponent. -/
