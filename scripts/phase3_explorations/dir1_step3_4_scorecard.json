@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "step_D1_3_P21_collapse": {
+    "branch_A_gap_suppression": 3.36039451884929e-40,
+    "I_P21_integrals": [
+      {
+        "T": 25,
+        "I_P21": 748.4670391267773
+      },
+      {
+        "T": 50,
+        "I_P21": 744.3103185529529
+      },
+      {
+        "T": 100,
+        "I_P21": 742.1651817003955
+      },
+      {
+        "T": 200,
+        "I_P21": 741.0746844541175
+      }
+    ],
+    "constancy_rel_diff_100_vs_200": 0.0014715078913824665
+  },
+  "step_D1_4_dual_conductor": [
+    {
+      "tau": 0.8,
+      "M_T_pow_tau": 39.81071705534973,
+      "dual_kappa_cutoff_T_pow_1_minus_tau_half": 15.848931924611135,
+      "below_sl2_spectral_gap_kappa1": false,
+      "est_active_dual_maass_forms_at_T100": 20.93
+    },
+    {
+      "tau": 1.0,
+      "M_T_pow_tau": 100.0,
+      "dual_kappa_cutoff_T_pow_1_minus_tau_half": 10.0,
+      "below_sl2_spectral_gap_kappa1": false,
+      "est_active_dual_maass_forms_at_T100": 8.33
+    },
+    {
+      "tau": 1.2,
+      "M_T_pow_tau": 251.188643150958,
+      "dual_kappa_cutoff_T_pow_1_minus_tau_half": 6.3095734448019325,
+      "below_sl2_spectral_gap_kappa1": true,
+      "est_active_dual_maass_forms_at_T100": 0.0
+    },
+    {
+      "tau": 1.5,
+      "M_T_pow_tau": 1000.0,
+      "dual_kappa_cutoff_T_pow_1_minus_tau_half": 3.1622776601683795,
+      "below_sl2_spectral_gap_kappa1": true,
+      "est_active_dual_maass_forms_at_T100": 0.0
+    },
+    {
+      "tau": 1.8,
+      "M_T_pow_tau": 3981.0717055349724,
+      "dual_kappa_cutoff_T_pow_1_minus_tau_half": 1.5848931924611134,
+      "below_sl2_spectral_gap_kappa1": true,
+      "est_active_dual_maass_forms_at_T100": 0.0
+    },
+    {
+      "tau": 2.1,
+      "M_T_pow_tau": 15848.931924611135,
+      "dual_kappa_cutoff_T_pow_1_minus_tau_half": 0.7943282347242815,
+      "below_sl2_spectral_gap_kappa1": true,
+      "est_active_dual_maass_forms_at_T100": 0.0
+    }
+  ]
+}

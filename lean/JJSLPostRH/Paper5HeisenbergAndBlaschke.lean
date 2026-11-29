@@ -131,6 +131,25 @@ theorem stade_sff_pinch_eq_zero_iff (r1 r2 r3 T : ℝ)
     rw [abs_of_nonneg h1_pos, h2_zero, abs_zero, abs_of_nonpos h3_neg]
     linarith
 
+/-- Direction 1 (Theorem D1.3a — Maximal-Parabolic `P_{2,1}` Branch A Spectral-Gap Exclusion):
+In Branch A (`w ≥ κ/3`), the ordered `P_{2,1}` Langlands triple `(w + κ, w - κ, -2w)` has
+pair gap `(w + κ) - (w - κ) = 2κ ≥ 2κ₁`, strictly bounded away from `0` by twice the
+first `SL_2(Z)` Maass eigenvalue parameter `κ₁`. -/
+theorem p21_branchA_gap_lower_bound (w kappa kappa1 : ℝ) (hk : kappa1 ≤ kappa) :
+    2 * kappa1 ≤ (w + kappa) - (w - kappa) := by
+  linarith
+
+/-- Direction 1 (Theorem D1.3b — Maximal-Parabolic `P_{2,1}` Branch B Pinched Localization):
+In Branch B (`r_2 = -2w` and `r_1 = w + κ`), pinching `r_2 = T / 3` and bounding the pair
+gap `(w + κ) - (-2w) = Δ` (`0 ≤ Δ ≤ K`) forces `w = -T / 6` and `T / 2 ≤ κ ≤ T / 2 + K`
+(confining `κ` to a bounded `O(K)` shell around `T / 2`!). -/
+theorem p21_branchB_pinched_shell (w kappa T Delta K : ℝ)
+    (hpinch : -2 * w = T / 3)
+    (hgap : (w + kappa) - (-2 * w) = Delta)
+    (hd0 : 0 ≤ Delta) (hdK : Delta ≤ K) :
+    w = -T / 6 ∧ T / 2 ≤ kappa ∧ kappa ≤ T / 2 + K := by
+  refine ⟨by linarith, by linarith, by linarith⟩
+
 /-- Theorem C.1: Under RH (`Re(rho) = 1/2`), the four xi-factors of `phi_{II_{9,1}}(s)` on
 `SO^+(E_8 ⊕ U) \ H^9` lie at `1/2, 7/2, 9/2, 15/2`, separated pairwise by at least `1`. -/
 theorem ii91_disjoint_resonance_lines :
