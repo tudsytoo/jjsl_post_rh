@@ -12,12 +12,12 @@ and identity at the finite places. Write \(p_j(a)\) for the product of the first
 \[
  -\log p_j(a(t))\le (1-1/(2m))t+O_{a_0}(1).
 \]
-Let \(T_0(t)=\log(2+t)\rho_{B_n}^{\vee}\). Choose
+Let \(\eta_m=1/(2mn^2)\) and \(T_0(t)=\eta_m t\,\rho_{B_n}^{\vee}\). Choose
 \[
  T(t,X)=T_0(t)+
  \big(t-\log(Xp_m(a_0))-\varpi_{2m}(T_0(t))\big)(e_1-e_n).
 \]
-For fixed \(X\) and large \(t\), the coefficient of \(e_1-e_n\) is positive and every simple gap of \(T(t,X)\) tends to infinity. The active cutoff satisfies \(e^{-\varpi_{2m}(T)}=X p_m(a(t))\). At every other break \(k\ne 2m\), \(e^{-\varpi_k(T)}\le p_{n-k}(a(t))\) for sufficiently large \(t\). The prefix wedge bound in the generic open cell therefore annihilates all the other proper parabolic terms. This uses ordinary regular dominant truncations at moving observation points. The exact threshold on \(t\) may depend on \(X\). [Arthur's cutoff and the prefix wedge calculation](MAASS_WHITTAKER_BOUNDARY_MELLIN.md)
+For fixed \(X\) and large \(t\), the coefficient of \(e_1-e_n\) is positive and every simple gap of \(T(t,X)\) is at least \(\eta_m t\). The direction is therefore bounded away from the chamber walls for fixed rank. The active cutoff satisfies \(e^{-\varpi_{2m}(T)}=X p_m(a(t))\). At every other break \(k\ne 2m\), the \(\eta_m t\) term changes \(\varpi_k(T)\) relative to \(\varpi_{2m}(T)\) by at most \(t/(16m)\), using \(\max_k\varpi_k(\rho_{B_n}^{\vee})\le n^2/8\). Thus \(e^{-\varpi_k(T)}\le p_{n-k}(a(t))\) once \(t\) is sufficiently large. The prefix wedge bound in the generic open cell therefore annihilates all the other proper parabolic terms. This uses ordinary regular dominant truncations at moving observation points. The exact threshold on \(t\) may depend on \(X\). [Arthur's cutoff and the prefix wedge calculation](MAASS_WHITTAKER_BOUNDARY_MELLIN.md)
 
 ## 2. The pure term as a finite difference of regular boundary values
 
