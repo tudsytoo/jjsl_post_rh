@@ -159,4 +159,12 @@ theorem kwan_untwisted_control_coefficients :
       (1 / 2 : ℚ) * ((1 / 2) * (8 / 3) - (1 / 4) * (8 / 3)) = 1 / 3 := by
   norm_num
 
+/-- The even Stirling coefficient of the two shifted real gamma factors. -/
+theorem symmetric_square_gamma_coefficient (s : ℚ) :
+    (let bernoulli (z : ℚ) := z ^ 3 - 3 * z ^ 2 / 2 + z / 2
+     (bernoulli ((1 - s) / 2) - bernoulli (s / 2)) / 3) =
+      -s * (1 - s) * (1 - 2 * s) / 24 := by
+  dsimp
+  ring
+
 end JJSLPostRH.ResearchSprint

@@ -1,0 +1,195 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\GR}{\Gamma_{\R}}
+\newcommand{\dd}{\,d}
+\title{Separating the Sixth Moment and Localizing the Twisted Cubic Kernel}
+\author{}
+\date{November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A smoothed symmetric-square Dirichlet sum separates the continuous sixth moment from the level-one cubic Maass moment with an error of order $L\log^3 T$ at cutoff length $T^2$. A balanced functional equation shortens the projection to two Hecke averages of length about $T$. For the complementary logarithmic twists in the centered identity, we identify the shifted Kuznetsov resonances and compute the Gaussian packet through the curvature transition. The separation leaves a long Hecke average, while the shifted kernel leaves the arithmetic sum over its translated resonances.
+\end{abstract}
+
+\section{A symmetric-square projection}
+
+Let $L=T^\theta$ with fixed $0<\theta<1$, and $W(r)$ be a nonnegative Gaussian window from the preceding supplements, possibly including the additional fixed-degree polynomial from the matched control \cite{centered}. Its positive window is centered at $T$ and its reflected window at $-T$. Each polynomial factor is normalized to tend to one near $T$ and the total weight vanishes to at least second order at zero. Write $\lambda_j(n)$ for the Hecke eigenvalues of the even level-one Maass forms, normalized by $\lambda_j(1)=1$, and set
+\[
+ \tau_{ir}(n)=\sum_{ab=n}(a/b)^{ir},\qquad
+ \omega_j=\frac{2}{L(1,\operatorname{Sym}^2\phi_j)}.
+\]
+For $d\ge1$ define the Hecke-twisted combined cubic moment
+\[
+ C_d(W)=\sum_j \omega_j W(t_j)\lambda_j(d^2)L(1/2,\phi_j)^3
+     +\frac{2}{\pi}\int_0^\infty
+       W(r)\tau_{ir}(d^2)\frac{|\zeta(1/2+ir)|^6}
+                              {|\zeta(1+2ir)|^2}\dd r .
+\]
+Thus $C_1(W)$ is Qi's combined moment, in the same normalization as the previous supplements. The untwisted measure is nonnegative. Qi's estimate \cite[Theorem~1.2]{Qi} gives $C_1(W)\ll_\theta TL\log^3T$, by dominating the Gaussian times a fixed-degree polynomial by a Gaussian of slightly larger width. Its cumulative measure grows polynomially by \cite[Corollary~1.4]{Qi}.
+
+\begin{theorem}\label{thm:projection}
+Let $\varphi\in C_c^\infty((0,\infty))$ be a fixed nonnegative function with $\int_0^\infty\varphi(u)\dd u=1$. Take $X=T^2$. Then
+\begin{equation}\label{eq:projection}
+ \int_0^\infty W(r)|\zeta(1/2+ir)|^6\dd r
+ =\frac{\pi}{2X}\sum_{a,d\ge1}\varphi(a^2d/X) C_d(W)
+       +O_{\theta,\varphi}(L\log^3 T).
+\end{equation}
+More generally for $T^2\le X\le T^B$ with fixed $B$, the error is
+$O_{\theta,\varphi,B}(L\log^3 T\,(T^2/X)^3)$.
+\end{theorem}
+
+\begin{proof}
+For a cusp form define $A_j(n)$ by the standard $L$-function $L(s,\operatorname{Sym}^2\phi_j)$. At an unramified prime, put $z=p^{-s}$ and use the Satake parameters $\alpha,\alpha^{-1}$ of $\phi_j$. The Hecke relation gives
+\[
+ \sum_{k\ge0}\lambda_j(p^{2k})z^k
+  =\frac{1+z}{(1-\alpha^2z)(1-\alpha^{-2}z)}.
+\]
+Multiplying by $(1-z^2)^{-1}$ gives the degree-three Euler factor with parameters $\alpha^2,1,\alpha^{-2}$. Therefore
+\begin{equation}\label{eq:squarecoefs}
+ A_j(n)=\sum_{a^2d=n}\lambda_j(d^2).
+\end{equation}
+For the Eisenstein spectrum the same algebra, with Satake parameters $p^{ir},p^{-ir}$, identifies $A_r^{\rm E}(n)=\sum_{a^2d=n}\tau_{ir}(d^2)$ as the coefficients of $\zeta(s)\zeta(s+2ir)\zeta(s-2ir)$.
+
+For either of these degree-three Dirichlet series $F_r(s)$ consider the smooth sum
+\[
+ \Pi_X(F_r)=\frac1X\sum_{n\ge1}A_r(n)\varphi(n/X)
+   =\frac{1}{2\pi i}\int_{(3)}F_r(s)\widehat\varphi(s)X^{s-1}\dd s,
+ \qquad
+ \widehat\varphi(s)=\int_0^\infty\varphi(u)u^{s-1}\dd u .
+\]
+For the cusp forms, the symmetric-square theorem \cite{GJ} gives an entire $L$-function. There is no dihedral exception at full level, since an induced representation from a quadratic extension of $\mathbb Q$ has ramification at a prime of its discriminant. In the even level-one normalization the gamma factors are $\GR(s)\GR(s+2ir)\GR(s-2ir)$. These are also the gamma factors of the Eisenstein product. Both functions have conductor one at the finite places. On $\Re s=3$ their Euler products are uniformly bounded. For the cusp Euler products the elementary unitary Satake bound $|\alpha^{\pm1}|\le p^{1/2}$ suffices since every degree-three factor then has parameters of absolute value at most $p$.
+
+Stirling and the functional equations give, for either series on the line $s=-2+iv$,
+\[
+ |F_r(-2+iv)|\ll (1+|v|)^{5/2}(1+|v+2r|)^{5/2}(1+|v-2r|)^{5/2}.
+\]
+The bound holds at bounded imaginary arguments as well, since a pole of a denominator gamma factor produces a zero of its reciprocal. The finite-order bounds in fixed strips and the rapid decay of $\widehat\varphi$ justify moving the line to $-2$. The new integral is $O_\varphi(X^{-3}(1+r)^5)$.
+
+There is no cusp residue. For the Eisenstein product on the window $T/2\le r\le 2T$, the three simple poles are $s=1,1\pm2ir$. The residue at $s=1$ is exactly $|\zeta(1+2ir)|^2$, since $\widehat\varphi(1)=1$. At $s=1\pm2ir$ the residue is
+\[
+ X^{\pm2ir}\widehat\varphi(1\pm2ir)
+            \zeta(1\pm2ir)\zeta(1\pm4ir).
+\]
+It is $O_{\varphi,A}(T^{-A})$ for every $A>0$ by Mellin decay and the elementary line-one bounds. We have proved the uniform estimates on that window
+\begin{align*}
+ \Pi_X(L(\,\cdot\,,\operatorname{Sym}^2\phi_j))
+      &=O_\varphi(X^{-3}T^5),\\
+ \Pi_X\big(\zeta(\,\cdot\,)\zeta(\,\cdot\,+2ir)\zeta(\,\cdot\,-2ir)\big)
+      &=|\zeta(1+2ir)|^2+O_\varphi(X^{-3}T^5)+O_{\varphi,A}(T^{-A}).
+\end{align*}
+The cusp and continuous contributions outside the window are negligible to arbitrary power for polynomial $X$, using the Gaussian tails, the bound $O_\varphi(X^2)$ for the smooth sums on the original line, and polynomial growth of the spectral measure. In the continuous main integral near zero the direct integrand $W(r)|\zeta(1/2+ir)|^6$ is bounded. This avoids separating the colliding Eisenstein residues there.
+
+Apply \eqref{eq:squarecoefs}, sum against the nonnegative cubic spectral measure, and use $C_1(W)\ll TL\log^3 T$. The error from the shifted line is $O(LT^6X^{-3}\log^3T)$. The Eisenstein residue cancels the factor $|\zeta(1+2ir)|^{-2}$ in $C_d(W)$ and leaves $(2/\pi)$ times the ordinary sixth moment. This proves \eqref{eq:projection}.
+\end{proof}
+
+Formula \eqref{eq:projection} separates the spectra at an error below the conjectured scale $L\log^9 T$. The remaining estimation problem is the long Hecke average on its right. The Hecke index $d^2$ can be of order $T^4$ at $X=T^2$, and the combined untwisted cubic theorem gives no estimate for this average at the required scale. A formula for the companion Maass term in the centered reciprocity can be obtained by subtracting \eqref{eq:projection}, with the corresponding continuous normalization, from the original combined moment.
+
+\section{A balanced projection at length \texorpdfstring{$T$}{T}}
+
+The line at $-2$ also gives a more economical projection if we keep the integral on that line. Define
+\[
+ \Psi(y)=2\int_0^\infty\varphi(u)\cos(2\pi yu)\dd u,\qquad
+ b(s)=-\frac{s(1-s)(1-2s)}{24},\qquad D_y=y\partial_y.
+\]
+Let $X=T$, and for $T/2\le r\le 2T$ put $y_n=\pi^2Xn/r^2$. If $F_r$ is either of the symmetric-square series in the preceding proof, with coefficients $A_r(n)$, then
+\begin{equation}\label{eq:balancedlocal}
+ \Pi_X(F_r)
+ =R(F_r)+\frac{\pi}{r}\sum_{n\ge1}A_r(n)
+       \left(\Psi(y_n)+r^{-2}b(1+D_y)\Psi(y_n)\right)+O_\varphi(T^{-2}),
+\end{equation}
+where $R(F_r)=0$ for the cusp spectrum and $R(F_r)=|\zeta(1+2ir)|^2$ for the Eisenstein spectrum.
+
+To prove \eqref{eq:balancedlocal}, the functional equation on the line $s=-2+iv$ has the remaining unshifted gamma factor $\GR(1-s)/\GR(s)$. The ratio of the two factors involving $\pm2ir$ is
+\[
+ \left(\frac r\pi\right)^{1-2s}
+       \left(1+\frac{b(s)}{r^2}
+           +O\!\left(\frac{(1+|s|)^C}{r^4}\right)\right)
+\]
+for $|v|\le T^{1/10}$, with an absolute constant $C$. This follows by the shifted Stirling expansion \cite[(5.11.8)]{DLMF}, or by expanding the ordinary Stirling formula in the shifts $a=(1-s)/2$ and $c=s/2$. In the logarithm of the gamma pair the odd powers of $(ir)^{-1}$ cancel. The coefficient of $r^{-2}$ is
+\[
+ \frac{B_3(a)-B_3(c)}{3}=-\frac{s(1-s)(1-2s)}{24},
+ \qquad B_3(z)=z^3-\tfrac32z^2+\tfrac12z .
+\]
+On the rest of the line the rapid decay of $\widehat\varphi$ and the uniform polynomial bounds on the gamma ratio give arbitrary power savings. Since $F_r(1-s)$ is absolutely bounded on $\Re(1-s)=3$, the integrated ratio error is $O_\varphi(X^{-3}T^5T^{-4})=O_\varphi(T^{-2})$ at $X=T$.
+
+The Mellin transform of $\Psi$ at $w$ is $\widehat\varphi(1-w)\GR(w)/\GR(1-w)$, initially from the cosine integral on $0<\Re w<1$ and then by analytic continuation to $\Re w>0$. Replace $w$ by $1-s$ in its inverse Mellin integral. The integrals with and without the factor $b(s)$ give $y\, b(1+D_y)\Psi(y)$ and $y\Psi(y)$. Inserting the absolutely convergent Dirichlet series of $F_r(1-s)$ gives \eqref{eq:balancedlocal}. The residues at $1\pm2ir$ are negligible as before.
+
+For an explicit spectral expression, choose $\chi_T(r)$ smooth and equal to one on $[3T/4,5T/4]$ with support in $[T/2,2T]$, and set
+\[
+ V_{a,d,T}(r)
+ =\frac{\chi_T(r)}r\left(\Psi(y_{a^2d})+
+                   r^{-2}b(1+D_y)\Psi(y_{a^2d})\right).
+\]
+Then \eqref{eq:balancedlocal} implies
+\begin{align}
+ \frac{2}{\pi}\int_0^\infty W(r)|\zeta(1/2+ir)|^6\dd r
+  &=\frac1T\sum_{a,d\ge1}\varphi(a^2d/T) C_d(W)
+    -\pi\sum_{a,d\ge1} C_d(W V_{a,d,T})\notag\\
+  &\qquad +O_{\theta,\varphi}(L T^{-1}\log^3T).
+ \label{eq:balanced}
+\end{align}
+Indeed the spectral mass converts the pointwise $O(T^{-2})$ into the stated error. The cutoff in $r$ loses only Gaussian tails. For any fixed $\delta>0$ the second sum may be truncated to $a^2d\le T^{1+\delta}$ with arbitrary power saving. This follows from rapid decay of $\Psi$ and its Euler derivatives, the uniform absolute convergence of $F_r(3)$, and $y_n\asymp n/T$ on the window. Both Hecke averages now involve $d$ of size at most $T^{1+\delta}$, so the maximal Hecke index $d^2$ has dropped from order $T^4$ to order $T^{2+2\delta}$. The two averages in \eqref{eq:balanced} still need a joint asymptotic at the sixth-moment scale.
+
+\section{Shifted Kuznetsov resonances for the logarithmic twists}
+
+The centered reduction in \cite{centered} leaves twists
+$\omega=2\log(n/m)$ outside the low-frequency region. The symmetric sum over $(m,n)$ uses $\cos(\omega t)$. In the Bessel integral representations of Qi \cite[(3.3)--(3.4)]{Qi} and Young \cite[(7.2)--(7.3)]{Young} the spectral Fourier variable $r$ occurs as $e^{2itr}$. Multiplication by $\cos(\omega t)$ translates the prepared Fourier packets to $r_0=\pm\omega/2$, each with coefficient $1/2$. The phases in Qi's coordinates are $\Phi_F(r)=2Tr+4\pi\sigma xF(r)$, with $\sigma=\pm1$ and $F(r)=\cosh r$ for the positive Bessel argument, or $F(r)=\sinh r$ for the negative argument. Up to a unit phase constant and the scalar in the Fourier preparation, the leading Gaussian packets are thus instances of
+\[
+ B_F(x;r_0)=TL\int_{\R} e^{-L^2(r-r_0)^2}e^{i\Phi_F(r)}\dd r .
+\]
+The same stationary regions apply to the Schwartz packets in the remainder of Qi's preparation.
+
+\begin{proposition}\label{prop:resonance}
+Fix $1/2<\theta<1$ and $0<\eta<\theta-1/2$. Assume
+$|r_0|\ge T^{-1/2-\eta}$ and $x,e^{|r_0|}$ are bounded by fixed powers of $T$.
+Write $\Delta_F=T+2\pi\sigma x F'(r_0)$ and choose a sufficiently small fixed $\epsilon>0$. Put $h=T^\epsilon/L$. The packet is smaller than any fixed negative power of $T$ outside
+\[
+ |\Delta_F|\ll LT^\epsilon+
+ \begin{cases}
+  x\cosh(r_0)h,& F=\cosh,\\
+  x(|\sinh r_0|h+\cosh(r_0)h^2),&F=\sinh.
+ \end{cases}
+\]
+In these regions the resonant scales, with the sign chosen so that $T$ can cancel, are
+\[
+ x_{\rm pos}=\frac{T}{2\pi|\sinh r_0|},\qquad
+ x_{\rm neg}=\frac{T}{2\pi\cosh r_0}.
+\]
+For the Gaussian packet in either such region, set $\alpha=\Phi_F'(r_0)/L$ and $\beta=\Phi_F''(r_0)/(2L^2)$. Then
+\begin{equation}\label{eq:gausspacket}
+ B_F(x;r_0)=
+ T e^{i\Phi_F(r_0)}
+ \frac{\sqrt\pi}{(1-i\beta)^{1/2}}
+ \exp\!\left(-\frac{\alpha^2}{4(1-i\beta)}\right)
+ +O\!\left(T\left(\frac{T}{L^3}
+                +\frac{x e^{|r_0|}}{L^4}\right)\right),
+\end{equation}
+where the square-root branch is positive at $\beta=0$.
+\end{proposition}
+
+\begin{proof}
+Cut the integral off smoothly at $|r-r_0|\le 2h$, with arbitrary power error. The change of $F'$ from its center is bounded by the indicated variation in both cases. Outside the displayed region the phase derivative has size $\gg |\Delta_F|$, and the scaled derivative in $u=L(r-r_0)$ has size $\gg T^\epsilon$. For $F=\cosh$, the ratios of derivatives of order $j\ge2$ to the scaled first derivative are $O_j(L^{1-j}/h)$, using the variation term $x\cosh(r_0)h$ in the lower bound. For $F=\sinh$, the second derivative has bound proportional to $x(|\sinh r_0|+h\cosh r_0)/L^2$ and the higher derivatives to $x\cosh(r_0)/L^j$ for $j\ge3$. Dividing by $|\Delta_F|/L$ gives $O(T^{-\epsilon})$ for the second derivative ratio and $O_j(L^{2-j}/(Lh^2))$ for $j\ge3$, which is also $O_j(T^{-\epsilon})$. Repeated integration by parts gives arbitrary power decay. This argument uses only uniformly bounded Schwartz seminorms after rescaling.
+
+Inside the support bands the variation terms are small relative to the central slope: for $\cosh$ use $h|\coth r_0|=o(1)$, and for $\sinh$ use $h|\tanh r_0|+h^2=o(1)$. Since $LT^\epsilon=o(T)$, one has $x|F'(r_0)|\asymp T$. Expand the phase in $u$ to quadratic order. Both phases satisfy $F'''=F'$, so the cubic error is $O(T|u|^3/L^3)$ in the resonant region, and the rest is $O(xe^{|r_0|}|u|^4/L^4)$ for $|u|\le L$. The tails beyond this interval are negligible by the Gaussian. Integration of these errors against $e^{-u^2}$ gives the error in \eqref{eq:gausspacket}. The leading integral is the elementary Gaussian Fourier integral with complex quadratic coefficient $1-i\beta$.
+\end{proof}
+
+For $r_0=\log(n/m)$ the scales are explicitly
+\[
+ x_{\rm pos}=\frac{Tmn}{\pi|n^2-m^2|},\qquad
+ x_{\rm neg}=\frac{Tmn}{\pi(n^2+m^2)} .
+\]
+These are in Qi's coordinates $x=\sqrt{n_1n_2}/c_{\rm Kl}$ for the two Hecke indices $n_1,n_2$ and Kloosterman modulus $c_{\rm Kl}$, distinct from the twist indices $n,m$. The negative branch has $|\beta|\ll T/L^2$ throughout its resonant region. The positive branch has $|\beta|\asymp T|\coth r_0|/L^2$: for small $|r_0|$ its curvature transition occurs at $|r_0|\asymp T/L^2$. Thus the shifted resonances include regions that are absent in the unshifted localization at $x\gtrsim TL$ for the positive argument. Formula \eqref{eq:gausspacket} specifies the packet to be carried into the subsequent Poisson and Vorono\"i steps. A bound on the sum over the shifted Kloosterman resonances, or on the Hecke average in \eqref{eq:projection}, is still required for a sixth-moment estimate.
+
+\begin{thebibliography}{9}
+\bibitem{centered} \emph{The untwisted control and centered dual integral for the sixth-moment test}, companion manuscript, November 2026.
+\bibitem{GJ} S.~Gelbart and H.~Jacquet, \emph{A relation between automorphic representations of $\mathrm{GL}(2)$ and $\mathrm{GL}(3)$}, Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{11} (1978), 471--542.
+\bibitem{Qi} Z.~Qi, \emph{Proof of the strong Ivi\'c conjecture for the cubic moment of Maass-form $L$-functions}, Int. Math. Res. Not. IMRN (2023), 19205--19236.
+\bibitem{Young} M.~P.~Young, \emph{Weyl-type hybrid subconvexity bounds for twisted $L$-functions and Heegner points on shrinking sets}, J. Eur. Math. Soc. \textbf{19} (2017), 1545--1576.
+\bibitem{DLMF} \emph{NIST Digital Library of Mathematical Functions}, Section 5.11, \url{https://dlmf.nist.gov/5.11}.
+\end{thebibliography}
+\end{document}
