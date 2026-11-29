@@ -21,7 +21,7 @@
 \maketitle
 
 \begin{abstract}
-We prove an exact Maass--Selberg Gram formula at zeros of a mixed Rankin--Selberg $L$-function. Alternating two self-dual spherical cuspidal representations on Levi blocks of sizes $(a,b)^m$ kills every nonidentity intertwining term. The Gram kernel has exponent $2m-1$, and normalized overlaps between distinct same-sign zeros decay exponentially in $m$. For same-sign packets of zeta-zero ordinates the Borel construction gives a corresponding kernel in every rank, with an explicit finite-height jet determinant and a conditioning bound uniform in packet size. For an even level-one Hecke--Maass form, a mixed $P_{2,1}$-to-$P_{1,2}$ heat projection detects every standard $L$-zero in the critical strip with its multiplicity. For its alternating-block lift to $\mathrm{GL}_6$, we compute the pairing and norm for a packet in the last maximal cusp. We also evaluate a balanced Weyl-shift model, certify positive translation-length minima in degrees three and four, and prove a trinomial small-length asymptotic.
+We prove an exact Maass--Selberg Gram formula at zeros of a mixed Rankin--Selberg $L$-function. Alternating two self-dual spherical cuspidal representations on Levi blocks of sizes $(a,b)^m$ kills every nonidentity intertwining term. The Gram kernel has exponent $2m-1$, and normalized overlaps between distinct same-sign zeros decay exponentially in $m$. For same-sign packets of zeta-zero ordinates the Borel construction gives a corresponding kernel in every rank, with an explicit finite-height jet determinant and a conditioning bound uniform in packet size. For an even level-one Hecke--Maass form, a mixed $P_{2,1}$-to-$P_{1,2}$ heat projection detects every standard $L$-zero in the critical strip with its multiplicity. For its alternating-block lift to $\mathrm{GL}_6$, we compute the pairing and norm for a packet in the last maximal cusp. We also evaluate a balanced Weyl-shift model, certify positive translation-length minima in degrees three through five, and prove a trinomial small-length asymptotic.
 \end{abstract}
 
 \tableofcontents
@@ -266,7 +266,7 @@ Let $f$ be a self-contragredient $\mathrm{GL}_2$ Hecke eigenform with Satake par
   \[
   L(s,\Pi_f) = \zeta(s)^2 L(s,f)^2 L(s,\mathrm{sym}^2 f).
   \]
-  By Hecke and Gelbart--Jacquet~\cite{GJ1978}, $L(s,f)$ and $L(s,\mathrm{sym}^2 f)$ are entire, $\zeta(s)^2\neq 0$ on $\operatorname{Re}(s)>\frac{1}{2}$ by~\cite{Alpoge2026}, and every unramified prime-power von Mangoldt coefficient is an exact real square. The power sums are real by the recurrence $S_r=(\alpha_p+\beta_p)S_{r-1}-S_{r-2}$, with real initial terms:
+  By Hecke and Gelbart--Jacquet~\cite{GJ1978}, $L(s,f)$ and $L(s,\mathrm{sym}^2 f)$ are entire, and every unramified prime-power von Mangoldt coefficient is an exact real square. The power sums are real by the recurrence $S_r=(\alpha_p+\beta_p)S_{r-1}-S_{r-2}$, with real initial terms:
   \begin{equation}\label{eq:gl7_square}
     \Lambda_{\Pi_f}(p^r) \;=\; \big[2 + 2(\alpha_p^r + \beta_p^r) + (\alpha_p^{2r} + 1 + \beta_p^{2r})\big]\log p \;\equiv\; (1 + \alpha_p^r + \beta_p^r)^2\log p \;\ge\; 0.
   \end{equation}
@@ -448,6 +448,31 @@ For odd $n$ the companion matrix has determinant one. Block embedding the preced
 At every root $z_j$, $n\log|z_j|=\log|1+z_j|$. Every root has $1/2<|z_j|<2$. Also $|1+z_j|\ge1/(2n)$, since otherwise $|z_j|^n\ge(1-1/(2n))^n\ge1/2$. Thus the radii tend uniformly to one. Erd\H{o}s--Tur\'an angular discrepancy is $O(n^{-1/2})$ for the normalized counting measure because the coefficient norm is $3$ and the leading and constant coefficients have modulus one~\cite{ErdosTuran1950}. On arcs away from angle $\pi$, $\log^2|1+z_j|$ therefore has the limit given by uniform angular measure. For the omitted arc use dyadic annuli $|\arg z_j-\pi|\asymp2^{-k}$ down to $1/n$, with angles interpreted modulo $2\pi$. Each has normalized population $O(2^{-k}+n^{-1/2})$, and there $\log^2|1+z_j|=O((1+k)^2)$. The remaining inner arc contributes $O(n^{-1/2}\log^2 n)$ by the root bound. The tail is uniformly integrable, since summing the discrepancy terms costs $O(n^{-1/2}\log^3 n)$. Hence $n R(P_n)^2$ tends to the mean of $\log^2|1+e^{i\theta}|$. Parseval for $\log(1+e^{i\theta})$ gives complex squared mean $\pi^2/6$. Its imaginary part is $\theta/2$ on $(-\pi,\pi)$ and has squared mean $\pi^2/12$. Subtracting proves the claim.
 \end{proof}
 
+\begin{theorem}[Positive minimum in degree five]\label{thm:sl5_systole}
+For a unimodular polynomial write $R^2=\sum_i(\log|\lambda_i|)^2$. In degree five the positive minimum is attained by $X^5+X^4-X^2-X-1$ and its inverse-root polynomial. Its length lies in $(0.2745268,0.2745271)$. The winning characteristic polynomials are irreducible, so the global and irreducible minima in this degree coincide. Together with Theorem~\ref{thm:sl3_sl4_systoles}, the minima decrease strictly from degree three to degree five.
+\end{theorem}
+\begin{proof}
+Here is the exact certificate. At cutoff $R\le11/40$, projecting the indicator of a $k$-subset onto the trace-zero hyperplane bounds the absolute log of a root product by $R\sqrt{k(5-k)/5}$. For $k=1,4$ this gives an open root-modulus annulus with radii $25/32$ and $32/25$, and bounds the corresponding polynomial coefficients by six. For $k=2,3$ it bounds the coefficients by thirteen. The rational checks use $\sqrt{4/5}<179/200$ and $\sqrt{6/5}<11/10$, with the exponential bounded by its Taylor sum and a geometric tail. There are $123201$ coefficient tuples. For each reciprocal class, a strict Schur test is applied to the polynomial and its inverse-root polynomial at radius $32/25$. For a real polynomial $f$ with leading coefficient $a$ and constant coefficient $b$, the unit disk recursion rejects if $|b|\ge|a|$, and otherwise reduces to $(a f-b f^*)/X$, with $f^*(X)=X^{\deg f}f(1/X)$. On the unit circle $|f^*|=|f|$. Rouch\'e's theorem supplies the recursion when there are no boundary zeros, and a boundary zero of $f$ persists in the reduced polynomial. Applied to rational rescalings this test uses integers throughout.
+
+The test leaves $29$ reciprocal classes. Of these, $19$ consist of cyclotomic products and have length zero. Rational real intervals and complex rectangles isolate the roots of the remaining polynomial factors. Interval arithmetic encloses the logarithms by the rational $\operatorname{atanh}$ series with a geometric bound on the tail. Every remaining class except the class of the displayed pair has lower bound above the cutoff, and the winning class has an upper bound below it. The executable certificate is \path{scripts/zero_density_squeeze/certify_sl5_systole.py}.
+\end{proof}
+
+\begin{proposition}[Mahler measure and translation length]
+For a monic integral polynomial of degree $n$ with unit constant coefficient and Mahler measure $M(P)$, one has
+\[
+ R(P)\ge \frac{2}{\sqrt n}\log M(P).
+\]
+For sufficiently large $n$, the Dobrowolski bound gives a lower bound of order
+\[
+ n^{-1/2}(\log\log n/\log n)^3
+\]
+for positive translation lengths.
+Under Lehmer's conjecture the minimum positive translation length is of order $n^{-1/2}$.
+\end{proposition}
+\begin{proof}
+The root logarithms sum to zero, so their absolute values sum to $2\log M(P)$. Apply Cauchy--Schwarz. A positive length entails a noncyclotomic irreducible factor. Its degree is at most $n$, and the Mahler measure of the whole polynomial is at least that of this factor. The Dobrowolski bound~\cite{Dobrowolski1979} gives the stated order since $\log\log t/\log t$ is eventually decreasing and the bounded degrees have a positive lower bound. Under Lehmer's conjecture the measure of such factors is uniformly bounded away from one. Theorem~\ref{thm:parseval_systole} supplies the upper bound.
+\end{proof}
+
 \begin{proposition}[Type-$A$ trivial-Levi scattering]\label{thm:vc_gk_barrier}
 For the split maximal parabolic of block sizes $p,q$, use the difference $u$ of the normalized block exponents. The spherical scalar for trivial Levi data has the telescoped form
 \[
@@ -464,7 +489,7 @@ The cross-block shifts in the standard root product are differences of the cente
 More generally the same sign argument applies whenever a local or global normalizing factor has been independently written as a product of strings with positive slopes and denominator shift at least one. A classification of such strings for other root data, or a trace-positivity argument that goes beyond this pole-location calculation, is a separate question. The Vandermonde trace annihilator and Sonine-space comparisons in the exploratory calculations would require their own global trace and transform estimates.
 
 \section{Verification}
-Lean checks the finite Weyl-sum identity, the same-sign chamber-denominator lemma, the affine pole and local noncancellation deductions, the two orientations of alternating-block inversion vanishing, the weighted exponent normalization for general block sizes, and the stated elementary coefficient and congruence identities. The Rankin--Selberg factorization, local pole inputs, and Eisenstein identities are handled in the text. The systole script uses exact rational enclosures after polynomial root isolation. The Lean discriminant and coefficient lemmas are separate from this certificate.
+Lean checks the finite Weyl-sum identity, the same-sign chamber-denominator lemma, the affine pole and local noncancellation deductions, the two orientations of alternating-block inversion vanishing, the weighted exponent normalization for general block sizes, and the stated elementary coefficient and congruence identities. The Rankin--Selberg factorization, local pole inputs, and Eisenstein identities are handled in the text. The systole certificates use exact rational enclosures after polynomial root isolation. The Lean discriminant and coefficient lemmas are separate from this certificate.
 
 \begin{thebibliography}{99}
 \bibitem{ArthurIntro} J.~Arthur, \emph{An introduction to the trace formula}, in Harmonic Analysis, the Trace Formula, and Shimura Varieties, Clay Math. Proc. \textbf{4}, Amer. Math. Soc., 2005, 1--263.
@@ -472,6 +497,7 @@ Lean checks the finite Weyl-sum identity, the same-sign chamber-denominator lemm
 \bibitem{GSWFirst} D.~Goldfeld, E.~Stade and M.~Woodbury, \emph{The first coefficient of Langlands Eisenstein series for $\mathrm{SL}(n,\mathbb Z)$}, arXiv:2303.05442.
 \bibitem{LapidMueller} E.~Lapid and W.~M\"uller, \emph{Spectral asymptotics for arithmetic quotients of $\mathrm{SL}(n,\mathbb R)/\mathrm{SO}(n)$}, Duke Math. J. \textbf{149} (2009), 117--155.
 \bibitem{Banks1997} W.~D.~Banks, \emph{Twisted symmetric-square $L$-functions and the nonexistence of Siegel zeros on $\mathrm{GL}(3)$}, Duke Math. J. \textbf{87} (1997), 343--353.
+\bibitem{Dobrowolski1979} E.~Dobrowolski, \emph{On a question of Lehmer and the number of irreducible factors of a polynomial}, Acta Arith. \textbf{34} (1979), 391--401.
 \bibitem{ErdosTuran1950} P.~Erd\H{o}s and P.~Tur\'an, \emph{On the distribution of roots of polynomials}, Ann. of Math. (2) \textbf{51} (1950), 105--119.
 \bibitem{GoldfeldGLn} D.~Goldfeld, \emph{Automorphic Forms and $L$-Functions for the Group $\mathrm{GL}(n,\mathbb R)$}, Cambridge University Press, 2006.
 \bibitem{HR95} J.~Hoffstein and D.~Ramakrishnan, \emph{Siegel zeros and cusp forms}, Int. Math. Res. Not. IMRN (1995), 279--308.

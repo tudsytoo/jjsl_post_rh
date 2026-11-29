@@ -1,0 +1,270 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\GR}{\Gamma_{\R}}
+\newcommand{\dd}{\,d}
+\DeclareMathOperator{\sech}{sech}
+\title{The Sixth-Moment Test in Kwan's Reciprocity\\
+A Compact Dual Estimate and the Central Main Terms}
+\author{}
+\date{November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the Gaussian spectral test that exposes the ordinary sixth zeta moment in Kwan's reciprocity, we bound the dual transform uniformly in the height of the Gaussian on every fixed band of the dual ordinate. The bound uses the complex strip of a one-dimensional Schr\"odinger equation and cancels the full exponential cost of the test. We compute the coalescing limit of all eight main terms and their Gaussian asymptotic, and reduce the reweighting of the spectral side to logarithmically twisted cubic moments with a quantitative error.
+\end{abstract}
+
+\section{Test and normalization}
+Let $T>2$, $L=T^\theta$ with $0<\theta<1$, and put
+\[
+ G(\mu)=e^{(\mu-iT)^2/L^2}+e^{(\mu+iT)^2/L^2},\qquad
+ P_T(\mu)=T^{-8}\mu^2(\mu^2-1/4)^3,\qquad W(r)=G(ir)P_T(ir).
+\]
+With $\GR(s)=\pi^{-s/2}\Gamma(s/2)$ and $\Lambda(s)=\GR(s)\zeta(s)$, the test of the preceding supplement \cite{bridges} is
+\[
+ H(\mu)=G(\mu)P_T(\mu)
+ \frac{\Lambda(1+2\mu)\Lambda(1-2\mu)}
+ {\GR(1/2+\mu)^3\GR(1/2-\mu)^3}.
+\]
+In Kwan's spectral side the coalesced continuous term is
+$(4\pi)^{-1}\int_{\R}W(r)|\zeta(1/2+ir)|^6\dd r$. The separate polar evaluations in \cite[Eq.~(1.13)]{Kwan} vanish in the limit along $\alpha=i\varepsilon(1,2,-3)$, by the fifth-order zeros of $H$ at $\pm1/2$.
+
+We use the measure $d^W\mu=|\Gamma(\mu)|^{-2}d\mu/(4\pi i)$ from Kwan's defining inversion (3.13). The measure displayed earlier in (2.8) uses $\GR$, whereas the normalization in (3.13) inverts the Whittaker transform used in (1.8). We include $\mathcal M^0$ among the main terms, as in Kwan's proof in Section 6.8, Eqs.~(6.52)--(6.54). The sum displayed in the statement (1.7) starts at $1$, while the proof explicitly includes all four $\mathcal M^j$, $0\le j\le 3$. In particular the diagonal term must be included before the shifts coalesce.
+
+\section{Compact bands of the dual ordinate}
+Let $\mathcal F_0 H(1/2+iy)$ denote the central transform in the coincident-shift limit of Kwan's Corollary 4.4. Write $F(a,b;c;z)={}_2F_1(a,b;c;z)$.
+
+\begin{theorem}\label{thm:band}
+For every fixed $Y<\infty$ and $0<\theta<1$,
+\[
+ \sup_{|y|\le Y}|(\mathcal F_0 H)(1/2+iy)|
+ \ll_{Y,\theta} L\log^2 T.
+\]
+In particular, after the shifts coalesce, the contribution from $|y|\le Y$ to the dual integral in (1.7) is $O_{Y,\theta}(L\log^2 T)$.
+\end{theorem}
+
+\begin{proof}
+Set $s_0=1/2+iy$ and $a=s_0/2$. In (4.11) the part of the kernel integrated against $dx$ is
+\[
+ I_y(r)=\int_0^\infty F(a,a;1/2;-x^2)F(\bar a,\bar a;1/2;-x^2)
+ F(1/4+ir/2,1/4-ir/2;1/2;-x^2)\dd x .
+\]
+We show that as $r\to+\infty$,
+\begin{equation}\label{eq:Ij}
+ |I_y(r)|\ll_Y e^{-\pi r/2}r^{-3/2}\log^2(2+r),\qquad |y|\le Y.
+\end{equation}
+The kernel is even in $r$.
+
+Make the substitution $x=\sinh v$ and define
+\begin{align*}
+ A_y(v)&=(\cosh v)^{1/2}F(a,a;1/2;-\sinh^2 v)
+                F(\bar a,\bar a;1/2;-\sinh^2 v),\\
+ U_r(v)&=(\cosh v)^{1/2}F(1/4+ir/2,1/4-ir/2;1/2;-\sinh^2 v).
+\end{align*}
+Then $I_y(r)=\int_0^\infty A_y(v)U_r(v)\dd v$. The Gauss equation gives
+\[
+ -U_r''+V U_r=r^2 U_r,\qquad V(v)=\tfrac14\sech^2 v,\qquad
+ U_r(0)=1,\quad U_r'(0)=0.
+\]
+Indeed the Gauss factor as a function of $x$ solves
+$(1+x^2)f''+2xf'+(1/4+r^2)f=0$. The change to $v$ gives first-derivative coefficient $\tanh v$, which the factor $(\cosh v)^{1/2}$ removes. All these functions are analytic on $|\Im v|<\pi/2$ with the indicated real branches.
+
+For $r>0$ construct the outgoing solution $\psi_r$ by
+\[
+ \psi_r(v)=e^{irv}+\int_0^\infty \frac{\sin(rt)}{r}
+                V(v+t)\psi_r(v+t)\dd t .
+\]
+The iteration for $e^{-irv}\psi_r(v)$ converges locally uniformly in the strip. The $n$th iterated kernel is bounded by
+$(r^{-1}\int_0^\infty |V(v+t)|\dd t)^n/n!$, since $|e^{irt}\sin(rt)|\le 1$ for real $t$. It follows on $\Im v=\eta$ that
+\[
+ |\psi_r(v)|\le e^{-r\eta}\exp\!\left(\frac{1}{r}\int_{\R}|V(u+i\eta)|\dd u\right).
+\]
+For $\eta=\pi/2-1/r$ the last integral is $O(r)$, by
+$|\cosh(u+i\eta)|^2=\sinh^2 u+\cos^2\eta$. On the real axis the same iteration gives $\psi_r(0)=1+O(1/r)$. The even solution is therefore
+$U_r(v)=(\psi_r(v)+\psi_r(-v))/(2\psi_r(0))$ for all sufficiently large $r$, by uniqueness of the initial-value problem. Using evenness of $A_y$ gives
+\[
+ I_y(r)=\frac{1}{2\psi_r(0)}\int_\R A_y(v)\psi_r(v)\dd v.
+\]
+
+For $0\le\Im v<\pi/2$ and $k=0,1,2$, the amplitude estimates used in shifting this last integral are
+\begin{equation}\label{eq:amp}
+ \big|A_y^{(k)}(v)\big|\ll_Y
+ \begin{cases}
+ |q|^{1/2-k}(1+|\log|q||)^2, & q=v-i\pi/2,\quad 0<|q|<c,\\
+ (1+|\Re v|)^2e^{-|\Re v|/2}, & |\Re v|\ge C.
+ \end{cases}
+\end{equation}
+To verify the first estimate, the Gauss connection formula at $z=1$ has two convergent series in $w=1-z=\cosh^2 v$, one analytic and one multiplied by $w^{-iy}$. Their coefficients are uniformly bounded on compact $y$-sets away from $0$. At $y=0$ their apparent simple poles in $y$ cancel: after rewriting the two series with their common value at $y=0$, the singular part is a bounded analytic multiplier times $(w^{-iy}-1)/y$. This is $O_Y(1+|\log|w||)$ for $|\arg w|<\pi$. Each of the first two $w$ derivatives costs at most $|w|^{-1}$ per derivative. The same argument applies to the conjugate-parameter factor. Since $\cosh v$ has a simple zero at $i\pi/2$, these estimates give the first line of \eqref{eq:amp}. For the second line, the connection expansion at infinity for equal first two parameters consists of $(-z)^{-a}$ times convergent series in $1/z$ with at most a first power of $\log(-z)$, and likewise for $\bar a$. Here $|z|\asymp e^{2|\Re v|}$ and $\Re a=1/4$. Composing with $z=-\sinh^2 v$ preserves the same large-$|\Re v|$ bound under the first two derivatives. The expansions are the standard Gauss connection formulas, including the logarithmic case \cite[Section~15.8]{DLMF}. On the remaining compact portions the two sides of the cut away from the singularities have regular analytic continuations and bounded derivatives.
+
+The bounds at infinity justify shifting the full real line to $\R+i\eta$, with vanishing vertical integrals. Integrate by parts twice on this line and use the equation for $\psi_r$. The boundary terms vanish by \eqref{eq:amp} and the Volterra equation and its first derivative. Thus
+\[
+ r^2\int_{\R+i\eta} A_y(v)\psi_r(v)\dd v
+   =\int_{\R+i\eta}(-A_y''+V A_y)(v)\psi_r(v)\dd v .
+\]
+On the shifted line the absolute integral of $-A_y''+VA_y$ is
+\[
+ O_Y\big(\delta^{-1/2}\log^2(2/\delta)\big),
+ \qquad \delta=\pi/2-\eta=1/r .
+\]
+Its only singular estimate comes from integrating
+\[
+ (u^2+\delta^2)^{-3/4}\big(1+|\log\sqrt{u^2+\delta^2}|\big)^2
+ \quad\text{over }|u|<c.
+\]
+Combining this with the Volterra bound gives \eqref{eq:Ij}. For $r$ in a bounded interval the kernel is bounded uniformly on $|y|\le Y$ by real-axis integration, using the logarithmic expansion at infinity, or the initial-value equation for $U_r$.
+
+The $r$-dependent factors outside $I_y$ in (4.11), after the test and measure are inserted, are $W(r)$ times
+\[
+ \frac{|\Lambda(1+2ir)|^2}
+ {|\GR(1/2+ir)|^2|\Gamma(ir)|^2}.
+\]
+For $r\ge1$ their ratio of gamma factors is
+$O(r^{3/2}e^{\pi r/2})$ times $|\zeta(1+2ir)|^2$, by Stirling. At $r=0$ the pole of the completed zeta factors cancels with the zero from $|\Gamma(ir)|^{-2}$, leaving a bounded density. The other gamma factors in (4.11) are uniformly bounded on $|y|\le Y$. Hence the full transform is bounded by a constant times
+\[
+ \int_{|r|\ge1} W(r)|\zeta(1+2ir)|^2\log^2(2+|r|)\dd r + O_Y(T^{-8}).
+\]
+The short-interval mean square on $\Re s=1$ used below gives $O_{Y,\theta}(L\log^2 T)$. The four zeta factors in the dual integrand are bounded on the fixed band. On that band one may take the coincident-shift limit in (4.11) for each fixed test by dominated convergence: the real-axis Gauss expansions are uniform on compact sets of small imaginary shifts and their gamma growth in $r$ is dominated by the Gaussian. This proves the stated bound on the compact part of the integral.
+\end{proof}
+
+\section{The coalescing main terms}
+Define $g(u)=u\zeta(1+u)$ and expand
+\[
+ \log g(u)=\gamma u+c_2 u^2+c_3 u^3+O(u^4).
+\]
+For real $r$ define the derivatives at $u=0$ of
+\[
+ \ell_r(u)=\log\!\left[\GR(1/2+u+ir)\GR(1/2+u-ir)\right],
+ \qquad B(r)=\ell_r'(0)+2\gamma .
+\]
+The logarithm is analytic locally with the real branch at $u=0$.
+
+\begin{proposition}\label{prop:main}
+The combined limit of Kwan's eight central main terms with the sixth-moment test is
+\begin{equation}\label{eq:central}
+ \mathcal M_{\rm central}(T,L)=
+ \frac{1}{4\pi^2}\int_\R W(r)\,r\tanh(\pi r)|\zeta(1+2ir)|^2
+ \left(\tfrac83 B(r)^3+16c_2 B(r)+8c_3-\tfrac43\ell_r'''(0)\right)\dd r .
+\end{equation}
+For $L=T^\theta$ with fixed $0<\theta<1$, it satisfies
+\begin{equation}\label{eq:central-asymptotic}
+ \mathcal M_{\rm central}(T,L)=
+ \frac{\sqrt{\pi}\,\zeta(2)}{2\pi^2}\,TL
+ \left(\tfrac83 b_T^3+16c_2 b_T+8c_3\right)+o_\theta(TL),
+ \qquad b_T=\log(T/(2\pi))+2\gamma .
+\end{equation}
+In particular the leading coefficient of $TL\log^3T$ is $2\sqrt\pi/9$.
+\end{proposition}
+
+\begin{proof}
+At $s=1/2$ write $\tau_i=\sigma_i\alpha_i$ with $\sigma_i=\pm1$, and set
+$D(\tau)=\prod_{i<j}(\tau_i+\tau_j)$. The eight terms from (1.9)--(1.12) have factors $\prod_{i<j}\zeta(1+\tau_i+\tau_j)$ and $\prod_i e^{\ell_r(\tau_i)}$, integrated against the common $H\,d^W\mu$. After factoring out $e^{3\ell_r(0)}$, write their sum as
+\[
+ \sum_{\sigma\in\{\pm1\}^3}\frac{h_r(\tau)}{D(\tau)},\qquad
+ h_r(\tau)=\prod_{i<j}g(\tau_i+\tau_j)\ \exp\left(\sum_i(\ell_r(\tau_i)-\ell_r(0))\right).
+\]
+Put $\Delta(\tau)=\prod_{i<j}(\tau_i-\tau_j)$. The numerator upon using the common denominator $\Delta(\alpha^2)$ is
+$\sum_\sigma \Delta(\tau)h_r(\tau)$. It is analytic, even in each $\alpha_i$, and alternating under permutations. As an analytic function of the squares it is divisible by their Vandermonde. The quotient is analytic at zero, and only the homogeneous degree-three part of $h_r$ contributes to its constant term. In particular every homogeneous symmetric polynomial of degree below three in $h_r$ contributes zero to this sign sum.
+
+Write $S=\tau_1+\tau_2+\tau_3$, $p_j=\sum_i\tau_i^j$. The identities
+$\sum_{i<j}(\tau_i+\tau_j)=2S$,
+$\sum_{i<j}(\tau_i+\tau_j)^2=S^2+p_2$, and
+$\sum_{i<j}(\tau_i+\tau_j)^3=3Sp_2-p_3$
+give the cubic part
+\[
+ h_{r,3}=
+ (B^3/6+c_2 B)S^3+
+ (B(c_2+\ell_r''(0)/2)+3c_3)Sp_2+
+ (\ell_r'''(0)/6-c_3)p_3 .
+\]
+Under the eight-sign sum with denominator $D$, the values for $S^3$, $Sp_2$ and $p_3$ are $16,0,-8$, respectively. These symmetric cubic sums are constants by the same Vandermonde argument, so one may evaluate them on $(1,2,-3)$ by rational arithmetic. The $Sp_2$ sum is zero also by the degree-one cancellation since $p_2$ is invariant under signs. The formula in parentheses in \eqref{eq:central} follows.
+
+For each fixed test, passage to the limit inside the spectral integral is justified along the generic path $i\varepsilon(1,2,-3)$ by Taylor's formula through order three, the vanishing of lower terms, and the Gaussian bound for the remainder. On small disks around zero the gamma ratios with $u$ bounded and their first four derivatives grow at most polynomially in $1+|r|$ after the common factors at $u=0$ are removed. The latter factors cancel the gamma denominator of $H$. For real $r$ the remaining exact normalization is
+\[
+ \frac{|\Lambda(1+2ir)|^2}{|\Gamma(ir)|^2}
+   =\frac{r}{\pi}\tanh(\pi r)|\zeta(1+2ir)|^2 .
+\]
+This follows from $|\Gamma(1/2+ir)|^2=\pi/\cosh(\pi r)$ and
+$|\Gamma(ir)|^2=\pi/(r\sinh(\pi r))$. With the factor $1/(4\pi)$ in $d^W\mu$ this proves \eqref{eq:central}.
+
+For \eqref{eq:central-asymptotic}, on the Gaussian window about $T$ we may use
+$B(r)=\log(r/(2\pi))+2\gamma+O(r^{-2})$ and
+$\ell_r'''(0)=O(r^{-2})$, by Stirling and differentiation. The same window about $-T$ is its reflection. Here is the short-interval estimate used for both results. On $[T/2,2T]$, Euler summation approximates $\zeta(1+2ir)$ by $\sum_{n\le T^2}n^{-1-2ir}$ with error $O(T^{-1})$. The Montgomery--Vaughan mean-value theorem \cite{MV} on any subinterval $J\subset[T/2,2T]$ then gives
+\[
+ \int_J |\zeta(1+2ir)|^2\dd r = |J|\zeta(2)+O(\log T).
+\]
+Indeed the Dirichlet polynomial error is $O(\sum_{n\le T^2}n/n^2)$, and the pointwise approximation contributes at most $O(|J|\log T/T)$. Partial summation against $e^{-(r-T)^2/L^2}$ on the window gives a mean square of $\sqrt\pi L\zeta(2)+O(\log T)$. Gaussian tails outside $|r-T|\le L\sqrt{C\log T}$ can be made negligible to any fixed power using the polynomial growth of the other factors. For \eqref{eq:central} on these windows replacing $P_T(ir)$ by $1$, $r\tanh(\pi r)$ by $|r|=T$ at leading order, and the cubic logarithmic polynomial by its value at $T$ has a total error $o_\theta(TL)$, since $L\sqrt{\log T}/T$ tends to zero faster than any fixed negative power of $\log T$. The mean square error $O(\log T)$ times $O(T\log^3 T)$ is also $o_\theta(TL)$. Both reflected windows now give \eqref{eq:central-asymptotic}.
+\end{proof}
+
+\section{Reduction to twisted cubic spectral moments}
+For a test $w$ on the positive spectral axis define Qi's combined cubic moment,
+\[
+ C(w)=\sum_j \frac{2\,w(t_j)L(1/2,\phi_j)^3}{L(1,\operatorname{Sym}^2\phi_j)}
+    +\frac{2}{\pi}\int_0^\infty \frac{w(r)|\zeta(1/2+ir)|^6}{|\zeta(1+2ir)|^2}\dd r .
+\]
+Here the cusp forms are even and are counted once with $t_j\ge0$. Use $K(T,L)$ for Kwan's complete spectral side at coalescence with our test $H$, comprising both the cusp forms and the continuous term.
+
+\begin{proposition}
+For $X=\lfloor T^2\rfloor$ and $w_{m,n}(r)=W(r)e^{2ir\log(n/m)}$ one has
+\begin{align}
+ K(T,L)&=\tfrac14 C\!\left(W|\zeta(1+2i\,\cdot)|^2\right),\label{eq:Qi}\\
+ K(T,L)&=\tfrac14\sum_{m,n\le X}\frac{C(w_{m,n})}{mn}
+          +O_\theta(L\log^4 T).\label{eq:twists}
+\end{align}
+\end{proposition}
+\begin{proof}
+Kwan's Fourier normalization (3.3), (3.17) writes a Maass form with first coefficient one as
+$2\sqrt y\sum_{n\ne0}\lambda_\phi(|n|)K_{it}(2\pi|n|y)e(nx)$, where $\lambda_\phi(n)$ are the Hecke eigenvalues. Unfolding its square against the standard Eisenstein series and taking the residue at $s=1$ gives
+\[
+ \frac{3}{\pi}\|\phi\|^2
+   =\frac{8}{2\pi}\,\frac{\pi^2}{4\cosh(\pi t)}
+       \frac{L(1,\operatorname{Sym}^2\phi)}{\zeta(2)}.
+\]
+The factors come from the integral of $K_{it}(x)^2$ and the Rankin--Selberg Dirichlet series
+\[
+ \sum_{n\ge1}\frac{|\lambda_\phi(n)|^2}{n^s}
+    =\frac{\zeta(s)L(s,\operatorname{Sym}^2\phi)}{\zeta(2s)}.
+\]
+It follows that $\|\phi\|^2=2L(1,\operatorname{Sym}^2\phi)/\cosh(\pi t)$ and
+\[
+ \frac{|\Lambda(1+2it)|^2}{\|\phi\|^2}
+    =\frac{|\zeta(1+2it)|^2}{2L(1,\operatorname{Sym}^2\phi)} .
+\]
+This is one quarter of the reweighted coefficient in $C$. Evenness of the continuous term gives the same factor, proving \eqref{eq:Qi}.
+
+For \eqref{eq:twists}, Euler summation on $[T/2,2T]$ gives
+\[
+ \left||\zeta(1+2ir)|^2-\left|\sum_{n\le X}n^{-1-2ir}\right|^2\right|
+ \ll T^{-1}\log T.
+\]
+By the nonnegativity of these central Maass values \cite{KatokSarnak}, $C$ is a positive measure on the real axis. The weight $W$ on the positive axis is bounded above by a constant times a Gaussian of width $\sqrt2 L$ and its reflection. Qi's short-window bound \cite[Theorem~1.2]{Qi} yields $C(W)\ll_\theta TL\log^3 T$. The contribution outside $[T/2,2T]$ to the replacement is negligible, by the Gaussian tails and polynomial growth of the cumulative positive measure (also given by Qi's global estimate). At zero the factor $W|\zeta(1+2ir)|^2$ is bounded by its regular limit. Hence replacing the weight in $C$ has error $O_\theta(L\log^4 T)$. Expanding the finite square proves \eqref{eq:twists}.
+\end{proof}
+
+The diagonal $m=n$ in \eqref{eq:twists} is $\tfrac14(\zeta(2)+O(T^{-2}))C(W)$. The logarithmic polynomial in \eqref{eq:central-asymptotic}, divided by $8$, is
+\[
+ \tfrac13 X_0^3+2\gamma X_0^2+(3\gamma^2-2\gamma_1)X_0
+     +\gamma^3-3\gamma\gamma_1+\tfrac12\gamma_2,\qquad X_0=\log(T/(2\pi)),
+\]
+where $\gamma_1,\gamma_2$ are the Stieltjes constants in Qi's convention. These are the coefficients obtained from the residues in Qi's (9.2)--(9.8): writing $\delta(v,t)e^{v^2}$ with coefficients $1,X_0,1+X_0^2/2,X_0+X_0^3/6$ to leading order, the two residues are $1+X_0^2/2+2\gamma X_0+\gamma^2-2\gamma_1$ and $-X_0-X_0^3/6-\gamma(1+X_0^2/2)-\gamma\gamma_1+\gamma_2/2$. Combining them with the multiplier $\gamma+X_0$ on the first gives the displayed polynomial. The arXiv version of Qi's (9.10) prints $-3\gamma_1$ in the constant term. This comparison independently checks the normalization of the coalescing main term from the residues before the polynomial is printed.
+
+In the normalizations just derived, Qi's leading coefficient $8/(3\pi^2)$ for $C(G(i\,\cdot))$ gives the leading term $(\sqrt\pi/9)TL\log^3 T$ for the Dirichlet diagonal in \eqref{eq:twists}. The polynomial multiplier $P_T$ changes this leading term by $o_\theta(TL\log^3 T)$, by positivity on the Gaussian window and the negligible tails. This diagonal coefficient is half that of the coalesced main terms in \eqref{eq:central-asymptotic}.
+
+Fix $Y$. Denote by $D_{>Y}$ the coalescing limit of the dual contribution over $|y|>Y$, and by $R_{\rm twist}$ the off-diagonal sum in \eqref{eq:twists}, including its factor $1/4$. One can take the tail as the limit of the difference of the full dual integral and its compact-band part. The limit exists by reciprocity, the coalescence of the spectral and main terms, the vanishing pole evaluations, and the compact-band limit. With the coefficients of (1.9)--(1.12) and their inclusion as in Kwan's proof, the equality then requires
+\[
+ R_{\rm twist}-D_{>Y}
+     =(\sqrt\pi/9+o_{\theta,Y}(1))\,TL\log^3T.
+\]
+In particular the two terms cannot both be of smaller order. The part of $R_{\rm twist}$ with $0<|\log(n/m)|\le 1/L$ is already smaller by absolute bounds. Indeed for each $m$ the number of such $n$ is $O(m/L)$, since $n\asymp m$ and $0<|n-m|\ll m/L$. Their total coefficient mass is $O(\log T/L)$. Positivity bounds each moment by $C(W)$ in absolute value, giving $O_\theta(T\log^4 T)$ for this part. This leaves the larger logarithmic twists and growing dual ordinates to account for the leading-order difference. Separating the continuous sixth moment from the Maass part remains an additional problem.
+
+\begin{thebibliography}{9}
+\bibitem{bridges} \emph{Three analytic reductions for the research sprint}, companion manuscript, November 2026.
+\bibitem{Kwan} C.-H.~Kwan, \emph{Spectral moment formulae for $\mathrm{GL}(3)\times\mathrm{GL}(2)$ $L$-functions II: The Eisenstein case}, J. Inst. Math. Jussieu \textbf{25} (2026), 2265--2312.
+\bibitem{DLMF} F.~W.~J.~Olver et al., eds., \emph{NIST Digital Library of Mathematical Functions}, Chapter 15, \url{https://dlmf.nist.gov/15.8}.
+\bibitem{MV} H.~L.~Montgomery and R.~C.~Vaughan, \emph{Hilbert's inequality}, J. London Math. Soc. (2) \textbf{8} (1974), 73--82.
+\bibitem{Qi} Z.~Qi, \emph{Proof of the strong Ivi\'c conjecture for the cubic moment of Maass-form $L$-functions}, Int. Math. Res. Not. IMRN (2023), 19205--19236.
+\bibitem{KatokSarnak} S.~Katok and P.~Sarnak, \emph{Heegner points, cycles and Maass forms}, Israel J. Math. \textbf{84} (1993), 193--227.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,104 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\DeclareMathOperator{\Res}{Res}
+\title{Sharp Middle Drift of Split Integral Flats\\and Analytic Checks for the Research Sprint}
+\author{}
+\date{November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every degree $n\ge3$ we construct irreducible monic integral polynomials of determinant one with all roots positive. Their two outer roots have reciprocal asymptotic sizes, and their $n-2$ middle logarithms attain the sharp product bound forced by integrality at~$1$. The resulting threshold concerns individual flat phases averaged in all middle coordinates. We also give an exact certificate for the positive translation-length minimum in degree five, compute the cutoff defect in the proposed Green identity, and locate the mixed divisors in the proposed zeta contour shift.
+\end{abstract}
+
+\section{Sharp simultaneous small drift}
+For a monic polynomial of degree $n$ with positive roots $\lambda_1\ge\cdots\ge\lambda_n$ and product one, write $h_j=\log\lambda_j$, $d=n-2$, and $\xi=(h_1-h_n)/2$.
+
+\begin{theorem}\label{thm:flat}
+For fixed $n\ge3$, every such polynomial irreducible over $\QQ$ satisfies
+\[
+  \max_{2\le j\le n-1}|h_j|\gg_n e^{-\xi/d}.
+\]
+Along any sequence with $\xi\to\infty$ and $\max_{2\le j\le n-1}|h_j|\to0$,
+\[
+  \liminf e^\xi\prod_{j=2}^{n-1}|h_j|\ge 1.
+\]
+There is an explicit family of irreducible polynomials $P_M$, indexed by sufficiently large even integers $M$, for which
+\[
+ \lambda_1\sim M^d,\qquad \lambda_n\sim M^{-d},\qquad
+ |h_j|\asymp_n M^{-1}\quad(2\le j\le n-1),\qquad
+ e^\xi\prod_{j=2}^{n-1}|h_j|\longrightarrow 1.
+\]
+Each companion matrix defines a split closed orbit of the diagonal group in the arithmetic quotient. Its compact flat has dimension $n-1$.
+\end{theorem}
+
+\begin{proof}
+Since $P$ is irreducible, $1\le |P(1)|=\prod_j|1-e^{h_j}|$. Let $s=\sum_{j=2}^{n-1}h_j$. The outer coordinates are $h_1=\xi-s/2$ and $h_n=-\xi-s/2$. When all the middle coordinates lie in $[-1,1]$, their factors are $O(|h_j|)$ and the product of the two outer factors is $O_n(e^\xi)$. If a middle coordinate exceeds one in absolute value, the claimed lower bound for the maximum is immediate. In the stated limiting regime the product of the outer factors is asymptotic to $e^\xi$, and $|1-e^{h_j}|/|h_j|\to1$ for every middle factor. This proves the lower limit.
+
+Choose any monic integral lift $Q$ of an irreducible polynomial of degree $n$ over $\mathbb F_2$, with constant coefficient $(-1)^n$. Such a lift exists since a binary irreducible of degree $n\ge2$ has constant coefficient one. Put
+\[
+ H(Y)=1+\prod_{j=0}^{d-1}(Y-4j),\qquad
+ P_M(X)=Q(X)-X\bigl(Q(1)+H(M(X-1))\bigr).
+\]
+Here $H(0)=1$ and $Q(1)$ is odd. For even $M$ the correction is zero modulo two, so $P_M$ is irreducible over $\QQ$. It is monic of degree $n$, has constant coefficient $(-1)^n$, and satisfies $P_M(1)=-1$. If $d=1$, the root of $H$ is $-1$. If $d\ge2$, the product in its definition has opposite signs at the endpoints of each $(4j-1,4j+1)$ and has absolute value at least $3^{d-1}$ there. Hence $H$ has $d$ simple real roots, all nonzero.
+
+As $M\to\infty$, $P_M(1+Y/M)$ tends to $-H(Y)$ uniformly on compact $Y$-sets. Signs at the endpoints of arbitrarily small intervals around the $d$ simple roots of $H$ give $d$ positive roots of $P_M$ of the form $1+(y_j+o(1))/M$, where $H(y_j)=0$. The two remaining roots have sum $M^d+O(1)$ by the coefficient of $X^{n-1}$, and their product tends to one by the constant coefficient. They are the distinct, positive roots of a real quadratic for $M$ large. Their asymptotics follow from that sum and product. Since $|P_M(1)|=1$, the product asymptotic follows from the first part of the proof.
+
+Multiplication by the root gives the norm-one torus of a totally real field of degree $n$. Norm-one units of the order have full log rank $n-1$ by Dirichlet's unit theorem, so the split orbit is compact. This supplies the flat, understood as the projection of that closed diagonal orbit to the locally symmetric space.
+\end{proof}
+
+In the coordinates $(h_2,\ldots,h_{n-1},\xi)$, use the dual coordinates for the Cartan Fourier phase. Averaging the $d$ drift-dual coordinates at scale $L$ by a smooth compactly supported window contributes its Fourier transform at $L(h_2,\ldots,h_{n-1})$. For $L\asymp T$ and $\xi=\tau\log T+O(1)$ this multiplier decays faster than any power of $T$ at fixed $0<\tau<d$ by Theorem~\ref{thm:flat}. For $\tau\ge d$ the constructed family has bounded scaled drift, by taking even $M\asymp T^{\tau/d}$. This identifies the geometric scale for simultaneous small drift in the all-positive chamber. An $n$-point spectral form factor requires its spectral trace identity and estimates of weighted orbital sums.
+
+\section{An exact quintic certificate}
+For a unimodular polynomial write $R^2=\sum_i(\log|\lambda_i|)^2$. We use the log-root normalization of Paper~A, in which $R$ is the infimal translation length of an integral matrix with that characteristic polynomial. In degree five the positive minimum is attained by $X^5+X^4-X^2-X-1$ and its inverse-root polynomial. Its length lies in $(0.2745268,0.2745271)$. The winning characteristic polynomials are irreducible, so the global and irreducible minima in this degree coincide.
+
+Here is the exact certificate. At cutoff $R\le11/40$, projecting the indicator of a $k$-subset onto the trace-zero hyperplane bounds the absolute log of a root product by $R\sqrt{k(5-k)/5}$. For $k=1,4$ this gives an open root-modulus annulus with radii $25/32$ and $32/25$, and bounds the corresponding polynomial coefficients by six. For $k=2,3$ it bounds the coefficients by thirteen. The rational checks use $\sqrt{4/5}<179/200$ and $\sqrt{6/5}<11/10$, with the exponential bounded by its Taylor sum and a geometric tail. There are $123201$ coefficient tuples. For each reciprocal class, a strict Schur test is applied to the polynomial and its inverse-root polynomial at radius $32/25$. For a real polynomial $f$ with leading coefficient $a$ and constant coefficient $b$, the unit disk recursion rejects if $|b|\ge|a|$, and otherwise reduces to $(a f-b f^*)/X$, with $f^*(X)=X^{\deg f}f(1/X)$. On the unit circle $|f^*|=|f|$. Rouch\'e's theorem supplies the recursion when there are no boundary zeros, and a boundary zero of $f$ persists in the reduced polynomial. Applied to rational rescalings this test uses integers throughout.
+
+The test leaves $29$ reciprocal classes. Of these, $19$ consist of cyclotomic products and have length zero. Rational real intervals and complex rectangles isolate the roots of the remaining polynomial factors. Interval arithmetic encloses the logarithms by the rational $\operatorname{atanh}$ series with a geometric bound on the tail. Every remaining class but the displayed one has lower bound above the cutoff, and the winning class has an upper bound below it. The executable certificate is \texttt{scripts/zero\_density\_squeeze/certify\_sl5\_systole.py}.
+
+\section{Boundary term in the proposed Green inversion}
+The physical eight-dimensional equation in Green--Russo--Vanhove~\cite[Eq.~(5.9)]{GRV} is on the product with $\SL_2$. The squared regularized $\SL_3$ Eisenstein series appears in the separated $\SL_3$ equation~\cite[Appendix~I, Eq.~(I.5)]{GRV}. The finite Arthur cutoff proposed for that source changes the differential equation of the test wave.
+
+Use the convention that the pairing is linear in the first variable. Suppose $(\Delta-\mu)u=-S$, with real $\mu$, and let $\Psi=\Lambda^T E$ for an untruncated eigenfunction $\Delta E=\lambda E$. Define the distribution $B_T=(\Delta-\lambda)\Psi$. For smooth compactly supported $u$, or whenever a justified weak pairing gives the same integration by parts, the exact identity is
+\[
+  (\mu-\bar\lambda)\langle u,\Psi\rangle
+   =\langle S,\Psi\rangle+\langle u,B_T\rangle.
+\]
+The boundary contribution is already nonzero in rank one. On a modular cusp take $\Delta=-y^2(\partial_x^2+\partial_y^2)$ and suppose the constant term at the selected parameter is $y^s$. This occurs when its other scattering coefficient vanishes. Subtracting $\mathbf 1_{y>Y}y^s$ in the cusp gives, at the wall,
+\[
+ B_T=y^2\bigl(sY^{s-1}\delta_Y+Y^s\delta'_Y\bigr).
+\]
+Indeed the two deltas arise by differentiating the cutoff. With $u$ supported near $Y$, pairing against $dx\,dy/y^2$ gives $\overline{s}Y^{\bar s-1}u_0(Y)-Y^{\bar s}u'_0(Y)$, where $u_0$ is the $x$-average. Taking $u_0(Y)=0$ and $u'_0(Y)\ne0$ shows that the term can survive even with the scattering coefficient zero. This obstruction concerns the proposed projection identity itself. A nonsingular scalar denominator and a simple Gram matrix still leave the face pairing to be computed. For the physical growing source one must also specify the regularized pairings at infinity.
+
+\section{Mixed divisors on the zeta contour}
+Write $\Lambda_{\QQ}(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s)$. For the symmetric motion $z_1=x_1-iu$, $z_2=x_2+iu$, the four one-coordinate arguments have real parts $1\pm u$. The two mixed arguments $1\pm i(z_1-z_2)$ have real parts $1\pm2u$. At $u=3/4$, reflection and the Euler product give the background abscissae stated in the plan, assuming RH for the line at $3/4$.
+
+The motion first crosses the mixed divisors at $u=1/4$ under RH. Put $d=z_1-z_2$. At a simple zero $\rho=1/2+i\gamma$, the bare mixed reciprocal product has residue
+\[
+ \Res_{d=-\gamma-i/2}\frac{1}{\Lambda_{\QQ}(1-id)\Lambda_{\QQ}(1+id)}
+ =\frac{i}{\Lambda_{\QQ}'(\rho)\Lambda_{\QQ}(2-\rho)}.
+\]
+The second factor is nonzero by its Euler product, so this is a genuine pole of the bare kernel. At a generic point of its divisor the other bare factors are regular and nonzero. The fixed gap multiplier $e^{-d^2/K^2}$ has modulus $e^{-(\gamma^2-1/4)/K^2}$ at this pole, which is independent of the main height. A contour identity for the full integrand must evaluate these one-dimensional residues or establish cancellation using its numerator and test function. The endpoint check alone provides neither that cancellation nor a bound relative to the double residue.
+
+\section{The moment-to-density comparison}
+For the unshifted sixth moment the finite Rankin--Selberg Euler product of the two isobaric data $\mathbf 1^{\boxplus3}$ and $|\cdot|^{it}\boxplus|\cdot|^{-it}$ is
+\[
+ L(s)=\zeta(s+it)^3\zeta(s-it)^3.
+\]
+At $s=1/2$ this is $|\zeta(1/2+it)|^6$. The six real gamma factors carry shifts $it,-it$ with multiplicity three each, so the analytic conductor on the unshifted line at $s=1/2$ is of order $(1+|t|)^6$. This Euler-product identity gives a starting point for normalization and the continuous channel of a spectral identity. Kwan's Eisenstein reciprocity links a shifted cubic $\GL_2$ moment to a shifted fourth $\GL_1$ moment~\cite{Kwan}. A sixth-moment application needs to identify and estimate the other spectral and polar terms of the actual period.
+
+For the fourth-rung comparison, the two proposed normalized exponents are $10/(6-2\sigma)$ to the left of $7/9$ and $2/(14\sigma-10)$ to the right. The first is smaller than both $3/(2-\sigma)$ and $30/13$ whenever $1/2<\sigma<5/6$. The second beats both when $\sigma>163/210$ and $\sigma<1$. The two comparisons therefore cover the entire interval $1/2<\sigma<1$ for the proposed smaller branch and give $9/4$ at the crossing. These are inequalities for the exponents. A density theorem still requires a proof of the proposed moment-to-density implication and its eighth-moment input. An optimization with the moment order tending to infinity would further need uniform upper bounds in that order.
+
+\begin{thebibliography}{9}
+\bibitem{GRV} M.~B. Green, J.~G. Russo and P.~Vanhove, \emph{Automorphic properties of low energy string amplitudes in various dimensions}, Phys. Rev. D \textbf{81} (2010), 086008.
+\bibitem{Kwan} C.-H. Kwan, \emph{Spectral moment formulae for $\mathrm{GL}(3)\times\mathrm{GL}(2)$ $L$-functions II: The Eisenstein case}, J. Inst. Math. Jussieu \textbf{25} (2026), 2265--2312.
+\end{thebibliography}
+\end{document}

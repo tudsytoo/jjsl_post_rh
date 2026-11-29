@@ -1,19 +1,26 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,hyperref,enumitem}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,hyperref}
 \hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!70!black}
-
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{lemma}[theorem]{Lemma}
 \theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
 \newtheorem{example}[theorem]{Example}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Res}{\operatorname*{Res}}
+\newcommand{\vol}{\operatorname{vol}}
 
-\title{Higher-Rank Automorphic Geometry, the $\mathrm{SL}_3(\mathbb{Z})$ Heisenberg Transition, Lax--Phillips Blaschke Scattering, and Holographic Correlators}
+\title{Cubic Flat Weights and the Small-Drift Threshold on $\SL_3(\ZZ)$}
 \author{[Author Name(s) and Affiliation(s)]}
 \date{November 2026}
 
@@ -21,362 +28,214 @@
 \maketitle
 
 \begin{abstract}
-With Levent Alp\"oge's Lean-verified proof of the Riemann Hypothesis (RH) for $\zeta_{\mathbb{Q}}(s)$ and Generalized Riemann Hypothesis (GRH) for Dirichlet $L$-functions (November 2026) establishing that all nontrivial zeros $\rho_n = \frac{1}{2} + i\gamma_n$ lie on the critical line, three foundational questions in mathematical physics come into sharp focus: (i) What geometric mechanism drives the quantum-chaotic Spectral Form Factor (SFF) of $\{\gamma_n\}$ past the Heisenberg time $\tau_H = 1$ without assuming unproven twin-prime conjectures? (ii) Does the reality of $\{\gamma_n\}$ turn Lax--Phillips automorphic scattering generators into self-adjoint Hilbert--P\'olya operators? (iii) What do higher-rank Eisenstein collapses imply for $\mathrm{AdS}_3/\mathrm{CFT}_2$ gravity and $\mathcal{N}=4$ $SU(n)$ Super-Yang--Mills (SYM) correlators?
-
-Working on higher-rank locally symmetric spaces $\mathrm{SL}_n(\mathbb{Z})\backslash\mathrm{SL}_n(\mathbb{R})/\mathrm{SO}(n)$ and the Maass-free Lorentzian cavity $\mathrm{SO}^+(E_8\oplus U)\backslash\mathbb{H}^9$, we resolve all three questions:
-\begin{enumerate}[leftmargin=*,nosep]
-  \item \textbf{Geometric Heisenberg transition at $\tau_H = 1$ on $\mathrm{SL}_3(\mathbb{Z})$:} In the minimal-parabolic corank-$2$ Arthur--Finis--Lapid--M\"uller trace formula, the orbital phase splits orthogonally as $\langle\lambda/i, H\rangle = -h_2 u_+ + \xi_\Delta\Delta$, decoupling macroscopic energy $u_+$ from level spacing $\Delta = \gamma_j - \gamma_k$. Conjugacy classes split into three regimes: reducible $\mathrm{GL}_2$ Levi loops ($h_2 = 0$), complex loxodromic cubics ($|h_2| \equiv \frac{2}{3}\xi_\Delta$, permanently suppressed for all $\tau > 0$), and $2$D totally real cubic flats satisfying $(e^{h_1}+1)|e^{h_2}-1|(e^{h_3}+1) \ge 1$ ($|h_2|\gtrsim e^{-\xi_\Delta}$), attained sharply with limit $1$ by $P_m(X) = X^3 - (m+1)X^2 + (m+2)X - 1$. Under energy averaging over $[T, T+L]$ ($L\asymp T$), $100\%$ of irreducible $2$D flats cancel for $\tau < 1$ and switch on by stationary phase at the \emph{exact Heisenberg time $\tau_H = 1$}.
-  \item \textbf{Pure-Blaschke completeness vs.\ the Carleson non-similarity no-go theorem:} On $\mathrm{SO}^+(E_8\oplus U)\backslash\mathbb{H}^9$, RH locks wave resonances onto two disjoint bands $k = \pm\gamma_n - \frac{1}{2}i$ and $\pm\gamma_n - \frac{7}{2}i$ with zero pole-zero cancellation. On the $\mathrm{SL}_3(\mathbb{Z})$ Schur model space $\mathcal{H}(\tilde{c}_{21})$, $\tilde{c}_{21}(z) = \xi_{\mathbb{Q}}(3z-1)/\xi_{\mathbb{Q}}(3z)$ is a $100\%$ pure Blaschke product ($\mu=0,\ \alpha=0$), giving dense root-vector completeness of $H_{\mathrm{HP}} = -3i(B_{21}-\frac{1}{2}I)$. However, the exact Carleson identity $C_{\mathrm{Carl}}(n) \equiv |\xi'_{\mathbb{Q}}(\frac{1}{2}+i\gamma_n)/\xi_{\mathbb{Q}}(\frac{3}{2}+i\gamma_n)| \ll_\epsilon \gamma_n^{-1/2+\epsilon}\to 0$ proves that spectral projection norms diverge ($\|P_{6709}\| = 75.39$ on Lehmer's close pair), forbidding bounded similarity to a self-adjoint operator on any single fixed-rank cavity, while climbing the $\mathrm{SL}_n(\mathbb{Z})$ Borel--Bergman tower restores uniform conditioning $\kappa \le 4.083$.
-  \item \textbf{Holographic and gauge-theory applications:} Post-RH, Bianchi $\mathrm{AdS}_3$ scattering poles on $\mathrm{PSL}_2(\mathbb{Z}[i])\backslash\mathbb{H}^3$ lock onto unitary $\mathrm{CFT}_2$ scaling dimensions $\operatorname{Re}(\Delta_{\mathrm{CFT}}) = \frac{1}{2}$, while the all-rank $(n!)^2\to 1$ Borel--Bergman collapse yields an exact Weyl-cross-term-free Green's-function projection for $\mathcal{N}=4$ $SU(n)$ SYM inhomogeneous Laplace correlators alongside a $20$-coset $\mathrm{SL}_6(\mathbb{Z})$ extraction of Keating--Snaith's RMT sixth-moment constant $\frac{42}{9!}$.
-\end{enumerate}
-All core algebraic identities and spectral bounds are formally verified in Lean~4 + Mathlib4 (\texttt{JJSLPostRH}, zero \texttt{sorry}s, zero custom axioms).
+We compute the geometric trace coefficient of an irreducible totally real cubic characteristic polynomial on $\SL_3(\ZZ)$. With the real orbital integral separated out, the coefficient is the field class number times its regulator times a finite product of local lattice counts. The counts are explicit for squarefree order index and for all powers of a prime where the characteristic polynomial has a simple root and a double root modulo that prime. After Weyl normalization the coefficient is a Dedekind zeta residue times these local corrections. At trace $a\asymp T^\tau$ the hard drift strip $|h_2|\le T^{-1}$ is eventually empty for $\tau<1$ and has normalized mass $T^{\tau-1+o(1)}$ for $\tau>1$. We also prove the critical theta-series profile of the Weyl-only model. For the zeta scattering model we prove root-vector completeness and a bounded-similarity obstruction that allows multiple zeros.
 \end{abstract}
 
-\tableofcontents
+\section{Introduction}
+The orthogonal Cartan coordinates for $\SL_3(\RR)$ distinguish a gap and a drift. For a totally real integral cubic, small drift forces a root near $1$ or $-1$. The integrality of the characteristic polynomial gives a sharp exponential lower bound for that drift. In the all-positive chamber we can also count the characteristic polynomials in the resulting narrow strip. The arithmetic coefficient of each polynomial involves the centralizer covolumes of all integral conjugacy classes having that polynomial.
 
-\section{Introduction: Three Physics Problems Left Open After RH}
+Our main result gives these coefficients directly in terms of the cubic order and its maximal order. The class-number interpretation of individual covolumes is classical in higher-rank prime geodesic theory~\cite{DeitmarGonSpilioti}. At finite places the lattice counts are the orbital integrals studied by Yun~\cite{Yun}. We give a direct global mass argument, evaluate the local corrections when the index has valuation one or the polynomial has a single quadratic collision, and apply the coefficient to the thin strip in the drift coordinate. The model calculation with Weyl weights alone has a critical theta profile. A zeta pair-correlation statement would require an additional trace identity for the chosen spectral observable and an asymptotic for the actual weighted sum.
 
-The zeros $\rho_n = \frac{1}{2} + i\gamma_n$ ($\gamma_n \in \mathbb{R}\setminus\{0\}$) of Riemann's zeta function have long served as the premier mathematical laboratory for quantum chaos, scattering theory, and modular invariance. Now that $\mathrm{GL}_1$-RH and Dirichlet GRH are established~\cite{Alpoge2026}, we know that the "energy levels" $\{\gamma_n\}$ are strictly real. Yet three central physics puzzles remain untouched by knowing $\gamma_n \in \mathbb{R}$ alone:
-
-\begin{enumerate}[leftmargin=*]
-  \item \textbf{The Heisenberg-Time Barrier ($\tau_H = 1$) in the Spectral Form Factor:}
-  In Berry's semiclassical theory of quantum chaos~\cite{Berry1985,BogomolnyKeating1996}, the Fourier transform of pair correlations of $\{\gamma_n\}$ defines the Spectral Form Factor (SFF) $K(\tau)$, where $\tau$ is dimensionless time in units of the mean level spacing $(\frac{1}{2\pi}\log T)^{-1}$. Random Matrix Theory (GUE) predicts a linear ramp $K(\tau) = |\tau|$ for $|\tau| < 1$ followed by a sharp phase transition at the \emph{Heisenberg time} $\tau_H = 1$ onto a flat plateau $K(\tau) \equiv 1$ for $|\tau| \ge 1$. Using rank-$1$ primes, Montgomery's theorem~\cite{Montgomery1973} and Berry's diagonal approximation match $K(\tau) = |\tau|$ for $|\tau| < 1$, but crossing $\tau_H = 1$ in $1$D requires unproven Hardy--Littlewood twin-prime correlations. \emph{Is there a purely geometric mechanism in higher rank that turns on at $\tau_H = 1$ without twin primes?}
-  \item \textbf{Constructive Hilbert--P\'olya Realization via Scattering Cavities:}
-  Alp\"oge's proof does not construct a self-adjoint operator $H = H^\dagger$ with spectrum $\{\gamma_n\}$. In Lax--Phillips automorphic scattering theory~\cite{LaxPhillips1976}, one naturally obtains a non-normal generator whose point spectrum is $\{\pm\gamma_n\}$ once RH is known. \emph{Are its root vectors complete, and is it boundedly similar to a self-adjoint operator on a fixed hyperbolic cavity?}
-  \item \textbf{Automorphic Spectral Theory in Holography and $\mathcal{N}=4$ SYM:}
-  Modern analyses of $2$D CFT partition functions in $\mathrm{AdS}_3$ gravity~\cite{CollierPerlmutter2022,JL2008} and integrated correlators in $\mathcal{N}=4$ $SU(n)$ SYM rely on non-holomorphic Eisenstein series on $\mathrm{SL}_n(\mathbb{Z})$. \emph{How do $\mathrm{GL}_1$-RH and higher-rank Maass--Selberg collapses simplify these physical observables?}
-\end{enumerate}
-
-Table~\ref{tab:phys_overview} summarizes our answers and their formal/numerical verification in \texttt{JJSLPostRH}.
-
-\begin{table}[h]
-\centering
-\small
-\begin{tabular}{@{}llll@{}}
-\toprule
-Physical Result & Section & Hypotheses & Formal / Numerical Verification \\
-\midrule
-Orthogonal Cartan Split ($\langle\lambda/i,H\rangle = -h_2 u_+ + \xi_\Delta\Delta$) & \S\ref{sec:cartan} & Unconditional & Lean~4 (\texttt{cartan\_phase\_factorization}) \\
-$3$-Regime Trichotomy \& $\tau_H = 1$ Switch ($P_m(X)$) & \S\ref{sec:heisenberg} & Unconditional & Lean~4 (\texttt{heisenbergCubic\_no\_unit\_root}) + 100-digit \\
-Weighted Weyl-Poisson Defect ($-1$ past $\tau > 1$) & \S\ref{sec:weighted_trace} & Unconditional & Lean~4 (\texttt{heisenbergFamily\_discriminant\_k0}) + 50-digit \\
-$\mathrm{GL}_3\times\mathrm{GL}_2$ Spectral Pinch ($O(T^5)\to O(T^1)$) & \S\ref{sec:weighted_trace} & Unconditional & Lean~4 (\texttt{stade\_sff\_pinch\_eq\_zero\_iff}) + 2D Plancherel \\
-Maass-Free $\mathrm{II}_{9,1}$ Disjoint Resonance Bands & \S\ref{sec:lax_phillips} & $\mathrm{GL}_1$-RH & Lean~4 (\texttt{ii91\_disjoint\_resonance\_lines}) \\
-Pure-Blaschke Completeness on $\mathcal{H}(\tilde{c}_{21})$ & \S\ref{sec:lax_phillips} & $\mathrm{GL}_1$-RH & Analytic + 50-digit boundary check \\
-Carleson No-Go ($C_{\mathrm{Carl}}(n)\ll\gamma_n^{-1/2+\epsilon}$) & \S\ref{sec:lax_phillips} & $\mathrm{GL}_1$-RH & 50-digit Lehmer $\#6709$ ($\|P_{6709}\| = 75.39$) \\
-High-Rank Lehmer Conditioning ($\kappa \le 4.083$) & \S\ref{sec:lax_phillips} & Unconditional & 50-digit ($\kappa(C^{(2)})=2816.6 \to \kappa(C^{(706)})=4.078$) \\
-Bianchi $\mathrm{AdS}_3$ Lock \& $\mathcal{N}=4$ SYM Green's Inverse & \S\ref{sec:holography} & $\mathrm{GL}_1$-RH / Uncond. & Lean~4 (\texttt{freudenthal\_de\_vries\_sln}) + 185-digit $\mathrm{SL}_6$ \\
-\bottomrule
-\end{tabular}
-\caption{Overview of mathematical-physics results and their verification in \texttt{JJSLPostRH}.}
-\label{tab:phys_overview}
-\end{table}
-
-\section{Orthogonal Cartan Coordinates for Pair Correlation on $\mathrm{SL}_3(\mathbb{Z})$}\label{sec:cartan}
-
-Why lift pair correlations of zeta zeros from $\mathrm{SL}_2$ to $X_3 = \mathrm{SL}_3(\mathbb{R})/\mathrm{SO}(3)$ modulo $\Gamma_3 = \mathrm{SL}_3(\mathbb{Z})$? The key is a simple but remarkable piece of linear algebra: in $\mathfrak{sl}_3(\mathbb{R})$, two independent spectral parameters $(u_1, u_2)$ naturally rotate by $45^\circ$ into two \emph{orthogonal} axes---macroscopic energy $u_+$ and microscopic level spacing $\Delta$.
-
-By Arthur's trace formula~\cite{Arthur1982} and Finis--Lapid--M\"uller's absolute convergence theorem~\cite{FLM2011}, for any Weyl-invariant Paley--Wiener test function $h$ on $\mathrm{SO}(3)\backslash\mathrm{SL}_3(\mathbb{R})/\mathrm{SO}(3)$, the minimal-parabolic corank-$2$ ($s = \mathrm{id} \in S_3$) spectral term is
-\begin{equation}\label{eq:corank2_base}
-  I_{M_0,\mathrm{id}}(h) \;=\; \frac{1}{2}\iint_{\mathbb{R}^2} \hat{h}(iu_1\varpi_1 + iu_2\varpi_2)\left(-\frac{c'}{c}(iu_1)\right)\!\left(-\frac{c'}{c}(iu_2)\right)\frac{du_1\,du_2}{(2\pi)^2},
-\end{equation}
-where $-\frac{c'}{c}(iu) = P_\zeta^{\mathrm{RH}}(u) - \frac{2}{1+u^2}$. Under proved RH, $P_\zeta^{\mathrm{RH}}(u) = \sum_{\gamma_n\neq 0} \big(\frac{1}{4} + (u - \gamma_n)^2\big)^{-1}$ is a sharp comb of uniform-width Lorentzians centered at the real heights $\gamma_n$. Thus~\eqref{eq:corank2_base} directly probes \emph{pairs} of zeta zeros $(\gamma_j, \gamma_k)$!
-
-\begin{theorem}[Orthogonal Cartan Phase Factorization]\label{thm:cartan_split}
-Introduce the macroscopic height $u_+ := \frac{1}{2}(u_1 - u_2)$ and microscopic gap $\Delta := u_1 + u_2$, so $u_1 = u_+ + \frac{1}{2}\Delta$, $u_2 = -u_+ + \frac{1}{2}\Delta$, and $|\det\frac{\partial(u_1,u_2)}{\partial(u_+,\Delta)}| \equiv 1$.
-\begin{enumerate}[leftmargin=*]
-  \item In traceless diagonal coordinates on $\mathfrak{a}_0^*$, the fundamental weights $\varpi_1 = (\frac{2}{3},-\frac{1}{3},-\frac{1}{3})$ and $\varpi_2 = (\frac{1}{3},\frac{1}{3},-\frac{2}{3})$ produce the exact orthogonal decomposition
-  \begin{equation}\label{eq:orth_vec}
-    \frac{\lambda}{i} \;=\; u_1\varpi_1 + u_2\varpi_2 \;=\; u_+\!\left(\frac{1}{3},\; -\frac{2}{3},\; \frac{1}{3}\right) + \Delta\!\left(\frac{1}{2},\; 0,\; -\frac{1}{2}\right), \qquad \|\lambda\|^2 \;=\; \frac{2}{3}u_+^2 + \frac{1}{2}\Delta^2.
-  \end{equation}
-  By contrast, along the same-sign diagonal $(u_1, u_2) = (T + \frac{1}{2}\Delta, T - \frac{1}{2}\Delta)$, the Casimir norm is three times larger in bulk energy: $\|\lambda_{\mathrm{diag}}\|^2 = 2T^2 + \frac{1}{6}\Delta^2$. Consequently, Gangolli's spherical heat kernel $\hat{g}_t(\lambda) = e^{-t(\|\lambda\|^2 + 2)}$ suppresses same-sign zero pairs relative to the antidiagonal SFF channel by $\exp(-t(\frac{4}{3}T^2 - \frac{1}{3}\Delta^2))$ (already $5.159\times 10^{-53}$ at $t=0.10,\ T=30.05$).
-  \item Against any Cartan log-eigenvalue vector $H = (h_1, h_2, h_3) \in \mathfrak{a}_0$ ($h_1 \ge h_2 \ge h_3$, $h_1 + h_2 + h_3 = 0$), the Fourier--Abel orbital phase separates identically without cross-terms:
-  \begin{equation}\label{eq:phase_split}
-    \left\langle \frac{\lambda}{i},\, H \right\rangle \;=\; -h_2\,u_+ \;+\; \xi_\Delta\,\Delta, \qquad \xi_\Delta \;:=\; \frac{h_1 - h_3}{2}.
-  \end{equation}
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-Substituting $u_1 = u_+ + \frac{1}{2}\Delta$ and $u_2 = -u_+ + \frac{1}{2}\Delta$ into $u_1\varpi_1 + u_2\varpi_2$ gives components $(\frac{1}{3}u_+ + \frac{1}{2}\Delta,\, -\frac{2}{3}u_+,\, \frac{1}{3}u_+ - \frac{1}{2}\Delta)$. The vectors $(\frac{1}{3},-\frac{2}{3},\frac{1}{3})$ and $(\frac{1}{2},0,-\frac{1}{2})$ have dot product $\frac{1}{6} + 0 - \frac{1}{6} = 0$ and squared norms $\frac{2}{3}$ and $\frac{1}{2}$, proving~\eqref{eq:orth_vec}. Using $h_1 + h_3 = -h_2$ gives $\langle\lambda/i, H\rangle = \frac{1}{3}(h_1 - 2h_2 + h_3)u_+ + \frac{1}{2}(h_1 - h_3)\Delta = -h_2 u_+ + \xi_\Delta\Delta$.
-\end{proof}
-
-\section{The Three-Regime Orbit Trichotomy and the Heisenberg Switch at $\tau_H = 1$}\label{sec:heisenberg}
-
-Equation~\eqref{eq:phase_split} gives a direct physical dictionary for every non-elliptic, non-unipotent conjugacy class $\gamma \in \mathrm{SL}_3(\mathbb{Z})$ with eigenvalues $|\mu_1| \ge |\mu_2| \ge |\mu_3| > 0$ and $h_j = \log|\mu_j|$:
-\begin{itemize}[leftmargin=*,nosep]
-  \item $\xi_\Delta(\gamma) = \frac{1}{2}(h_1 - h_3) = \frac{1}{2}\log|\mu_1/\mu_3|$ is the **pair-correlation time** dual to the gap $\Delta = \gamma_j - \gamma_k$ (in dimensionless Heisenberg units, $\tau = \xi_\Delta / \log T$);
-  \item $h_2(\gamma) = \log|\mu_2|$ is the **macroscopic drift frequency** dual to the height $u_+ \approx T$.
-\end{itemize}
-When we average $u_+$ over a spectral energy window $[T, T+L]$ of macroscopic width $L \asymp T$, an orbit $\gamma$ survives stationary phase if and only if $|h_2(\gamma)|\,L \lesssim O(1)$; if $|h_2(\gamma)|\,L \gg 1$, the factor $e^{-ih_2 u_+}$ oscillates wildly and cancels out!
-
-Remarkably, the arithmetic of cubic polynomials $P_\gamma(X) = X^3 - aX^2 + bX - 1 \in \mathbb{Z}[X]$ partitions all $\mathrm{SL}_3(\mathbb{Z})$ orbits into three sharply separated dynamical regimes, with $2$D periodic flats switching on at the \emph{exact} Heisenberg time $\tau_H = 1$.
-
-\begin{theorem}[$\mathrm{SL}_3(\mathbb{Z})$ Orbit Trichotomy and Exact Heisenberg Transition]\label{thm:heisenberg_transition}
-Let $\gamma \in \mathrm{SL}_3(\mathbb{Z})$ have characteristic polynomial $P_\gamma(X) = X^3 - aX^2 + bX - 1 \in \mathbb{Z}[X]$ with discriminant $\Delta_P \neq 0$, ordered eigenvalues $|\mu_1| \ge |\mu_2| \ge |\mu_3| > 0$, and $h_j = \log|\mu_j|$.
-\begin{enumerate}[leftmargin=*]
-  \item \textbf{Zero-Drift Reducible Loops ($h_2 = 0$):} $h_2(\gamma) = 0$ if and only if $P_\gamma(1) = 0$ or $P_\gamma(-1) = 0$, i.e., $\gamma$ is conjugate over $\mathbb{Q}$ to a reducible $\mathrm{GL}_2(\mathbb{Z})$ Levi hyperbolic geodesic (contributing the diagonal ramp for all $\tau > 0$, starting at $\xi_\Delta = \log\frac{1+\sqrt{5}}{2} = 0.4812118\dots$).
-  \item \textbf{Complex Loxodromic Cubics ($\Delta_P < 0$, Permanently Suppressed):} Whenever $P_\gamma$ has a complex conjugate root pair, two roots share equal modulus ($h_1 = h_2$ or $h_2 = h_3$), forcing the exact linear drift law
-  \[
-    |h_2(\gamma)| \;\equiv\; \frac{2}{3}\,\xi_\Delta(\gamma).
-  \]
-  Hence $|h_2(\gamma)|L \asymp \tau T\log T \to \infty$ at every $\tau > 0$: loxodromic cubics are permanently suppressed.
-  \item \textbf{Irreducible $2$D Totally Real Flats ($\Delta_P > 0$, Liouville Floor and Sharpness):} Every irreducible totally real cubic ($\Delta_P > 0$, generating a compact $2$D flat torus in $\Gamma_3\backslash X_3$) has $|P_\gamma(\operatorname{sgn}\mu_2)| \ge 1$, enforcing
-  \begin{equation}\label{eq:liouville}
-    (e^{h_1} + 1)\,|e^{h_2} - 1|\,(e^{h_3} + 1) \;\ge\; 1 \quad \Longrightarrow \quad |h_2(\gamma)| \;\gtrsim\; e^{-\xi_\Delta(\gamma)}.
-  \end{equation}
-  This floor is attained sharply with asymptotic constant $1$ along the irreducible family
-  \[
-    P_m(X) \;:=\; X^3 - (m + 1)X^2 + (m + 2)X - 1 \in \mathrm{SL}_3(\mathbb{Z}) \qquad (m \ge 4),
-  \]
-  which satisfies $P_m(1) = 1$, $P_m(-1) = -(2m+5)$, $\xi_\Delta(P_m) = \log m + O(m^{-1})$, $h_2(P_m) = m^{-1} + \frac{3}{2}m^{-2} + O(m^{-3})$, and
-  \begin{equation}\label{eq:pm_limit}
-    \lim_{m \to \infty} e^{\xi_\Delta(P_m)}\,h_2(P_m) \;=\; 1.
-  \end{equation}
-  \item \textbf{Heisenberg Stationary-Phase Switch at $\tau_H = 1$:} Setting $\xi_\Delta = \tau\log T$ ($\tau > 0$) and averaging $u_+$ over $[T, T+L]$ ($L \asymp T$), every irreducible $2$D flat obeys $|h_2|L \gtrsim T^{1 - \tau}$. Thus $100\%$ of irreducible $2$D flats cancel oscillatorily for $\tau < 1$ and switch on via stationary phase ($|h_2|T \le O(1) \iff m \gtrsim T$) at the \emph{exact Heisenberg threshold $\tau_H = 1$}.
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-(1) If $h_2 = 0$ and $\xi_\Delta > 0$, then $|\mu_1| > |\mu_2| = 1 > |\mu_3|$ are distinct. Since complex conjugation preserves modulus, each root must be real, so $\mu_2 \in \{\pm 1\}$ and $(X \mp 1) \mid P_\gamma(X)$.
-(2) If $\Delta_P < 0$, either $h_1 = h_2 = -\frac{1}{2}h_3$ or $h_2 = h_3 = -\frac{1}{2}h_1$; in both cases $\xi_\Delta = \frac{1}{2}(h_1 - h_3) = \frac{3}{2}|h_2|$.
-(3) If $\Delta_P > 0$ and $P_\gamma$ is irreducible, then $\mu_j \in \mathbb{R}\setminus\{\pm 1\}$ and $P_\gamma(\operatorname{sgn}\mu_2) \in \mathbb{Z}\setminus\{0\}$ has $|P_\gamma(\operatorname{sgn}\mu_2)| \ge 1$. Since $|\mu_2 - \operatorname{sgn}\mu_2| = |e^{h_2} - 1|$ and $|\mu_j - \operatorname{sgn}\mu_2| \le e^{h_j} + 1$ for $j\in\{1,3\}$,~\eqref{eq:liouville} follows. For $P_m(X)$, expanding at $X = 1 + \epsilon$ gives $1 - (m-3)\epsilon - (m-2)\epsilon^2 + \epsilon^3 = 0$, whence $\epsilon = m^{-1} + 2m^{-2} + O(m^{-3})$, $h_2 = \log(1+\epsilon) = m^{-1} + \frac{3}{2}m^{-2} + O(m^{-3})$, $\mu_1 = m - 2m^{-1} + O(m^{-2})$, and $\mu_3 = m^{-1}(1 - m^{-1} + O(m^{-2}))$, yielding $e^{\xi_\Delta}h_2 = 1 + 2m^{-1} + O(m^{-2}) \to 1$. (4) Immediate from $\frac{1}{L}\int_T^{T+L} e^{-ih_2 u_+}\,du_+ = e^{-ih_2(T+L/2)}\operatorname{sinc}(h_2 L/2)$ with $\min |h_2| \sim e^{-\tau\log T} = T^{-\tau}$.
-\end{proof}
-
-\begin{table}[h]
-\centering
-\small
-\begin{tabular}{@{}cccc@{}}
-\toprule
-Parameter $m$ & Irreducible? & Pair Time $\xi_\Delta(P_m)$ & Scaled Product $e^{\xi_\Delta(P_m)}h_2(P_m)$ ($\to 1$) \\
-\midrule
-$10^1$    & Yes & $2.3397315029330769$ & $1.2244172286455292436$ \\
-$10^2$    & Yes & $4.6100453060910008$ & $1.0201997010889497338$ \\
-$10^4$    & Yes & $9.2103903594763489$ & $1.0002000195871257382$ \\
-$10^8$    & Yes & $18.420680748952365$ & $1.0000000200000001958$ \\
-$10^{12}$ & Yes & $27.631021115929048$ & $1.0000000000020000000$ \\
-\bottomrule
-\end{tabular}
-\caption{100-digit Newton verification of Liouville sharpness along $P_m(X) = X^3 - (m+1)X^2 + (m+2)X - 1 \in \mathrm{SL}_3(\mathbb{Z})$.}
-\label{tab:pm_sharpness}
-\end{table}
-
-\section{Weighted Trace-Formula Computation Past $\tau_H = 1$: Harish-Chandra Weyl Cancellation and the $-1$ Poisson Defect}\label{sec:weighted_trace}
-
-Theorem~\ref{thm:heisenberg_transition} establishes \emph{when} irreducible $2$D cubic flats enter stationary phase ($\tau_H = 1$). We now push this forward to an exact \emph{weighted} orbital computation past $\tau > 1$, incorporating the Harish-Chandra Weyl discriminant $|D(\gamma)|^{-1/2}$ of Arthur's trace formula~\cite{Arthur1982}.
-
-Parameterize the all-positive $2$D-flat family near $h_2 = 0$ by its trace $a \in \mathbb{Z}_{\ge 4}$ and its nonzero integer value $k := P_{a,k}(1) \in \mathbb{Z}\setminus\{0\}$:
+\section{Cartan coordinates and the drift bound}\label{sec:cartan}
+Put $X_3=\SL_3(\RR)/\mathrm{SO}(3)$ and $\Gamma=\SL_3(\ZZ)$. On the traceless diagonal Cartan space use the standard Euclidean inner product. For $\lambda/i=u_1\varpi_1+u_2\varpi_2$, put $u_+=(u_1-u_2)/2$ and $\Delta=u_1+u_2$. The fundamental weights give
 \[
-  P_{a,k}(X) \;:=\; X^3 - a X^2 + (a + k) X - 1.
+ \lambda/i=u_+(1/3,-2/3,1/3)+\Delta(1/2,0,-1/2),\qquad
+ \|\lambda\|^2=\tfrac23u_+^2+\tfrac12\Delta^2.
 \]
-Here $k = 0$ recovers the reducible $\mathrm{GL}_2(\mathbb{Z})$ Levi polynomial $P_{a,0}(X) = (X - 1)(X^2 - (a-1)X + 1)$ ($h_2 = 0$), while $k \in \mathbb{Z}\setminus\{0\}$ indexes all irreducible $2$D totally real flats in the stationary-phase band $|k| \ll a$.
+For $h_1+h_2+h_3=0$, $h_1\ge h_2\ge h_3$, write $\xi_\Delta=(h_1-h_3)/2$. The exact Cartan phase is
+\begin{equation}\label{eq:phase_split}
+ \langle\lambda/i,H\rangle=-u_+h_2+\xi_\Delta\Delta.
+\end{equation}
+For a regular semisimple class let $h_j=\log|\mu_j|$ for its eigenvalues in decreasing order of modulus.
 
-\begin{theorem}[Harish-Chandra Weyl-Jacobian Cancellation and the $-1$ Poisson Defect Past $\tau = 1$]\label{thm:weighted_poisson}
-Let $a \ge 10$ and $L > 0$, and weight each conjugacy class by its exact Harish-Chandra Weyl denominator $|D(\gamma)|^{-1/2}$.
-\begin{enumerate}[leftmargin=*]
-  \item \textbf{Exact Weyl-Discriminant Identity and $k=0$ Factorization:} For every regular $\mathbb{R}$-split $\gamma \in \mathrm{SL}_3(\mathbb{Z})$ ($\mu_1\mu_2\mu_3 = 1$),
-  \[
-    |D(\gamma)|^{1/2} \;=\; \prod_{1\le i < j \le 3}\frac{|\mu_i - \mu_j|}{|\mu_i\mu_j|^{1/2}} \;=\; \sqrt{\Delta(P_\gamma)}.
-  \]
-  Along $P_{a,k}(X)$, $\Delta(P_{a,k}) = a^4 + (2k-8)a^3 + (k^2-12k+18)a^2 + (-12k^2+18k)a - 4k^3 - 27$, which factors identically at the reducible Levi point $k = 0$ as $\Delta(P_{a,0}) = (a - 3)^3 (a + 1)$.
-  \item \textbf{All-Orders Weyl-Jacobian Cancellation:} Solving $P_{a,k}(e^{h_2}) = 0$ for $k$ yields $k(h_2) = a(e^{h_2} - 1) - e^{2h_2} + e^{-h_2}$ with exact Jacobian $\frac{dk}{dh_2} = a e^{h_2} - 2e^{2h_2} - e^{-h_2}$ ($\left.\frac{dk}{dh_2}\right|_{h_2=0} = a - 3$). Because $\sqrt{\Delta(P_{a,0})/\Delta(P_{a,k(h_2)})} = e^{-h_2} + O(h_2/a)$, the Harish-Chandra Weyl weight cancels the exponential curvature $a e^{h_2}$ of $\frac{dk}{dh_2}$ identically to all orders in $h_2$:
-  \[
-    \sqrt{\frac{\Delta(P_{a,0})}{\Delta(P_{a,k(h_2)})}}\,\frac{dk}{dh_2} \;=\; (a - 3) + O(h_2).
-  \]
-  \item \textbf{Exact $-1$ Poisson Defect Across $\tau_H = 1$:} Define the Weyl-weighted irreducible $2$D-flat sum against a macroscopic Gaussian window $e^{-\pi(h_2 L)^2}$ ($L = T$, $a = \lfloor T^\tau \rceil$):
-  \[
-    J_{\mathrm{Weyl}}(\tau; T) \;:=\; \sum_{k \in \mathbb{Z}\setminus\{0\},\,\Delta(P_{a,k})>0} \sqrt{\frac{\Delta(P_{a,0})}{\Delta(P_{a,k})}}\,e^{-\pi(h_2(P_{a,k}) L)^2}.
-  \]
-  By Poisson summation over $k \in \mathbb{Z}\setminus\{0\}$:
-  \begin{itemize}[leftmargin=*,nosep]
-    \item For $\tau < 1$, $J_{\mathrm{Weyl}}(\tau; T) = O\!\left(\exp(-\pi T^{2(1-\tau)})\right) \to 0$ doubly-exponentially, leaving the $k=0$ reducible $\mathrm{GL}_2$ Levi term ($+1$) untouched;
-    \item For $\tau > 1$, $J_{\mathrm{Weyl}}(\tau; T)$ splits into the smooth $\mathrm{SL}_3$ bulk $\frac{a - 3}{L}$ \emph{minus} an exact $-1$ Poisson zero-mode defect with $O(L^{-3})$ precision:
-    \begin{equation}\label{eq:weyl_poisson_defect}
-      J_{\mathrm{Weyl}}(\tau; T) \;=\; \frac{a - 3}{L} \;-\; 1 \;+\; \frac{1}{4\pi L^3} \;+\; O\!\left(L^{-4} + e^{-\pi(a-3)^2/L^2}\right).
-    \end{equation}
-  \end{itemize}
-  Adding the $k = 0$ reducible Levi term ($+1$) to the irreducible $2$D-flat defect ($-1$) yields an exact cancellation $1 + (-1) = 0$ past the Heisenberg time $\tau_H = 1$.
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-(1) Since $|\mu_1\mu_2\mu_3| = 1$, multiplying the three root denominators $|\mu_i\mu_j|^{1/2}$ gives $|\mu_1\mu_2\mu_3| = 1$, leaving $|(\mu_1-\mu_2)(\mu_2-\mu_3)(\mu_1-\mu_3)| = \sqrt{\Delta(P_\gamma)}$. Substituting $(p,q,r)=(-a, a+k, -1)$ into $p^2q^2 - 4q^3 - 4p^3r - 27r^2 + 18pqr$ gives the stated polynomial, which equals $(a-3)^3(a+1)$ at $k=0$.
-(2) Dividing $e^{3h_2} - a e^{2h_2} + (a+k)e^{h_2} - 1 = 0$ by $e^{h_2}$ yields $k(h_2) = a(e^{h_2}-1) - e^{2h_2} + e^{-h_2}$. Since $\Delta(P_{a,k})/\Delta(P_{a,0}) = (1 + k/a)^2 + O(k/a^2) = e^{2h_2} + O(h_2/a)$, taking the reciprocal square root gives $e^{-h_2} + O(h_2/a)$, cancelling $a e^{h_2}$ in $dk/dh_2$ to all orders in $h_2$.
-(3) Changing variables to $h_2$ inside the $n = 0$ Poisson integral $\int_{\mathbb{R}} \sqrt{\Delta(P_{a,0})/\Delta(P_{a,k})}\,e^{-\pi(h_2 L)^2}\,dk$ yields $\frac{a-3}{L} + \frac{1}{4\pi L^3} + O(L^{-4})$ (the $O(a/L^3)$ curvature error vanishes by Part~(2)), while subtracting the omitted $k = 0$ term gives $-1$ identically and the dual $n \neq 0$ terms are $O(e^{-\pi(a-3)^2/L^2})$.
-\end{proof}
-
-\begin{table}[h]
-\centering
-\small
-\begin{tabular}{@{}cccccc@{}}
-\toprule
-$\tau$ & $a = \lfloor T^\tau\rceil$ ($T=10^3$) & $J_{\mathrm{Weyl}}(\tau)$ & Smooth Bulk $\frac{a-3}{L}$ & Defect $J_{\mathrm{Weyl}} - \frac{a-3}{L}$ & Levi ($+1$) $+$ Defect \\
-\midrule
-$0.60$ & $63$     & $0.000\times 10^{0}$   & $0.06000$  & $-0.060000000$ & $0.940000000$ \\
-$0.80$ & $251$    & $1.336\times 10^{-22}$ & $0.24800$  & $-0.248000000$ & $0.752000000$ \\
-$0.95$ & $708$    & $3.597\times 10^{-3}$  & $0.70500$  & $-0.701402906$ & $0.298597094$ \\
-$1.00$ & $1000$   & $8.481\times 10^{-2}$  & $0.99700$  & $-0.912186793$ & $0.087813207$ \\
-$1.10$ & $1995$   & $9.920\times 10^{-1}$  & $1.99200$  & $-0.999984643$ & $0.000015357$ \\
-$1.20$ & $3981$   & $2.978\times 10^{0}$   & $3.97800$  & $-1.000000000$ & $0.000000000$ \\
-$1.60$ & $63096$  & $6.209\times 10^{1}$   & $63.09300$ & $-1.000000000$ & $0.000000000$ \\
-\bottomrule
-\end{tabular}
-\caption{50-digit Harish-Chandra Weyl-weighted 2D-flat transition across $\tau_H = 1$ ($T = L = 1000$). At $\tau = 1.25$, the error from $-1$ shrinks as $\frac{1}{4\pi L^3}$: $7.961\times 10^{-11}$ ($T=10^3$), $7.958\times 10^{-14}$ ($T=10^4$), and $7.958\times 10^{-17}$ ($T=10^5$).}
-\label{tab:weyl_poisson}
-\end{table}
-
-\begin{proposition}[Arithmetic $\zeta(1)$-Pole Ramp-Cancelling Defect Under True Arthur Weights]\label{prop:arthur_ramp_cancel}
-Replacing the bare Weyl weight $\sqrt{\Delta(P_{a,0})/\Delta(P_{a,k})}$ in Theorem~\ref{thm:weighted_poisson} by the true Arthur arithmetic weight $W_{\mathrm{Arthur}}(P_{a,k}) \propto L(1, \rho_{a,k}) = \prod_p L_p(1, \rho_{a,k})$ introduces two structural effects:
-\begin{enumerate}[leftmargin=*]
-  \item \textbf{Local $P_{a,k}(0) = -1$ Singular-Series Shift:} Because $x = 0$ is never a root of $P_{a,k}(X) \equiv 0 \pmod p$, the exact local average $\mathbb{E}_{k\bmod p}[L_p(1,\rho_{a,k})]$ drops from Chebotarev's $1 + O(p^{-2})$ to $1 + O(p^{-3})$, lowering the global Euler constant from $C_{\mathrm{Cheb}} \approx 1.977$ to $C_{\mathrm{loc}}(a) \approx 0.823$ (closely matching the reducible $k=0$ quadratic mean $\mathbb{E}[L(1,\chi_{(a-3)(a+1)})] \approx 0.772$).
-  \item \textbf{Linear $-(\tau - 1)\log T$ Ramp-Cancelling Slope:} Because the omitted $k = 0$ orbit $P_{a,0}(X) = (X - 1)(X^2 - (a-1)X + 1)$ is reducible, its Artin $L$-function carries a simple $\zeta(1)$ pole whose Euler product is effectively cut off by the Gaussian window at $p \lesssim k_{\max} \asymp T^{\tau - 1}$. Consequently, the flat $-1$ geometric defect of Theorem~\ref{thm:weighted_poisson} is promoted to a negative linear function of $(\tau - 1)$:
-  \[
-    \mathbb{E}_a\!\left[\frac{S_{\mathrm{Arthur}}(a, L)}{C_{\mathrm{loc}}(a)} - \frac{a - 3}{L}\right] \;\approx\; -\frac{1}{\zeta(2)}\,\log(k_{\max}) \;\sim\; -\frac{6}{\pi^2}\,(\tau - 1)\,\log T \qquad (\tau > 1),
-  \]
-  matching the exact linear shape $-(\tau - 1)$ required to flatten Berry's diagonal ramp $K(\tau) = \tau$ into the GUE plateau $K(\tau) = \tau - (\tau - 1) = 1$ (Table~\ref{tab:arthur_tau_slope}).
+\begin{proposition}[Cubic drift]\label{prop:drift}
+Assume $\xi_\Delta>0$.
+\begin{enumerate}
+\item Zero drift is equivalent to a root $1$ or $-1$ of the characteristic polynomial.
+\item If the characteristic polynomial has a complex pair, $|h_2|=2\xi_\Delta/3$.
+\item For an irreducible totally real cubic, $|h_2|\gg e^{-\xi_\Delta}$. The family $X^3-(m+1)X^2+(m+2)X-1$ satisfies $e^{\xi_\Delta}h_2\to 1$ as $m\to\infty$.
 \end{enumerate}
 \end{proposition}
+\begin{proof}
+If $h_2=0$, the three moduli are distinct, so all roots are real and the middle root is $\pm1$. Conversely the other two moduli are reciprocal when there is a root $\pm1$. A complex pair has two equal moduli, which gives the second assertion by the trace-zero relation.
 
-\begin{table}[h]
-\centering
-\small
-\begin{tabular}{@{}ccccc@{}}
-\toprule
-$\tau$ & $k_{\max}$ ($T=L=10^3$) & $\mathbb{E}_a[S_{\mathrm{Arthur}}/C_{\mathrm{loc}} - \frac{a-3}{L}]$ & $\log(k_{\max})$ & Defect $/ \log(k_{\max})$ ($-\frac{6}{\pi^2} = -0.6079$) \\
-\midrule
-$1.05$ & $9$  & $-1.2011$ & $2.1972$ & $-0.5467$ \\
-$1.10$ & $11$ & $-1.4338$ & $2.3979$ & $-0.5979$ \\
-$1.20$ & $20$ & $-1.8094$ & $2.9957$ & $-0.6040$ \\
-$1.30$ & $38$ & $-2.2133$ & $3.6376$ & $-0.6085$ \\
-$1.40$ & $74$ & $-2.5836$ & $4.3041$ & $-0.6003$ \\
-\bottomrule
-\end{tabular}
-\caption{Empirical verification (averaged over $30$ consecutive traces $a$ per $\tau$, primes $p \le 500$) of the $-\frac{1}{\zeta(2)}(\tau-1)\log T$ arithmetic ramp-cancelling defect past $\tau_H = 1$.}
-\label{tab:arthur_tau_slope}
-\end{table}
-
-\begin{remark}[What Remains Open for a Full Proof of the SFF Plateau]\label{rem:open_plateau}
-Theorem~\ref{thm:weighted_poisson} and Proposition~\ref{prop:arthur_ramp_cancel} isolate the exact geometric and arithmetic mechanism by which $2$D cubic flats cancel the reducible $\mathrm{GL}_2$ Levi ramp past $\tau_H = 1$. Moreover, using the exact bijection $k(x) \equiv x^{-1} - x^2 + a(x-1) \pmod p$ for $x\in\mathbb{F}_p^\times$, the cubic-splitting exponential sum reduces identically to a degree-$(1,2)$ Kloosterman--Airy sum
+For a real middle root $\mu_2$ of an irreducible polynomial $P$, set $s=\operatorname{sgn}(\mu_2)$. Then $|P(s)|\ge 1$, so
 \[
-  E_p(a; n) \;:=\; \sum_{k\bmod p}(N_p(P_{a,k}) - 1)\,e\!\left(\frac{nk}{p}\right) \;=\; e\!\left(\frac{-na}{p}\right)\sum_{x\in\mathbb{F}_p^\times} e\!\left(\frac{n(x^{-1} + ax - x^2)}{p}\right),
+ 1\le (1+e^{h_1})|e^{h_2}-1|(1+e^{h_3}).
 \]
-obeying Deligne's bound $|E_p(a;n)| \le 3\sqrt{p}$ (verified exhaustively across $3 \le p \le 101$ with $\max |E_p|/\sqrt{p} = 2.82435$), while summing over both $(a,k)\in\mathbb{F}_p^2$ collapses the inner $a$-sum to the single point $x_0 \equiv 1 - m n^{-1}\pmod p$, proving $\mathcal{E}_p(n,n) \equiv 0$, $\mathcal{E}_p(0,n) \equiv +p$ (analytically explaining Proposition~\ref{prop:arthur_ramp_cancel}), and $|\mathcal{E}_p(m,n)| \equiv p$ for all $m\not\equiv n\pmod p$. Thus $2$D $(a,k)$-averaging controls short Dirichlet polynomials of $L(1,\rho_{a,k})$ up to length $X \ll T^{\tau - 1/2}$ ($> T^{1/2}$ for all $\tau > 1$).
-
-To attack the remaining $O(T^5)$ cuspidal Weyl bulk of $\mathrm{SL}_3(\mathbb{Z})$, we introduce a spectral pinch via the twisted $\mathrm{GL}_3 \times \mathrm{GL}_2$ Rankin--Selberg period~\cite{BJN2024,Kwan2025,Kwan2026}.
-
-\begin{theorem}[Exact $\mathrm{GL}_3\times\mathrm{GL}_2$ Spectral Pinch and Dual $\mathrm{SL}_2(\mathbb{Z})$ Gap Buffer]\label{thm:gl3_gl2_pinch}
-Consider the $\mathrm{GL}_3\times\mathrm{GL}_2$ period $\mathcal{P}_{\mathrm{RS}}(\Pi; \frac{1}{2}-i\frac{T}{3}, v)$ ($|v| \le O(1)$) twisted to match the SFF Cartan ray $(\frac{1}{3}T + \frac{\Delta}{2}, \frac{1}{3}T - \frac{\Delta}{2}, -\frac{2}{3}T)$.
-\begin{enumerate}[leftmargin=*]
-  \item \textbf{Exact Spectral Pinch Law:} For every ordered traceless triple $r_1 \ge r_2 \ge r_3$ ($r_1+r_2+r_3=0$) and $T > 0$, combining Stade's six numerator Gamma factors with the Whittaker Plancherel denominator yields the net exponential decay rate
-  \[
-    \Phi(r_1, r_2, r_3; T) \;:=\; \left|r_1 - \frac{T}{3}\right| + \left|r_2 - \frac{T}{3}\right| + \left|r_3 - \frac{T}{3}\right| - (r_1 - r_3) \;\ge\; \left|r_2 - \frac{T}{3}\right| \;\ge\; 0,
-  \]
-  with $\Phi(r_1,r_2,r_3;T) = 0$ if and only if $r_2 = \frac{T}{3}$ and $r_1 \ge \frac{T}{3}$.
-  \item \textbf{$O(T^5)\to O(T^1)$ Cuspidal Collapse, $O(1)$ $P_{2,1}$ Boundedness, and Conductor Drop:} Weighting Harish-Chandra's $2$D Weyl-chamber Plancherel density by $e^{-\pi\Phi}$ and a pair-gap window $e^{-(r_1-r_2)^2/K^2}$ ($K=2$) collapses the $\mathrm{SL}_3$ cuspidal integral by four orders of magnitude from $O(T^5)$ down to exact linear scaling $I_{\mathrm{pinched}}(T) = c_1(K)\,T + O(1)$ ($I_{\mathrm{pinched}}(T)/T = 5029.69$ at $T=100$ and $4971.77$ at $T=200$), while dropping the effective archimedean conductor from $T^6$ to $T^2$. Simultaneously, on the maximal-parabolic $P_{2,1}$ Maass stratum $r = (w+\kappa, w-\kappa, -2w)$ ($\kappa \ge \kappa_1 = 9.533695\dots$), Branch~A ($w \ge \kappa/3$) has gap $r_1 - r_2 = 2\kappa \ge 2\kappa_1$ (suppressed by $e^{-(2\kappa_1/K)^2} = 3.36\times 10^{-40}$) and Branch~B confines $(w,\kappa)$ to $|w + \frac{T}{6}| \le O(1)$, $|\kappa - \frac{T}{2}| \le O(K)$, collapsing the entire $P_{2,1}$ integral from $O(T^3\log T)$ down to a \emph{bounded constant} $I_{P_{2,1}}(T) = c_0(K) + O(T^{-1}) = O(1)$ ($748.47, 744.31, 742.17, 741.07$ at $T = 25, 50, 100, 200$).
-  \item \textbf{Dual $\mathrm{SL}_2(\mathbb{Z})$ Spectral-Gap Buffer ($\kappa_1 = 9.533695\dots$):} Under $\mathrm{GL}_3 \leftrightarrow \mathrm{GL}_2$ spectral reciprocity~\cite{BJN2024,BlomerKhan2019,Kwan2025,Kwan2026} with primal effective conductor $C_{\mathrm{eff}} = T^2$ and Hecke twist $m \asymp M = T^\tau$, the dual $\mathrm{GL}_2$ cutoff $\kappa_{\mathrm{dual}} \asymp \sqrt{C_{\mathrm{eff}}/M} = T^{1 - \tau/2}$ shrinks strictly across $\tau > 1$ (dropping below $\kappa_1 = 9.5337$ once $\tau > 2(1 - \frac{\log\kappa_1}{\log T})$, with zero active dual Maass forms), while smoothly enveloped Bessel transforms suppress $\kappa_j \ge \kappa_1$ to $\le 1.8\times 10^{-6}$ whenever the dual Bessel argument lies below $\kappa_1$.
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-Part~(1) follows from $r_1 - \frac{T}{3} \le |r_1 - \frac{T}{3}|$ and $\frac{T}{3} - r_3 \le |r_3 - \frac{T}{3}|$, with equality iff $r_3 \le \frac{T}{3} \le r_1$ and $|r_2 - \frac{T}{3}| = 0$ (kernel-verified in Lean~4). In Part~(2), writing $r_2 = \frac{T}{3}+u$ and $r_1 = \frac{T}{3}+u+\Delta$ ($\Delta\ge 0$), Plancherel $\times$ Whittaker gives $\asymp T^2\Delta\sinh(\frac{\pi}{2}\Delta)e^{\pi(T+3u+2\Delta)}$ while $\prod_{j=1}^3|\Gamma(\frac{1}{4}+i\frac{r_j-T/3}{2})|^4 \asymp T^{-1}e^{-\pi(T + 3u + |u| + 2\Delta)}$ ($u\ge 0$), leaving $O(T^1)$ integrated over $(u,\Delta)$. Part~(3) follows from rapid Mellin decay of the smooth dyadic Bessel envelope for $Z_0 < \kappa_1$.
+If $|h_2|\le1$, the right side is $O(e^{\xi_\Delta}|h_2|)$ by $h_1=\xi_\Delta-h_2/2$ and $h_3=-\xi_\Delta-h_2/2$. The bound follows also for $|h_2|>1$. In the stated family $P(1)=1$ and $P(-1)=-(2m+5)$. The root near $1$ is $1+m^{-1}+O(m^{-2})$, by expanding $P(1+t)=1-(m-3)t-(m-2)t^2+t^3$. The other roots have sum $m+O(m^{-1})$ and product $1+O(m^{-1})$, so they are positive and asymptotic to $m$ and $m^{-1}$. This gives $e^{\xi_\Delta}\sim m$ and $h_2\sim m^{-1}$.
 \end{proof}
 
-Consequently, evaluating the exact degenerate continuous-spectrum residues in Kwan's Eisenstein/twisted $\mathrm{GL}_3\times\mathrm{GL}_2$ reciprocity formulae~\cite{Kwan2025,Kwan2026} at the resonant shift $u_0 = -\frac{1}{3}T$ is isolated as the sharpest path toward proving $K(\tau) = 1$ on $1 < \tau < 1 + \frac{\log\kappa_1}{\log T}$.
-\end{remark}
+A compactly supported smooth average in $u_+$ of width $L$ contributes a Fourier multiplier at $Lh_2$ to the phase~\eqref{eq:phase_split}. For $L\asymp T$ and $\xi_\Delta=\tau\log T$, an individual irreducible cubic has $L|h_2|\gg T^{1-\tau}$. This gives rapid pointwise decay at fixed $\tau<1$. The sharp family gives frequencies of order $L^{-1}$ at $\tau=1+o(1)$. To sum these effects one needs the relevant orbit coefficients.
 
-\begin{theorem}[Post-RH Double-Residue Gonek Extraction and Diagonal Annihilation in $\mathcal{I}_{B_3}$]\label{thm:b3_gonek_residue}
-Assume $\mathrm{GL}_1$-RH~\cite{Alpoge2026} with simple zeros $\frac{1}{2}+i\gamma_n$. In the minimal-parabolic $B_3$ continuous integral $\mathcal{I}_{B_3}$ of the $u_0 = -\frac{1}{3}T$ pinched $\mathrm{GL}_3\times\mathrm{GL}_2$ period, set $z_1 := r_1 - r_3$ and $z_2 := r_2 - r_3$ ($z_1 - z_2 = r_1 - r_2$) and shift contours oppositely to $\operatorname{Im}(z_1) = -\frac{3}{4}$, $\operatorname{Im}(z_2) = +\frac{3}{4}$:
-\begin{enumerate}[leftmargin=*]
-  \item \textbf{Opposite-Shift Cancellation and Gonek Off-Diagonal Sum:} The Plancherel factors $\Lambda_{\mathbb{Q}}(1-iz_1)^{-1}\Lambda_{\mathbb{Q}}(1+iz_2)^{-1}$ contribute double poles exclusively at $(z_1, z_2) = (\gamma_j - \frac{i}{2}, \gamma_k + \frac{i}{2})$, where the opposite imaginary shifts cancel identically in $r_3 = -\frac{1}{3}(z_1+z_2) = -\frac{1}{3}(\gamma_j+\gamma_k) \in \mathbb{R}$, move $c=1,2$ onto $\operatorname{Re}=1$ and $\operatorname{Re}=0$, and evaluate at distinct pairs ($\gamma_j \neq \gamma_k$) to Gonek's $J_{-1}$-weighted residue $[\Lambda'_{\mathbb{Q}}(\frac{1}{2}+i\gamma_j)\Lambda'_{\mathbb{Q}}(\frac{1}{2}-i\gamma_k)]^{-1}$ (verified against $2$D Cauchy contour integration to $28$ digits).
-  \item \textbf{Exact Diagonal Self-Pair Annihilation ($\gamma_j = \gamma_k$):} At every diagonal pair $\gamma_j = \gamma_k$, $z_1 - z_2 = -i$ sends $1 - i(z_1 - z_2) \to 0$, hitting the simple pole of $\Lambda_{\mathbb{Q}}(0)$ in the Plancherel denominator and forcing the diagonal double residue to vanish identically ($\operatorname{Res}_{\gamma_j=\gamma_k} \equiv 0$).
-  \item \textbf{First-Zero Gap Suppression of Cross-Poles:} Cross-poles of $\Lambda_{\mathbb{Q}}(1-i(z_1-z_2)) = 0$ occur at $z_1 - z_2 = \pm\gamma_m - \frac{i}{2}$ ($|\gamma_m| \ge \gamma_1 = 14.134725\dots$), which are suppressed by the pair-gap window $e^{-(z_1-z_2)^2/K^2}$ ($K=2$) to $\le 2.36\times 10^{-22}$.
-\end{enumerate}
+\section{The geometric cubic coefficient}\label{sec:orbital}
+Let $P$ be monic, irreducible and totally real cubic with constant term $-1$. Write $K=\QQ[\alpha]$, $R=\ZZ[\alpha]$ for a root $\alpha$, $\OO=\OO_K$, $f=[\OO:R]$, and $D_K=\operatorname{disc}K$. Denote the field class number and regulator by $h_K$ and $\operatorname{Reg}_K$. The order conductor is $\mathfrak c=\{u\in\OO:u\OO\subset R\}$. For each prime $p$ use a subscript $p$ for tensor product with $\ZZ_p$ and put
+\begin{equation}\label{eq:local_mass}
+ b_p(R)=\#\{J\mid \mathfrak c_p\subset J\subset\OO_p,\ R_pJ\subset J,\ \OO_pJ=\OO_p\}.
+\end{equation}
+Here $J$ is a $\ZZ_p$-lattice and containment is inclusive. In particular $b_p=1$ when $p\nmid f$.
+
+Use Haar measure on the real norm-one torus given by Lebesgue measure in the first two log-absolute-value coordinates and probability measure on the four sign components. Let $A(P)$ be the sum of $\vol(\Gamma_\gamma\backslash G_\gamma)$ over the $\Gamma$-conjugacy classes of polynomial $P$, where $G=\SL_3(\RR)$. The real conjugacy classes coincide for all these representatives, and the norm-one torus is anisotropic over $\QQ$ since $K$ is a field. Thus their combined regular elliptic contribution over $\QQ$ has the form $A(P)O_P(F)$, where $O_P(F)$ is the unweighted real orbital integral of the test function $F$ in the compatible quotient measure. This follows by unfolding each conjugacy-class orbital integral~\cite{DeitmarGonSpilioti}. Since $|D(\gamma)|^{1/2}=\sqrt{\operatorname{disc}P}$ by $\prod_i\mu_i=1$, the coefficient multiplying the normalized real orbital integral $|D(\gamma)|^{1/2}O_P(F)$ is $A(P)/\sqrt{\operatorname{disc}P}$.
+
+\begin{theorem}[Cubic mass and Weyl normalization]\label{thm:cubic_mass}
+With the above measures,
+\begin{align}
+ A(P)&=h_K\operatorname{Reg}_K\prod_p b_p(R),\label{eq:mass}\\
+ \frac{A(P)}{\sqrt{\operatorname{disc}P}}
+ &=\frac14\Res_{s=1}\zeta_K(s)\prod_{p^e\parallel f}\frac{b_p(R)}{p^e}.\label{eq:normalized_mass}
+\end{align}
 \end{theorem}
-
-\section{Lax--Phillips Scattering Cavities, Pure-Blaschke Completeness, and the Carleson No-Go Theorem}\label{sec:lax_phillips}
-
-In Lax--Phillips scattering theory~\cite{LaxPhillips1976}, the resonances of a hyperbolic wave cavity appear as the poles of its scattering function $\varphi(s)$---which on arithmetic cavities is built out of $\xi_{\mathbb{Q}}(s)$. We analyze two clean post-RH settings:
-\begin{enumerate}[leftmargin=*,nosep]
-  \item The single-cusp unimodular $9$-dimensional Lorentzian cavity $M_9 = \mathrm{SO}^+(E_8\oplus U)\backslash\mathbb{H}^9$, whose scattering matrix $\varphi_{\mathrm{II}_{9,1}}(s) = \frac{s}{s-8}\frac{\xi_{\mathbb{Q}}(s-4)\xi_{\mathbb{Q}}(s-7)}{\xi_{\mathbb{Q}}(s)\xi_{\mathbb{Q}}(s-3)}$ is completely free of cluttering parabolic Maass cusp-form poles;
-  \item The $\mathrm{SL}_3(\mathbb{Z})$ Schur model space $\mathcal{H}(\tilde{c}_{21}) = H^2(\operatorname{Re} z > \frac{1}{3}) \ominus \tilde{c}_{21} H^2(\operatorname{Re} z > \frac{1}{3})$ for the inner function $\tilde{c}_{21}(z) := \frac{z-2/3}{z}\frac{\Lambda_{\mathbb{Q}}(3z-1)}{\Lambda_{\mathbb{Q}}(3z)} \equiv \frac{\xi_{\mathbb{Q}}(3z-1)}{\xi_{\mathbb{Q}}(3z)}$.
-\end{enumerate}
-
-The theorem below reveals a striking dichotomy: on $\mathcal{H}(\tilde{c}_{21})$, the shifted generator $H_{\mathrm{HP}}$ has purely real spectrum $\{\pm\gamma_n\}$ and \emph{dense} root vectors (zero singular inner loss!), yet the angles between eigenvectors of close zeros collapse as $\gamma_n^{-1/2} \to 0$, forbidding bounded similarity to a self-adjoint operator on any single fixed-rank cavity.
-
-\begin{theorem}[Disjoint $\mathrm{II}_{9,1}$ Resonance Bands, Pure-Blaschke Completeness, and Carleson Non-Similarity]\label{thm:blaschke_carleson}
-Assume $\mathrm{GL}_1$-RH~\cite{Alpoge2026}.
-\begin{enumerate}[leftmargin=*]
-  \item \textbf{Zero Pole-Zero Cancellation on $M_9$:} The four $\xi_{\mathbb{Q}}$-factors of $\varphi_{\mathrm{II}_{9,1}}(s)$ vanish on the pairwise disjoint vertical lines $\operatorname{Re}(s) \in \{\frac{1}{2}, \frac{7}{2}, \frac{9}{2}, \frac{15}{2}\}$ (minimum separation $= 1$). Thus all nontrivial wave resonances $k = i(4 - s)$ of $(\partial_t^2 - \Delta_{\mathbb{H}^9} + 16)u = 0$ lock onto the two horizontal decay bands $k = \pm\gamma_n - \frac{1}{2}i$ and $k = \pm\gamma_n - \frac{7}{2}i$.
-  \item \textbf{Pure-Blaschke Root-Vector Completeness on $\mathcal{H}(\tilde{c}_{21})$:} On $\operatorname{Re}(z) \ge \frac{1}{3}$, $\tilde{c}_{21}(z)$ is analytic across the entire boundary $\operatorname{Re}(z) = \frac{1}{3}$ ($\tilde{c}_{21}(\frac{1}{3}) = 1$, $|\tilde{c}_{21}(\frac{1}{3}+it)| \equiv 1$, forcing singular boundary measure $\mu \equiv 0$) and satisfies $|\tilde{c}_{21}(\sigma)| \sim \sqrt{\frac{2\pi}{3\sigma}}$ as $\sigma\to+\infty$ (forcing exponential inner rate $\alpha = -\lim_{\sigma\to+\infty}\sigma^{-1}\log|\tilde{c}_{21}(\sigma)| = 0$). Hence $\tilde{c}_{21}(z)$ is a $100\%$ \emph{pure Blaschke product}, and the shifted Lax--Phillips cogenerator $H_{\mathrm{HP}} := -3i(B_{21} - \frac{1}{2}I)$ has real point spectrum $\{\pm\gamma_n\}$ with root vectors spanning $\mathcal{H}(\tilde{c}_{21})$ densely.
-  \item \textbf{Closed-Form Carleson Decay and Fixed-Rank No-Go:} At every simple zero $z_n = \frac{1}{2} + i\frac{\gamma_n}{3}$, differentiating the Blaschke product yields the exact infinite-product identity
-  \begin{equation}\label{eq:carleson_exact}
-    C_{\mathrm{Carl}}(n) \;:=\; \prod_{m\neq n}\left|\frac{z_n - z_m}{z_n + \bar{z}_m - \frac{2}{3}}\right| \;\equiv\; \frac{1}{3}\big|\tilde{c}'_{21}(z_n)\big| \;=\; \left|\frac{\xi'_{\mathbb{Q}}(\frac{1}{2}+i\gamma_n)}{\xi_{\mathbb{Q}}(\frac{3}{2}+i\gamma_n)}\right| \;\ll_\epsilon\; \gamma_n^{-\frac{1}{2}+\epsilon} \;\to\; 0.
-  \end{equation}
-  By the Nikolski--Pavlov Riesz-basis theorem~\cite{Nikolski2002}, the spectral projection norms $\|P_n\| = C_{\mathrm{Carl}}(n)^{-1} \gg_\epsilon \gamma_n^{1/2-\epsilon} \to +\infty$ diverge (Table~\ref{tab:carleson}), so $H_{\mathrm{HP}}$ is \emph{not} boundedly similar to a self-adjoint operator on any single fixed-rank cavity.
-  \item \textbf{High-Rank Restoration Along the $\mathrm{SL}_n(\mathbb{Z})$ Tower:} Passing to the all-rank Borel--Bergman Gram matrix $C^{(n)}$ of zero-specialized $\mathrm{SL}_n(\mathbb{Z})$ Eisenstein waves at rank $n(\delta) = 1 + \lceil 1/\log(1+\delta^2)\rceil$ bounds the condition number of any $\delta$-separated pair uniformly by $\frac{1+e^{-1/2}}{1-e^{-1/2}} = 4.082988\dots$. On Lehmer's $1956$ close pair ($\gamma_{6709} = 7005.062866\dots$, $\gamma_{6710} = 7005.100565\dots$, $\delta = 0.0376985$), climbing from $\mathrm{SL}_2$ to $\mathrm{SL}_{706}$ drops $\kappa(C^{(2)}) = 2816.57$ down to $\kappa(C^{(706)}) = 4.0782$.
-\end{enumerate}
-\end{theorem}
-
 \begin{proof}
-Part (1) is immediate from $\operatorname{Re}(\rho_n) = \frac{1}{2}$. In Part (2), $\xi_{\mathbb{Q}}(0) = \xi_{\mathbb{Q}}(1) = \frac{1}{2}$ removes the apparent pole at $z = \frac{1}{3}$, while $\zeta(1 + 3it) \neq 0$ ensures analyticity across $\operatorname{Re}(z) = \frac{1}{3}$, forcing $\mu = 0$; Stirling's formula gives $\Gamma(\frac{3\sigma-1}{2})/\Gamma(\frac{3\sigma}{2}) \sim (3\sigma/2)^{-1/2}$, forcing $\alpha = 0$. In Part (3), differentiating $\tilde{c}_{21}(z) = e^{i\theta_0}\prod_m e^{i\theta_m}\frac{z-z_m}{z+\bar{z}_m-2/3}$ at $z = z_n$ ($2\operatorname{Re}(z_n) - \frac{2}{3} = \frac{1}{3}$) gives $|\tilde{c}'_{21}(z_n)| = 3C_{\mathrm{Carl}}(n)$, matching $3|\xi'_{\mathbb{Q}}(\frac{1}{2}+i\gamma_n)/\xi_{\mathbb{Q}}(\frac{3}{2}+i\gamma_n)|$. Stirling's ratio contributes $\sqrt{2\pi/\gamma_n}$, $|\zeta(\frac{3}{2}+i\gamma_n)| \ge \zeta(3)/\zeta(\frac{3}{2}) > 0.46$, and RH implies Lindel\"of's bound $|\zeta'(\frac{1}{2}+i\gamma_n)| \ll_\epsilon \gamma_n^\epsilon$. Part (4) follows from $|C^{(n)}_{12}| = (1+\delta^2)^{-(n-1)/2} \le e^{-1/2}$ whenever $n - 1 \ge 1/\log(1+\delta^2)$.
+Multiplication by $\alpha$ on a full $R$-stable lattice $I\subset K$ defines an integral matrix of determinant one. The rational module for any matrix of polynomial $P$ is one-dimensional over $K$, so changing the lattice basis and scaling $I$ by $K^\times$ give the usual integral conjugacy correspondence. In degree three a determinant-$-1$ conjugation may be multiplied by $-I_3$, which centralizes every matrix. Thus $\GL_3(\ZZ)$ and $\Gamma$ give the same conjugacy classes here. The same argument applies over $\RR$.
+
+The saturation $\OO I$ is an invertible fractional $\OO$-ideal. Choose one ideal $\mathfrak a$ in each of the $h_K$ ordinary ideal classes. Within its class we scale to $\OO I=\mathfrak a$. The remaining scaling ambiguity is exactly $\OO^\times$. Also $\mathfrak c\mathfrak a\subset I\subset\mathfrak a$, since $\mathfrak c\OO\subset R$. Locally trivializing $\mathfrak a_p$ identifies the allowed lattices $I_p$ with the choices in~\eqref{eq:local_mass}. Conversely those local choices specify a unique sublattice of $\mathfrak a$ by the decomposition of $\mathfrak a/\mathfrak c\mathfrak a$ into its primary parts. Thus the finite set for each $\mathfrak a$ has cardinality $\prod_p b_p(R)$.
+
+Let $S=(I:I)=\{u\in K:uI\subset I\}$. Its unit group $S^\times$ is the stabilizer in $\OO^\times$. The integral centralizer in $\SL_3$ is its norm-one subgroup. The element $-1\in S^\times$ has norm $-1$, so the absolute-log lattices of $S^\times$ and of its norm-one subgroup coincide. The norm-one subgroup has trivial torsion. With the stated sign measure its covolume is $\operatorname{Reg}_K[\OO^\times:S^\times]$. This index is the size of the lattice orbit under $\OO^\times$. Summing covolumes at each fixed saturation therefore counts every local-choice tuple once with weight $\operatorname{Reg}_K$. This proves~\eqref{eq:mass}. Finally $\operatorname{disc}P=f^2D_K$ and the analytic class number formula for a totally real cubic gives $\Res_{s=1}\zeta_K(s)=4 h_K\operatorname{Reg}_K/\sqrt{D_K}$.
 \end{proof}
 
-\begin{table}[h]
-\centering
-\small
-\begin{tabular}{@{}lccc@{}}
-\toprule
-Zero Label & Critical-Line Height $\gamma_n$ & Infinite Carleson Constant $C_{\mathrm{Carl}}(n)$ & Projection Norm $\|P_n\| = C_{\mathrm{Carl}}(n)^{-1}$ \\
-\midrule
-$n = 1$        & $14.1347251417$ & $0.966856796063364$ & $1.0342793307877$ \\
-$n = 25$       & $88.8091112076$ & $0.695297730819724$ & $1.4382327967920$ \\
-$n = 80$       & $201.264751944$ & $0.601243435790213$ & $1.6632198215781$ \\
-Lehmer $\#6709$ & $7005.06286617$ & $0.013263799736687$ & $75.393176906469$ \\
-$\gamma \approx 10^5$ & $100000.743723$ & $0.084768797487492$ & $11.796793509399$ \\
-\bottomrule
-\end{tabular}
-\caption{50-digit exact infinite-product Carleson constants and spectral projection norms on $\mathcal{H}(\tilde{c}_{21})$.}
-\label{tab:carleson}
-\end{table}
-
-\section{Holographic Correlators: Bianchi $\mathrm{AdS}_3/\mathrm{CFT}_2$, $\mathcal{N}=4$ $SU(n)$ SYM, and the $\mathrm{SL}_6(\mathbb{Z})$ Moment Bridge}\label{sec:holography}
-
-Non-holomorphic Eisenstein series on $\mathrm{SL}_2(\mathbb{Z})$, Bianchi groups $\mathrm{PSL}_2(\mathcal{O}_K)$, and higher-rank $\mathrm{SL}_n(\mathbb{Z})$ govern gravitational partition functions in $\mathrm{AdS}_3/\mathrm{CFT}_2$ and protected higher-derivative couplings ($\mathcal{R}^4$, $\nabla^4\mathcal{R}^4$, $\nabla^6\mathcal{R}^4$) in Type~IIB string theory and $\mathcal{N}=4$ $SU(n)$ SYM~\cite{CollierPerlmutter2022,JL2008}.
-
-\begin{theorem}[Post-RH $\mathrm{AdS}_3$ Unitarity Lock, $\mathcal{N}=4$ $SU(n)$ SYM Green's Inversion, and $\mathrm{SL}_6$ Sixth Moment]\label{thm:holography}
-\begin{enumerate}[leftmargin=*]
-  \item \textbf{Bianchi $\mathrm{AdS}_3/\mathrm{CFT}_2$ Resonance Lock:} Under $\mathrm{GL}_1$-RH/GRH~\cite{Alpoge2026}, every nontrivial scattering pole of the Gaussian Bianchi $3$-manifold $\mathrm{PSL}_2(\mathbb{Z}[i])\backslash\mathbb{H}^3$~\cite{JL2008} (whose scattering matrix is governed by $\zeta_{\mathbb{Q}(i)}(s) = \zeta_{\mathbb{Q}}(s)L(s,\chi_{-4})$) locks onto purely unitary dual $\mathrm{CFT}_2$ scaling dimensions $\operatorname{Re}(\Delta_{\mathrm{CFT}}) = \frac{1}{2}$, starting at the first $\chi_{-4}$-zero $t_1(\chi_{-4}) = 6.02094890469759665\dots$
-  \item \textbf{Weyl-Cross-Term-Free Green's Inversion for $\mathcal{N}=4$ $SU(n)$ SYM:} Let $\mathcal{E}_n$ be an $\mathrm{SL}_n(\mathbb{Z})$-invariant $U$-duality correlator solving the inhomogeneous Laplace equation $(\Delta_{X_n} - \mu_0)\mathcal{E}_n = -\mathcal{S}_n$ with source $\mathcal{S}_n$ supported below Arthur truncation height $T_{\mathrm{tr}}$. By the Freudenthal--de Vries norm $\|\rho_{B_n}\|^2 = \frac{n(n^2-1)}{12}$ and the unconditional $(n!)^2\to 1$ Borel--Bergman collapse along $\nu^{(n)}_{\rho_r} = (\frac{1}{2}+i\gamma_r)\rho_{B_n}$, projecting onto $\Psi^{(n)}_r = \Lambda^{T_{\mathrm{tr}}}E_{B_n}(\cdot;\nu^{(n)}_{\rho_r})$ eliminates all $(n!)^2 - 1$ Weyl cross-terms identically and yields the exact algebraic Green's-function inversion
-  \begin{equation}\label{eq:sym_greens}
-    \langle\mathcal{E}_n, \Psi^{(n)}_r\rangle_{L^2(\Gamma_n\backslash X_n)} \;=\; \frac{\langle\mathcal{S}_n, \Psi^{(n)}_r\rangle_{L^2(\Gamma_n\backslash X_n)}}{\mu_0 - \frac{n(n^2-1)}{12}\!\left(\frac{3}{4} + \gamma_r^2 + i\gamma_r\right)}.
-  \end{equation}
-  \item \textbf{$\mathrm{SL}_6(\mathbb{Z})$ Weyl-Shift Extraction of the RMT Sixth-Moment Constant:} For the $\binom{6}{3} = 20$-coset $S_6/(S_3\times S_3)$ Weyl-shift sum governing the $\mathrm{GL}_3$ Borel Eisenstein constant term, all nine polar orders $\epsilon^{-9},\dots,\epsilon^{-1}$ cancel identically ($3.94\times 10^{+102}\to O(1)$ at $\epsilon = 10^{-12}$ in $185$-digit arithmetic), leaving Keating--Snaith's random-matrix geometric constant $\frac{42}{9!} = \frac{1}{8640}$ (relative error $8.76\times 10^{-10}$)~\cite{CFKRS2005}.
+\begin{theorem}[Explicit local factors]\label{thm:local_factors}
+Let $e=v_p(f)>0$.
+\begin{enumerate}
+\item If $e=1$, the two-dimensional $\FF_p$-algebra $B=\OO_p/\mathfrak c_p$ is split, a quadratic field, or the dual numbers. Put $\chi=1,-1,0$ respectively. Then $b_p=p+1-\chi$.
+\item Suppose $P\bmod p$ has one simple root and one distinct double root. Write the quadratic factor of $K\otimes\QQ_p$ as $E$, with maximal order $\OO_E$, and put $\chi=1,-1,0$ as $E$ is split, unramified quadratic, or ramified quadratic. Then
+\begin{equation}\label{eq:tower_mass}
+ b_p=1+(p-\chi)\sum_{j=0}^{e-1}p^j,
+ \qquad \frac{b_p}{p^e}=1+\frac{1-\chi}{p-1}(1-p^{-e}).
+\end{equation}
 \end{enumerate}
 \end{theorem}
+\begin{proof}
+For (1), $p\OO_p\subset R_p$ and $p\OO_p$ is an $\OO_p$-ideal. The conductor of the monogenic order satisfies $\mathfrak c_p=P'(\alpha)\OO_p^\vee$, with $\vee$ the trace dual. Indeed $R_p^\vee=P'(\alpha)^{-1}R_p$ by the power-basis trace duality formula, and $u\OO_p\subset R_p$ is equivalent by duality to $uR_p^\vee\subset\OO_p^\vee$. As $\OO_p^\vee$ is an $\OO_p$-module, the latter is equivalent to $u/P'(\alpha)\in\OO_p^\vee$. Hence $[\OO_p:\mathfrak c_p]=p^{2e}$ by the discriminant-index identity. For $e=1$, $B$ has dimension two and $R_p/\mathfrak c_p$ is its scalar subalgebra. A subspace of $B$ which generates $B$ as an ideal is either $B$ or a line generated by a unit. Thus $b_p=1+|B^\times|/(p-1)$. The split, field, and dual-number cases give $|B^\times|=(p-1)^2,p^2-1,p(p-1)$ respectively.
 
-\section{Methodology, Lean 4 Formalization, and Disclosure}\label{sec:disclosure_b}
-In accordance with modern mathematical physics and arXiv disclosure guidelines:
-\begin{itemize}[leftmargin=*,nosep]
-  \item \textbf{AI-Assisted Workflow:} Generative AI tools assisted with symbolic exploration, numerical script authoring, LaTeX drafting, and Lean~4 formalization. All statements, derivations, and references are reviewed and presented under full human author accountability.
-  \item \textbf{Kernel-Verified Lean~4 Suite (\texttt{JJSLPostRH}):} The companion Lean~4 + Mathlib4 package (\texttt{leanprover/lean4:v4.14.0}, \texttt{mathlib4 @ v4.14.0}) compiles cleanly via \texttt{lake build} ($5702/5702$ targets, $0$ errors, $0$ \texttt{sorry}s, $0$ custom axioms), verifying Theorems~\ref{thm:cartan_split}, \ref{thm:heisenberg_transition}(2)--(3), \ref{thm:blaschke_carleson}(1), and the Freudenthal--de Vries / $(n!)^2\to 1$ identities in Theorem~\ref{thm:holography}(2).
-  \item \textbf{Reproducible High-Precision Numerics:} Tables~\ref{tab:pm_sharpness}--\ref{tab:carleson} and the $185$-digit $\mathrm{SL}_6$ cancellation are produced by deterministic Python/\texttt{mpmath} scripts archived alongside the Lean package.
-\end{itemize}
+For (2), Hensel factorization splits off the simple linear factor in $R_p$, giving $\ZZ_p\times S_e$, where $S_j=\ZZ_p+p^j\OO_E$. To see this form, use a basis $1,\omega$ of $\OO_E$ and project a quadratic order to its $\omega$ coordinate. The image is precisely $p^j\ZZ_p$ for index $p^j$. The $\ZZ_p$-factor has only one normalized lattice. A normalized lattice in the quadratic factor contains a unit. This is immediate in the field case. In the split case it has surjective projections, and either a vector is a unit in both coordinates or two vectors supported on different axes modulo $p$ sum to a unit. Scaling by a unit gives a lattice containing $1$, and it then equals $S_j$ for some $0\le j\le e$ by the same coordinate projection. These lattices have distinct indices, and the stabilizer of $S_j$ under $\OO_E^\times$ is $S_j^\times$. For $j\ge1$ the index is $(p-\chi)p^{j-1}$ by taking units modulo $p^j\OO_E$ and dividing by $|(\ZZ/p^j\ZZ)^\times|$. Summing these orbit sizes gives~\eqref{eq:tower_mass}.
+\end{proof}
+
+In particular at a split quadratic collision the normalized local correction is exactly $1$ for every exponent $e$, while in the unramified quadratic case it exceeds $1$. If $f$ is squarefree,~\eqref{eq:normalized_mass} becomes
+\[
+ \frac14\Res_{s=1}\zeta_K(s)\prod_{p\mid f}\left(1+\frac{1-\chi_p}{p}\right).
+\]
+Both formulas include all lattice classes, including classes whose multiplier order is larger than $R$.
+
+\begin{example}[Three distinct weights at $p=3$]\label{ex:local_weights}
+For $P=X^3-aX^2+(a+3)X-1$ with $a=11,20,29$, the index $f$ is $3$ and $P\bmod3=(X-1)(X+1)^2$. The three cases give
+\[
+\begin{array}{c|r|r|c|c}
+ a & \operatorname{disc}P & D_K & E\text{ at }3 & b_3/3\\ \hline
+ 11 & 10161 & 1129  & \text{split} &1\\
+ 20 &139185 &15465  & \text{ramified quadratic} &4/3\\
+ 29 &649233 &72137  & \text{unramified quadratic} &5/3
+\end{array}
+\]
+Indeed $\beta=(\alpha^2+2)/3$ is integral in each case, with respective monic polynomials $Y^3-33Y^2+62Y-27$, $Y^3-120Y^2+213Y-89$, and $Y^3-261Y^2+454Y-187$. The index-three lattice spanned by $1,\alpha,\beta$ has squarefree discriminant in each case, so it is the maximal order. For $a=11,29$, the coefficients of $\alpha$ in $\beta^2$ in that basis are $-17,-103$, respectively, both units at $3$. Hence $\beta$ generates the maximal order locally. Its polynomials reduce to $Y(Y-1)(Y+1)$ and $(Y+1)(Y^2-Y-1)$, giving the two unramified cases. For $a=20$, $3$ divides the field discriminant and the simple factor is already $\QQ_3$, so the quadratic factor is ramified.
+\end{example}
+
+\begin{proposition}[Uniform control of the finite factors]\label{prop:finite_bound}
+For every $\epsilon>0$,
+\[
+ 1\le \prod_{p^e\parallel f}\frac{b_p(R)}{p^e}\ll_\epsilon f^\epsilon.
+\]
+\end{proposition}
+\begin{proof}
+Locally $b_p$ is the unit-test orbital integral of multiplication by $\alpha$ in $\mathfrak{gl}_3(\QQ_p)$, with $\OO_p^\times$ and $\GL_3(\ZZ_p)$ of volume one. Indeed one may scale a lattice by $(K\otimes\QQ_p)^\times$ to have saturation $\OO_p$. The residual $\OO_p^\times$-orbit contributes its size to the orbital integral, by the quotient measure. This also identifies the group unit test since $\alpha$ is a unit. Yun's local bounds~\cite[Theorem 1.5]{Yun} have monic lower polynomial of degree $e$, giving $b_p\ge p^e$. His upper polynomial is a product of at most three partition polynomials $M_{d,r}(p^i)$ times a monomial. After division by its leading monomial, each factor is at most $2\sum_{j\le d}p(j)$, where $p(j)$ counts partitions and the factor for $d=0$ is $1$. The sum is $\exp(O(\sqrt d))$ for $d\ge1$: for $t>0$ it is bounded by $\exp(td+\zeta(2)/t)$ using the Euler generating function. The degrees satisfy $\sum_i i d_i\le e$, so $b_p/p^e\le\exp(C\sqrt e)$ for an absolute $C$. For sufficiently large $p$ this is at most $p^{\epsilon e}$. For the finitely many smaller primes it is $O_{p,\epsilon}(p^{\epsilon e})$ uniformly in $e$. Multiplying proves the claim.
+\end{proof}
+
+\section{The narrow drift strip}\label{sec:strip}
+Write $P_{a,k}(X)=X^3-aX^2+(a+k)X-1$. We restrict to three distinct positive roots, with middle root $x=e^h$ and $h=h_2$. When $a\ge10$ and $|h|$ is sufficiently small, the classification by $k$ is exact:
+\begin{align}
+ k_a(h)&=a(e^h-1)-e^{2h}+e^{-h},\label{eq:ka}\\
+ k_a'(h)&=ae^h-2e^{2h}-e^{-h},\label{eq:kaderiv}\\
+ (\mu_1-\mu_3)^2&=(a-e^h)^2-4e^{-h}.\label{eq:outer_diagonal}
+\end{align}
+The first two follow from $P_{a,k}(x)=0$. For the third the other two roots have sum $a-x$ and product $1/x$. On a fixed small interval $|h|\le h_0$, they are positive and respectively larger and smaller than $x$, and $k_a'(h)\asymp a$. Thus the relevant integer parameters are those in the interval $k_a([-h_0,h_0])$. For $a\ge10$ in this interval, $k\ne0$ is equivalent to irreducibility, since an integral root of a monic cubic of constant term $-1$ must be $\pm1$ and all three roots are positive.
+
+\begin{corollary}[An arithmetic mass bound in the strip]\label{cor:strip_mass}
+Fix $a\ge10$ and $L\ge 1/h_0$. The number of irreducible polynomials in the band $|h|\le L^{-1}$ is
+\[
+ 2a/L+O(1+a/L^3).
+\]
+There are none when $a/L$ is smaller than a fixed positive constant. If $N$ is the actual number of polynomials and $W$ is the sum of~\eqref{eq:normalized_mass} over the band, then for each $\epsilon>0$,
+\begin{equation}\label{eq:mass_band}
+ \frac{N}{1+\log a}\ll W\ll_\epsilon N a^\epsilon.
+\end{equation}
+In particular, for $a\asymp T^\tau$ and $L=T$ with fixed $\tau>1$, $W=T^{\tau-1+o(1)}$. For fixed $0<\tau<1$ the strip is eventually empty.
+\end{corollary}
+\begin{proof}
+By monotonicity the length of the interval for $k$ is $k_a(L^{-1})-k_a(-L^{-1})=2a/L+O(L^{-1}+a/L^3)$. Counting integers and removing zero gives the asserted count. Also $|k|\ll a/L$, giving the exclusion. By~\eqref{eq:outer_diagonal} and the position of the middle root, $\operatorname{disc}P_{a,k}\asymp a^4$ throughout the band. The residue of a cubic Dedekind zeta function is $O((1+\log D_K)^2)$ and is bounded below effectively by a positive constant times $(1+\log D_K)^{-1}$~\cite{Louboutin,LouboutinCubic}. For the lower bound, in the nonnormal case a near-one real zero of $\zeta_K$ would be a multiple zero of the zeta function of the normal closure. Its discriminant is at most $D_K^3$, so the effective exceptional-zero region gives a contradiction to simplicity. The cyclic case uses the pair of conjugate cubic Dirichlet characters in the same way. The lower residue bound then follows from the real-axis bound in~\cite[Lemmas A--C]{LouboutinCubic}. Apply Proposition~\ref{prop:finite_bound} to~\eqref{eq:normalized_mass}, with $D_K\le\operatorname{disc}P$ and $f^2\le\operatorname{disc}P$, to obtain~\eqref{eq:mass_band} after adjusting $\epsilon$.
+\end{proof}
+
+The same exponent holds for the Gaussian sum of arithmetic weights
+\[
+ W_{\rm G}(a,L)=\sum_{k\ne0\atop P_{a,k}\,\text{has three distinct positive roots}}
+ \frac{A(P_{a,k})}{\sqrt{\operatorname{disc}P_{a,k}}}\,e^{-\pi L^2 h(k)^2}.
+\]
+For fixed $\tau>1$, $a\asymp T^\tau$ and $L=T$, one has $W_{\rm G}(a,L)=T^{\tau-1+o(1)}$. For $0<\tau<1$ it decays faster than any negative power of $T$. Indeed the lower bound above the threshold follows from $W_{\rm G}\ge e^{-\pi}W$. For the upper bounds, all three positive roots are at most $a$, so $\operatorname{disc}P\le a^6$ and each coefficient is $O_\epsilon(a^\epsilon)$ by the same residue and conductor bounds. For $|h|\le h_0$ the relation~\eqref{eq:ka} majorizes the Gaussian sum by $\sum_{k\ne0}\exp(-cL^2 k^2/a^2)$. The remaining $O(a^2)$ terms have $|h|>h_0$. This Gaussian weights the arithmetic coefficients directly. Incorporating a prescribed spectral test still requires its normalized real orbital integral.
+
+\begin{proposition}[Critical profile of the Weyl model]\label{prop:weyl_model}
+Let $\Delta_a(k)=\operatorname{disc}P_{a,k}$ and $\Delta_a(0)=(a-3)^3(a+1)$. Define the Weyl model
+\[
+ J(a,L)=\sum_{k\ne0\atop P_{a,k}\,\text{has three distinct positive roots}}
+       \sqrt{\Delta_a(0)/\Delta_a(k)}\,e^{-\pi L^2 h(k)^2}.
+\]
+For $a,L\to\infty$ with $a$ of at most polynomial growth in $L$, write $q=(a-3)/L$.
+\begin{enumerate}
+\item If $q\to0$, then $J(a,L)=O(e^{-c/q^2}+a^4 e^{-cL^2})$ for an absolute $c>0$.
+\item If $q\to q_0\in(0,\infty)$, the limit is $\sum_{k\in\ZZ}e^{-\pi k^2/q_0^2}-1$.
+\item If $q\to\infty$, then for every integer $N\ge2$,
+\[
+ J(a,L)=\frac{a-3}{L}-1+\frac{1}{4\pi L^3}
+       +O_N\big(a^{-1}L^{-3}+L^{-5}+q^{1-N}+a^4e^{-cL^2}\big).
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+On $|h|\le h_0$ the implicit root derivative is $k_a'(h)=-P_{a,k}'(x)>0$. Factoring the discriminant therefore gives the exact identity
+\begin{equation}\label{eq:weyl_jacobian}
+ \sqrt{\Delta_a(0)/\Delta_a(k_a(h))}\,k_a'(h)
+ =\frac{\sqrt{\Delta_a(0)}}{\sqrt{(a-e^h)^2-4e^{-h}}}=:G_a(h).
+\end{equation}
+Here $G_a(0)=a-3$. Expanding the ratio of square roots in $a^{-1}$ gives $G_a(h)=(a-3)+(e^h-1)+O(a^{-1})$ in each fixed $C^j$ norm on the interval. In particular $G_a''(0)=1+O(a^{-1})$. The Weyl factor itself and its derivatives in $h$ are uniformly bounded there since $k_a'(h)\asymp a$. For $|h|\ge h_0/2$ the tail is $O(a^4e^{-cL^2})$: the coefficient $a+k$ is the sum of positive pair products and is bounded by $a^2/3$, while each nonzero integral discriminant is at least $1$ and $\sqrt{\Delta_a(0)}=O(a^2)$.
+
+Inside the interval, $|h(k)|\gg |k|/(a-3)$, giving a majorant $C e^{-c k^2/q^2}$. For subcritical $q$ this also bounds the whole nonzero sum by $O(e^{-c'/q^2})$. For fixed $k$ and critical $q$, $Lh(k)\to k/q_0$ and the Weyl factor tends to $1$. Dominated convergence gives the second assertion.
+
+For large $q$, insert a smooth even cutoff supported on $|h|<h_0$ and equal to one for $|h|\le h_0/2$, extend the function of $k$ by zero, and apply Poisson summation including $k=0$. The zero Fourier mode changes variables by~\eqref{eq:weyl_jacobian}. Taylor expansion through degree three and evenness give $(a-3)/L+G_a''(0)/(4\pi L^3)+O(L^{-5}+a^4e^{-cL^2})$. For the other modes, the $N$th $k$-derivative of the cut-off summand has $L^1(dk)$ norm $O_N(q^{1-N})$. Indeed each $k$-derivative uses $(k_a'(h))^{-1}\partial_h$, with the derivatives of $(k_a')^{-1}$ of order $a^{-1}$, and the derivatives of the Gaussian have $L^1(dh)$ norm $O_N(L^{N-1})$ at order $N$. The other factors have bounded derivatives in $h$, and $dk\asymp a\,dh$. Integrating by parts at each nonzero integer frequency and summing gives $O_N(q^{1-N})$. Subtracting the $k=0$ summand, which equals $1$, finishes the proof.
+\end{proof}
+
+The $-1$ in Proposition~\ref{prop:weyl_model} is deletion of the origin in a polynomial-counting model. In the trace formula the reducible polynomial belongs to a different rational Levi, and the irreducible coefficients involve~\eqref{eq:normalized_mass}. An arithmetic mean asymptotic for those weights with the real test orbital integral would be needed to compare the two contributions.
+
+\section{A finite-field identity for the polynomial family}
+For a prime $p$, let $N_p(a,k)$ count distinct roots of $P_{a,k}$ in $\FF_p$ and put $e_p(t)=\exp(2\pi i t/p)$. For $x\in\FF_p^\times$ the root condition is $k=a(x-1)-x^2+x^{-1}$. Thus for fixed $a$, $\sum_{k\bmod p}(N_p(a,k)-1)=-1$. At a nonzero frequency $n$ in $k$ the two-variable Fourier transform is
+\begin{align*}
+ \sum_{a,k\bmod p}(N_p(a,k)-1)e_p(ma+nk)
+  &=p\,e_p\!\left(n(x_0^{-1}-x_0^2)\right)
+       &&\text{if }x_0=1-m/n\ne0,\\
+  &=0 &&\text{if }m=n.
+\end{align*}
+Indeed summation over $a$ enforces $m+n(x-1)=0$. For $n=0$ the transform is $-p$ if $m=0$, and zero otherwise. The identity concerns root statistics of the polynomial order modulo $p$. In particular the trace coefficient at an index prime also needs the maximal-order data in Theorem~\ref{thm:local_factors}.
+
+\section{The zeta model space}\label{sec:scattering}
+Let $\xi(s)=\frac12 s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$ and use the right half-plane $\Re w>0$. Set $\Theta(w)=\xi(w)/\xi(w+1)$, corresponding to the regularized $\SL_3$ scalar in the variable $w=3z-1$. By the functional equation this is Suzuki's half-shift meromorphic inner function, transported to the right half-plane~\cite[Proposition 1.2]{Suzuki}. In particular it is inner unconditionally.
+
+\begin{theorem}[Complete root vectors and failure of bounded similarity]\label{thm:scattering}
+Let $K_\Theta=H^2\ominus\Theta H^2$. Denote by $B$ the generator of $M_{e^{-t w}}^*|_{K_\Theta}$ and set $H=-i(B+\frac12 I)$. The generalized eigenvectors at the nontrivial zeros of $\zeta$ span a dense subspace. The operator $H$ is never boundedly similar to a self-adjoint operator. On RH its eigenvalues furnished by these zeros are real, including when zeros have multiplicity.
+\end{theorem}
+\begin{proof}
+The zero-free line $\Re s=1$ for $\xi(s)$ implies that $\Theta$ is analytic and nonzero across each finite boundary point, so its singular inner measure on the boundary is zero. Stirling on the positive real axis gives $\Theta(w)\sim\sqrt{2\pi/w}$, ruling out a nontrivial exponential inner factor. Thus $\Theta$ is a pure Blaschke product~\cite{Nikolski}. For a zero $\rho$ of multiplicity $\ell$, the Hardy kernel and its first $\ell-1$ conjugate-parameter derivatives lie in $K_\Theta$ and represent the first $\ell$ derivatives of evaluation there. Applying the adjoint multiplier gives a triangular action with diagonal $e^{-t\bar\rho}$, so these are generalized eigenvectors of $B$ with eigenvalue $-\bar\rho$. A vector orthogonal to all these functions vanishes at all zeros with their multiplicities. Dividing by the Blaschke product leaves a function in $H^2$, so that vector belongs to $\Theta H^2$ and is zero in $K_\Theta$.
+
+A zero off the critical line gives a nonreal eigenvalue of $H$. On RH, Littlewood's bound for $S(T)$ and the Riemann--von Mangoldt formula imply that each multiplicity at heights in $[T,2T]$ is $O(\log T/\log\log T)$~\cite{CCM}. Since this interval contains $\asymp T\log T$ zeros counted with multiplicity, it contains $\gg T\log\log T$ distinct ordinates. There are therefore pairs of distinct ordinates whose difference tends to zero. For normalized reproducing kernels at $\rho,\eta$ on the critical line the modulus of their inner product is $(1+|\Im\rho-\Im\eta|^2)^{-1/2}$. Along those pairs it tends to one. A bounded similarity with bounded inverse to a self-adjoint operator would send the two vectors to distinct-eigenvalue eigenvectors, making them orthogonal with norms bounded below. This is impossible since phases can be chosen so that the original unit vectors approach one another in norm.
+\end{proof}
+
+For a simple zero on RH the normalized Blaschke separation product is $|\Theta'(\rho)|=|\xi'(\rho)/\xi(\rho+1)|\ll_\epsilon |\Im\rho|^{-1/2+\epsilon}$ by Stirling, the lower bound for $|\zeta(3/2+it)|$ from its Euler product, and the derivative bound from Lindel\"of and Cauchy's formula. The angle proof above applies without choosing simple zeros. Independently, the same-sign higher-rank Gram formula of Paper A gives overlap $(1+\delta^2)^{-(n-1)/2}$ for a critical-line pair of spacing $\delta$ on the Borel ray of rank $n$ in the $\SL_n$ notation. Taking $n-1\ge1/\log(1+\delta^2)$ gives the two-vector Gram condition number at most $(1+e^{-1/2})/(1-e^{-1/2})$. These higher-rank waves come from different automorphic spaces from the fixed Hardy model.
+
+\section{Verification and scope}
+The Lean companion checks the Cartan and polynomial identities, the drift coordinate and discriminant factor, and the closed sum for the local quadratic mass. The correspondence with integral conjugacy classes, the regulator calculation, and the analytic estimates are proved in the text using the cited arithmetic and spectral results. The local mass bound and theta profile concern the cubic orbital problem. Establishing a zeta spectral form factor would also require the matching spectral trace identity, including the cuspidal and proper-Levi terms. An inhomogeneous automorphic Laplace problem would require its source and the boundary terms of truncation to be controlled before applying Gram identities.
 
 \begin{thebibliography}{99}
-\bibitem{Alpoge2026} L.~Alp\"oge, \emph{A formal proof of the Generalized Riemann Hypothesis for Dirichlet $L$-functions}, companion note \texttt{remark.pdf} and Lean 4 verification archive (refactored in \texttt{lsernau/grh-lean}), November 2026.
-\bibitem{Arthur1982} J.~Arthur, \emph{On a family of distributions obtained from Eisenstein series II: Explicit formulas}, Amer.\ J.\ Math.\ \textbf{104} (1982), 1289--1336.
-\bibitem{Berry1985} M.~V.~Berry, \emph{Semiclassical theory of spectral rigidity}, Proc.\ R.\ Soc.\ Lond.\ A \textbf{400} (1985), 229--251.
-\bibitem{BJN2024} V.~Blomer, S.~Jana, and P.~D.~Nelson, \emph{Local integral transforms and global spectral decomposition}, arXiv:2404.10692 (2024).
-\bibitem{BlomerKhan2019} V.~Blomer and R.~Khan, \emph{Twisted moments of $L$-functions and spectral reciprocity}, Duke Math.\ J.\ \textbf{168} (2019), no.~6, 1109--1177.
-\bibitem{BogomolnyKeating1996} E.~B.~Bogomolny and J.~P.~Keating, \emph{Gutzwiller's trace formula and spectral statistics: beyond the diagonal approximation}, Phys.\ Rev.\ Lett.\ \textbf{77} (1996), 1472--1475.
-\bibitem{CFKRS2005} J.~B.~Conrey, D.~W.~Farmer, J.~P.~Keating, M.~O.~Rubinstein, and N.~C.~Snaith, \emph{Integral moments of $L$-functions}, Proc.\ London Math.\ Soc.\ (3) \textbf{91} (2005), 33--104.
-\bibitem{CollierPerlmutter2022} S.~Collier and E.~Perlmutter, \emph{Harnessing $S$-duality in $\mathcal{N}=4$ SYM and supergravity as $\mathrm{SL}(2,\mathbb{Z})$-invariant spectral theory}, JHEP \textbf{08} (2022), 195.
-\bibitem{FLM2011} T.~Finis, E.~Lapid, and W.~M\"uller, \emph{On the spectral side of Arthur's trace formula---absolute convergence}, Ann.\ of Math.\ (2) \textbf{174} (2011), 173--195.
-\bibitem{JL2008} J.~Jorgenson and S.~Lang, \emph{The Heat Kernel and Theta Inversion on $\mathrm{SL}_2(\mathbb{C})$}, Springer Monographs in Math., 2008.
-\bibitem{Kwan2025} C.-H.~Kwan, \emph{Spectral moment formulae for $\mathrm{GL}(3)\times\mathrm{GL}(2)$ $L$-functions III: The twisted case}, Math.\ Ann.\ \textbf{391} (2025), no.~1, 363--398.
-\bibitem{Kwan2026} C.-H.~Kwan, \emph{Spectral moment formulae for $\mathrm{GL}(3)\times\mathrm{GL}(2)$ $L$-functions II: The Eisenstein case}, J.\ Inst.\ Math.\ Jussieu \textbf{25} (2026), no.~4, 2265--2312.
-\bibitem{LaxPhillips1976} P.~D.~Lax and R.~S.~Phillips, \emph{Scattering Theory for Automorphic Functions}, Annals of Math.\ Studies \textbf{87}, Princeton Univ.\ Press, 1976.
-\bibitem{Montgomery1973} H.~L.~Montgomery, \emph{The pair correlation of zeros of the zeta function}, Proc.\ Symp.\ Pure Math.\ \textbf{24} (1973), 181--193.
-\bibitem{Nikolski2002} N.~K.~Nikolski, \emph{Operators, Functions, and Systems: An Easy Reading}, Math.\ Surveys and Monographs \textbf{92}, AMS, 2002.
+\bibitem{CCM} E.~Carneiro, V.~Chandee and M.~B.~Milinovich, \emph{Bounding $S(t)$ and $S_1(t)$ on the Riemann hypothesis}, Math. Ann. \textbf{356} (2013), 939--968.
+\bibitem{DeitmarGonSpilioti} A.~Deitmar, Y.~Gon and P.~Spilioti, \emph{A prime geodesic theorem for $\mathrm{SL}_3(\mathbb Z)$}, Forum Math. \textbf{31} (2019), 1179--1201.
+\bibitem{Louboutin} S.~Louboutin, \emph{Explicit upper bounds for residues of Dedekind zeta functions}, Moscow Math. J. \textbf{15} (2015), 727--740.
+\bibitem{LouboutinCubic} S.~Louboutin, \emph{Class-number problems for cubic number fields}, Nagoya Math. J. \textbf{138} (1995), 199--208.
+\bibitem{Nikolski} N.~K.~Nikolski, \emph{Operators, Functions, and Systems: An Easy Reading}, Math. Surveys Monogr. \textbf{92}, Amer. Math. Soc., 2002.
+\bibitem{Suzuki} M.~Suzuki, \emph{A canonical system of differential equations arising from the Riemann zeta-function}, RIMS K\^oky\^uroku Bessatsu \textbf{B34} (2012), 397--435.
+\bibitem{Yun} Z.~Yun, \emph{Orbital integrals and Dedekind zeta functions}, in \emph{The Legacy of Srinivasa Ramanujan}, RMS Lect. Notes Ser. \textbf{20}, Ramanujan Math. Soc., 2013, 399--420.
 \end{thebibliography}
-
 \end{document}

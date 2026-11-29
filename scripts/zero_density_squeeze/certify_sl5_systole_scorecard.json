@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "degree": 5,
+  "coefficients_in_box": 123201,
+  "reciprocal_classes_in_annulus": 29,
+  "zero_length_classes_in_annulus": 19,
+  "winning_coefficients": [
+    [
+      1,
+      1,
+      0,
+      -1,
+      -1,
+      -1
+    ],
+    [
+      1,
+      1,
+      1,
+      0,
+      -1,
+      -1
+    ]
+  ],
+  "length_interval": [
+    "0.2745268",
+    "0.2745271"
+  ]
+}
