@@ -21,8 +21,8 @@ This Lean 4 + Mathlib4 (`v4.14.0`) library formalizes the algebraic, root-theore
    - $\mathrm{SL}_3$ Weyl-chamber volume inequality $(2\rho_{B_3}(H))^2 \le 8\|H\|^2$ (`sl3_weyl_volume_cauchy_schwarz`);
    - Non-GRC isobaric $\mathrm{GL}_7$ Landau square non-negativity $(2 + 2(a+b) + (a^2+1+b^2))\log p = (1+a+b)^2\log p \ge 0$ (`isobaric_gl7_landau_nonneg`);
    - General critical-slope Hecke $p$-stabilization eigenvector identity (`critical_slope_hecke_eigen`) and exact $11^{13}$-modular certificate of $11^{11}$-divisibility on Ramanujan's $\Delta_{12}$ (`ramanujan_delta_11adic_cert`).
-4. `JJSLPostRH/Paper8SystolesAndLieBarriers.lean` (**Paper 8 — $\mathrm{SL}_4(\mathbb{Z})$ Systole & Universal Gindikin--Karpelevich Barrier**):
-   - Vieta trace/symmetric bounds on $\mathrm{SL}_4(\mathbb{Z})$ characteristic quartics (`sl4_vieta_trace_bound`), exact discriminant $+229$ of $X^4 + X + 1$ (`sl4_systole_quartic_disc`), and the Universal Gindikin--Karpelevich String-Length Barrier $\operatorname{Re}(z_{\mathrm{pole}}) < 0$ for all string lengths $\ell \ge 1$ (`universal_gk_string_length_barrier`).
+4. `JJSLPostRH/Paper8SystolesAndLieBarriers.lean` (**Paper 8 — $\mathrm{SL}_4(\mathbb{Z})$ & $\mathrm{SL}_5(\mathbb{Z})$ Systoles, Mahler–Systole Bound & Universal GK Barrier**):
+   - Vieta trace/symmetric bounds on $\mathrm{SL}_4(\mathbb{Z})$ characteristic quartics (`sl4_vieta_trace_bound`), exact discriminant $+229$ of $X^4 + X + 1$ (`sl4_systole_quartic_disc`), traceless coweight Cauchy–Schwarz Vieta cutoff on $\mathrm{SL}_n(\mathbb{Z})$ (`sln_traceless_subset_vieta_bound`), unconditional Mahler-measure to $L^2$ systole lower bound $4(\log M)^2 \le n R(P)^2$ (`mahler_l2_systole_lower_bound`), $\mathrm{SL}_5(\mathbb{Z})$ systole quintic irreducibility/discriminant certificate (`sl5_systole_quintic_cert`), and the Universal Gindikin--Karpelevich String-Length Barrier $\operatorname{Re}(z_{\mathrm{pole}}) < 0$ for all string lengths $\ell \ge 1$ (`universal_gk_string_length_barrier`).
 
 ## Building Locally (Requires `elan` / Lean `v4.14.0`)
 ```bash

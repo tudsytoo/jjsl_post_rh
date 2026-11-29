@@ -28,7 +28,7 @@ We establish four interconnected results:
   \item \textbf{All-rank $(n!)^2 \to 1$ Borel--Bergman collapse and Siegel cusp calibration (Unconditional):} Specializing minimal-parabolic Borel Eisenstein series $E_{B_n}(g;\nu)$ at the Weyl-scaled zero rays $\nu^{(n)}_{\rho} = (1-\bar{\rho})\rho_{B_n}$ (and Taylor jets up to order $m_0 - 1$ at any multiple zero) annihilates all $(n!)^2 - 1$ non-identity Weyl cross-terms in Arthur's Maass--Selberg formula, leaving a single order-$(n-1)$ Bergman kernel with Pascal--Hankel determinant $\prod_{r=0}^{m_0-1}\binom{n-2+r}{r}$. Pairing this with an exterior-wedge Siegel cusp cutoff $T_{\mathrm{tr}}(M) = (\log M)\varpi_{n-1}^\vee + C_n\rho_{B_n}^\vee$ cancels the leading Schur growth $M^{\frac{n-1}{2}(1-\sigma)}$ identically for all $n \ge 2$, while Friedberg's compatibility law annihilates $n! - 2^{n-1}$ Bruhat cells. In rank $5$ ($\mathrm{SL}_6(\mathbb{Z})$), the resulting $20$-coset $S_6/(S_3\times S_3)$ Weyl-shift sum cancels ninth-order poles of size $3.94\times 10^{102}$ down to Keating--Snaith's sixth-moment constant $c_9 = \frac{42}{9!} = \frac{1}{8640}$.
   \item \textbf{Post-RH completion of Jorgenson--Lang's \emph{Four Chapters} and effective $\mathrm{GL}_2$ bounds:} Under $\mathrm{GL}_1$-RH/GRH, all continuous $\mathrm{SL}_2$-Eisenstein branch cuts in \emph{Four Chapters} collapse from $(\frac{1}{3},1)$ onto $\operatorname{Re}(s)=\frac{2}{3}$, making holomorphic continuation across $(\frac{2}{3},1)$ strictly equivalent to Grand RH for all spherical $\mathrm{SL}_2$ Maass cusp forms and rendering Humphries--Thorner's Bombieri--Vinogradov theorem ($\theta < \frac{1}{72}$) $100\%$ effective for all level-$1$ Maass forms without GRC.
   \item \textbf{Non-GRC $\mathrm{GL}_7$ positivity, critical-slope $p$-stabilization, and $\mathrm{sym}^2$ zero density:} Auditing unitary theta chains against $\mathrm{GL}_2$ forms, we prove $\Lambda_{\mathbf{1}^{\boxplus 2}\boxplus f^{\boxplus 2}\boxplus\mathrm{sym}^2 f}(p^r) = (1+\alpha_p^r+\beta_p^r)^2\log p \ge 0$ without GRC, prove that critical-slope $p$-stabilization $f_\beta(z)=f(z)-u_p f(pz)$ restores $p^{m(k-1)}$-divisibility (verified $\bmod\,11^{13}$ on Ramanujan's $\Delta_{12}$), and establish an exact $Q^{12}\to Q^8$ conductor drop for $\mathrm{sym}^2\psi_i\times\mathrm{sym}^2\psi_j$ giving optimal $O(r_m^{-1/2+\epsilon})$ Quantum Unique Ergodicity for almost all $\psi_m$.
-  \item \textbf{Exact $\mathrm{SL}_3(\mathbb{Z})$ and $\mathrm{SL}_4(\mathbb{Z})$ geodesic systoles and the Universal Lie Barrier (Unconditional):} By Vieta root cutoffs and an exhaustive $3{,}025$-quartic certificate, we prove that the shortest irreducible closed geodesic on $\mathrm{SL}_4(\mathbb{Z})\backslash X_4$ ($R_{\mathrm{sys}}(\mathrm{SL}_4) = 0.3373778\dots$, achieved uniquely at $X^4\pm X+1$, $\Delta=+229$) is \emph{strictly shorter} than on $\mathrm{SL}_3(\mathbb{Z})\backslash X_3$ ($R_{\mathrm{sys}}(\mathrm{SL}_3) = 0.3443977\dots$), establish the asymptotic trinomial law $\sqrt{n}\,R(X^n-X-1)\to\frac{\pi}{2\sqrt{3}}$, and prove a Universal Gindikin--Karpelevich Barrier explaining why pure $L^2$ self-adjointness on any single Lie group cannot cross $\operatorname{Re}(\rho) = 1$.
+  \item \textbf{Exact $\mathrm{SL}_3(\mathbb{Z})$, $\mathrm{SL}_4(\mathbb{Z})$, and $\mathrm{SL}_5(\mathbb{Z})$ geodesic systoles and the Universal Lie Barrier (Unconditional):} By traceless coweight Cauchy--Schwarz Vieta cutoffs and exhaustive $50$-digit certificates ($3{,}025$ quartics; $216{,}225$ quintics), we prove strict monotone systole collapse $R_{\mathrm{sys}}(\mathrm{SL}_5) = 0.2745269\dots < R_{\mathrm{sys}}(\mathrm{SL}_4) = 0.3373778\dots < R_{\mathrm{sys}}(\mathrm{SL}_3) = 0.3443977\dots$ (achieved uniquely at $X^5+X^4-X^2-X-1$ and its reciprocal, $\Delta=+1649$, for $n=5$, and at $X^4\pm X+1$, $\Delta=+229$, for $n=4$), pair the Parseval trinomial upper bound $\sqrt{n}\,R(X^n-X-1)\to\frac{\pi}{2\sqrt{3}}$ with the Dobrowolski--Cauchy--Schwarz lower bound $R(P)\ge \frac{2}{\sqrt{n}}\log M(P)$ (showing non-reciprocal trinomials overtake Lehmer's $L_{10}$ at $n=13$), and prove a Universal Gindikin--Karpelevich Barrier explaining why pure $L^2$ self-adjointness on any single Lie group cannot cross $\operatorname{Re}(\rho) = 1$.
 \end{enumerate}
 The algebraic, combinatorial, and finite modular-arithmetic backbones of all four parts are formally verified in Lean~4 + Mathlib4 (\texttt{JJSLPostRH}, zero \texttt{sorry}s, zero custom axioms).
 \end{abstract}
@@ -66,8 +66,8 @@ $20$-Coset $\mathrm{SL}_6$ Sixth Moment ($c_9 = \frac{42}{9!}$) & \S\ref{sec:sie
 Post-RH \emph{Four Chapters} \& Effective BV & \S\ref{sec:post_rh_gl2} & $\mathrm{GL}_1$-RH/GRH & Lean~4 (\texttt{four\_chapters\_post\_rh\_collapse}) \\
 $\mathrm{GL}_7$ Square \& $\Delta_{12}\bmod 11^{13}$ Stabilization & \S\ref{sec:post_rh_gl2} & Unconditional* & Lean~4 (\texttt{isobaric\_gl7\_landau\_nonneg}, \texttt{ramanujan\_delta\_11adic\_cert}) \\
 $\mathrm{sym}^2$ $Q^{12}\to Q^8$ Drop \& QUE Rate & \S\ref{sec:post_rh_gl2} & $\mathrm{GL}_1$-RH & Analytic + 50-digit Watson limit ($\pi$) \\
-$\mathrm{SL}_4(\mathbb{Z})$ Systole ($0.3374 < 0.3444$) & \S\ref{sec:systoles} & Unconditional & Lean~4 (\texttt{sl4\_vieta\_trace\_bound}, \texttt{sl4\_systole\_quartic\_disc}) + $3{,}025$ audit \\
-Parseval Law ($\sqrt{n}R \to \frac{\pi}{2\sqrt{3}}$) & \S\ref{sec:systoles} & Unconditional & Analytic + 50-digit ($n\le 101$) \\
+$\mathrm{SL}_4(\mathbb{Z})$ \& $\mathrm{SL}_5(\mathbb{Z})$ Systoles ($0.2745 < 0.3374 < 0.3444$) & \S\ref{sec:systoles} & Unconditional & Lean~4 (\texttt{sln\_traceless\_subset\_vieta\_bound}, \texttt{sl5\_systole\_quintic\_cert}) + $216{,}225$ audit \\
+Parseval Upper \& Mahler Lower Bounds ($\Theta(n^{-1/2})$) & \S\ref{sec:systoles} & Unconditional & Lean~4 (\texttt{mahler\_l2\_systole\_lower\_bound}) + 50-digit ($n\le 101$) \\
 Universal GK String-Length Barrier & \S\ref{sec:systoles} & Unconditional & Lean~4 (\texttt{universal\_gk\_string\_length\_barrier}) \\
 \bottomrule
 \end{tabular}
@@ -284,14 +284,14 @@ Let $\mathcal{S}(Q) = \{\psi_m \in \mathcal{B}_0(\mathrm{SL}_2(\mathbb{Z})) : r_
 \end{enumerate}
 \end{theorem}
 
-\section{Exact $\mathrm{SL}_3(\mathbb{Z})$ and $\mathrm{SL}_4(\mathbb{Z})$ Systoles and the Universal Lie Barrier}\label{sec:systoles}
+\section{Exact $\mathrm{SL}_3(\mathbb{Z})$, $\mathrm{SL}_4(\mathbb{Z})$, and $\mathrm{SL}_5(\mathbb{Z})$ Systoles and the Universal Lie Barrier}\label{sec:systoles}
 
 Every theorem in this final section is **$100\%$ unconditional** (no RH or GRH used).
 
-\subsection{Why $\mathrm{SL}_4(\mathbb{Z})$ Has a Strictly Shorter Systole Than $\mathrm{SL}_3(\mathbb{Z})$}
-For $\gamma \in \mathrm{SL}_n(\mathbb{Z})$ with complex eigenvalues $\lambda_1,\dots,\lambda_n$ ($\prod_i\lambda_i = 1$), the minimal Riemannian translation length $\inf_{x\in X_n} d_{X_n}(x, \gamma x)$ has positive floor $R(\gamma) := \big(\sum_{i=1}^n(\log|\lambda_i|)^2\big)^{1/2}$ whenever $\max_i|\lambda_i| > 1$. One might expect higher-rank matrices to have longer minimal closed geodesics; remarkably, the reverse occurs at $n = 4$, because two pairs of complex conjugate roots in $\mathbb{C}^4$ can sit closer to the unit circle than any non-cyclotomic cubic can in $\mathbb{C}^3$.
+\subsection{Monotone Systole Collapse Across $\mathrm{SL}_3(\mathbb{Z})$, $\mathrm{SL}_4(\mathbb{Z})$, and $\mathrm{SL}_5(\mathbb{Z})$}
+For $\gamma \in \mathrm{SL}_n(\mathbb{Z})$ with complex eigenvalues $\lambda_1,\dots,\lambda_n$ ($\prod_i\lambda_i = 1$), the minimal Riemannian translation length $\inf_{x\in X_n} d_{X_n}(x, \gamma x)$ has positive floor $R(\gamma) := \big(\sum_{i=1}^n(\log|\lambda_i|)^2\big)^{1/2}$ whenever $\max_i|\lambda_i| > 1$. Remarkably, the geodesic systole decreases strictly from rank $2$ to rank $3$ to rank $4$: first at $n = 4$ via two complex conjugate root pairs avoiding $\mathbb{R}$, and even more sharply at $n = 5$ via an irreducible signature-$(1,2)$ quintic that equidistributes its log-moduli within $2.35\%$ of the $\ell^1$--$\ell^2$ Cauchy--Schwarz floor.
 
-\begin{theorem}[Exact Geodesic Systoles of $\mathrm{SL}_3(\mathbb{Z})$ and $\mathrm{SL}_4(\mathbb{Z})$]\label{thm:sl3_sl4_systoles}
+\begin{theorem}[Exact Geodesic Systoles of $\mathrm{SL}_3(\mathbb{Z})$, $\mathrm{SL}_4(\mathbb{Z})$, and $\mathrm{SL}_5(\mathbb{Z})$]\label{thm:sl3_sl4_systoles}
 \begin{enumerate}[leftmargin=*]
   \item \textbf{Rank $2$ ($\mathrm{SL}_3(\mathbb{Z})$):} Among all monic cubics $P(X) = X^3 - aX^2 + bX - 1 \in \mathbb{Z}[X]$, exactly $5$ satisfy $R(P) = 0$. The unique positive minimum occurs at $X^3 - X - 1$ and $X^3 + X^2 - 1$ ($\Delta = -23$, real root $\eta_{\mathrm{plastic}} = 1.3247179572\dots$~\cite{Smyth1971}):
   \[
@@ -305,19 +305,31 @@ For $\gamma \in \mathrm{SL}_n(\mathbb{Z})$ with complex eigenvalues $\lambda_1,\
   \[
     R_{\mathrm{sys}}\big(\mathrm{SL}_4(\mathbb{Z})\big) \;=\; 0.33737780357156190144\dots \;<\; R_{\mathrm{sys}}\big(\mathrm{SL}_3(\mathbb{Z})\big).
   \]
+  \item \textbf{Rank $4$ ($\mathrm{SL}_5(\mathbb{Z})$) via Traceless Coweight Vieta Cutoff:} For any $\gamma \in \mathrm{SL}_n(\mathbb{Z})$ with $x_i = \log|\lambda_i|$ ($\sum_{i=1}^n x_i = 0$) and $R(\gamma) \le B$, projecting onto the traceless hyperplane gives $|\sum_{i\in I} x_i| \le \sqrt{\frac{k(n-k)}{n}}\,B$ for every $k$-subset $I \subset \{1,\dots,n\}$ (\texttt{sln\_traceless\_subset\_vieta\_bound}), whence $|c_{n-k}| \le \lfloor\binom{n}{k}\exp(\sqrt{\frac{k(n-k)}{n}}\,B)\rfloor$. At $n = 5$ and $B = 0.42$ (strictly above both $R_{\mathrm{sys}}(\mathrm{SL}_4)$ and $R(X^5 - X - 1) = 0.317411\dots$), every admissible quintic $P(X) = X^5 + c_4 X^4 + c_3 X^3 + c_2 X^2 + c_1 X - 1$ satisfies $|c_4|, |c_1| \le 7$ and $|c_3|, |c_2| \le 15$ ($216{,}225$ quintics, a $12.3\times$ reduction over naive $\ell^\infty$ bounds). Exhaustive factorization and $50$-digit root refinement prove that $19$ quintics in the box have $R(P) = 0$ and that both the global and irreducible systoles are achieved uniquely by the irreducible reciprocal pair $P_5(X) = X^5 + X^4 - X^2 - X - 1$ and $P_5^*(X) = X^5 + X^4 + X^3 - X - 1$ ($\Delta = +1649 = 17 \cdot 97$, signature $(1,2)$, irreducible $\bmod\,2$):
+  \[
+    R_{\mathrm{sys}}\big(\mathrm{SL}_5(\mathbb{Z})\big) \;=\; R_{\mathrm{irr}}\big(\mathrm{SL}_5(\mathbb{Z})\big) \;=\; 0.27452694825809540843\dots \;<\; R_{\mathrm{sys}}\big(\mathrm{SL}_4(\mathbb{Z})\big),
+  \]
+  ruling out even/odd rank parity oscillation and establishing strict monotone collapse across ranks $2, 3, 4$.
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Parseval--Dilogarithm Asymptotic Systole Law]\label{thm:parseval_systole}
-For odd $n \ge 3$, the companion matrix of $X^n - X - 1$ lies in $\mathrm{SL}_n(\mathbb{Z})$ and satisfies
-\[
-  \lim_{\substack{n\to\infty \\ n\text{ odd}}} \sqrt{n}\,R(X^n - X - 1) \;=\; \frac{\pi}{2\sqrt{3}} \;=\; 0.9068996821171089\dots,
-\]
-proving $R_{\mathrm{sys}}(\mathrm{SL}_n(\mathbb{Z})) \le (\frac{\pi}{2\sqrt{3}} + o(1))n^{-1/2} \to 0$. At $n = 10$, Lehmer's Salem polynomial~\cite{Lehmer1933} already reaches $R(L_{10}) = \sqrt{2}\log(1.176280818\dots) = 0.22961688877\dots$.
+\begin{theorem}[Parseval--Dilogarithm Upper Bound and Dobrowolski--Cauchy--Schwarz Lower Bound]\label{thm:parseval_systole}
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Asymptotic Upper Bound:} For odd $n \ge 3$, the companion matrix of $X^n - X - 1$ lies in $\mathrm{SL}_n(\mathbb{Z})$ and satisfies
+  \[
+    \lim_{\substack{n\to\infty \\ n\text{ odd}}} \sqrt{n}\,R(X^n - X - 1) \;=\; \frac{\pi}{2\sqrt{3}} \;=\; 0.9068996821171089\dots,
+  \]
+  proving $R_{\mathrm{sys}}(\mathrm{SL}_n(\mathbb{Z})) \le (\frac{\pi}{2\sqrt{3}} + o(1))n^{-1/2} \to 0$.
+  \item \textbf{Mahler--Systole Lower Bound and Salem Crossover:} For every non-cyclotomic degree-$n$ monic $P \in \mathbb{Z}[X]$ with $|P(0)| = 1$ and Mahler measure $M(P) = \exp(\sum_{i=1}^n \max(\log|\lambda_i|,0))$, traceless $\ell^1$--$\ell^2$ Cauchy--Schwarz (\texttt{mahler\_l2\_systole\_lower\_bound}) enforces
+  \[
+    R(P) \;\ge\; \frac{2}{\sqrt{n}}\,\log M(P) \quad\Longrightarrow\quad R_{\mathrm{sys}}\big(\mathrm{SL}_n(\mathbb{Z})\big) \;\ge\; \frac{1}{2\sqrt{n}}\left(\frac{\log\log n}{\log n}\right)^3 \qquad (n \ge 3)
+  \]
+  unconditionally via Voutier's effective Dobrowolski bound, and $R_{\mathrm{sys}}(\mathrm{SL}_n(\mathbb{Z})) = \Theta(n^{-1/2})$ under Lehmer's conjecture. Equality holds identically at the totally complex $\mathrm{SL}_4(\mathbb{Z})$ systole $X^4 + X + 1$ (ratio $= 1.000000$), while $P_5(X)$ lies within $2.35\%$ (ratio $= 1.023462$). By contrast, Lehmer's degree-$10$ Salem polynomial~\cite{Lehmer1933} concentrates its Mahler measure on two real roots, giving $R(L_{10}) = \sqrt{2}\log(1.176280818\dots) = 0.22960833685585\dots$ (ratio $= \sqrt{5} \approx 2.2361$), and is strictly overtaken by non-reciprocal trinomials $X^n - X - 1$ already at $n = 13$ ($R(X^{13} - X - 1) = 0.2188839517\dots$).
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
-On $|z| = 1$ ($z = e^{i\theta}$, $\theta \in (-\pi,\pi)$), $\log(1+e^{i\theta}) = \sum_{k=1}^\infty \frac{(-1)^{k-1}}{k}e^{ik\theta}$ has $L^2$-mean $\sum_{k=1}^\infty k^{-2} = \frac{\pi^2}{6}$ by Parseval's identity, while $\operatorname{Im}\log(1+e^{i\theta}) = \frac{\theta}{2}$ has $L^2$-mean $\frac{1}{2\pi}\int_{-\pi}^\pi\frac{\theta^2}{4}\,d\theta = \frac{\pi^2}{12}$. Subtracting gives $\frac{1}{2\pi}\int_{-\pi}^\pi (\log|1+e^{i\theta}|)^2\,d\theta = \frac{\pi^2}{12}$. Because the roots of $X^n = X + 1$ satisfy $\log|\lambda_j| = \frac{1}{n}\log|1 + e^{2\pi ij/n}| + O(\frac{\log n}{n^2})$, Riemann summation yields $\sum_{j=1}^n (\log|\lambda_j|)^2 = \frac{\pi^2}{12n} + O(\frac{\log n}{n^2})$.
+(1) On $|z| = 1$ ($z = e^{i\theta}$, $\theta \in (-\pi,\pi)$), $\log(1+e^{i\theta}) = \sum_{k=1}^\infty \frac{(-1)^{k-1}}{k}e^{ik\theta}$ has $L^2$-mean $\sum_{k=1}^\infty k^{-2} = \frac{\pi^2}{6}$ by Parseval's identity, while $\operatorname{Im}\log(1+e^{i\theta}) = \frac{\theta}{2}$ has $L^2$-mean $\frac{1}{2\pi}\int_{-\pi}^\pi\frac{\theta^2}{4}\,d\theta = \frac{\pi^2}{12}$. Subtracting gives $\frac{1}{2\pi}\int_{-\pi}^\pi (\log|1+e^{i\theta}|)^2\,d\theta = \frac{\pi^2}{12}$. Because the roots of $X^n = X + 1$ satisfy $\log|\lambda_j| = \frac{1}{n}\log|1 + e^{2\pi ij/n}| + O(\frac{\log n}{n^2})$, Riemann summation yields $\sum_{j=1}^n (\log|\lambda_j|)^2 = \frac{\pi^2}{12n} + O(\frac{\log n}{n^2})$. (2) Setting $x_i = \log|\lambda_i|$ with $\sum_{i=1}^n x_i = 0$ gives $\sum_{i=1}^n |x_i| = 2\sum_{i=1}^n \max(x_i,0) = 2\log M(P)$; Cauchy--Schwarz yields $4(\log M(P))^2 = (\sum_{i=1}^n |x_i|)^2 \le n\sum_{i=1}^n x_i^2 = n\,R(P)^2$.
 \end{proof}
 
 \subsection{Vandermonde--Casimir Positivity, Sonine Dual-Packing, and Why Single-Group Positivity Hits a Wall}
