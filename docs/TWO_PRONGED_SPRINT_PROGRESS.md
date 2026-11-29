@@ -35,11 +35,13 @@ The [sixth-moment transform supplement](../papers/PaperB_Math_Physics/sprint_six
 
 The [low-twist supplement](../papers/PaperB_Math_Physics/sprint_sixth_moment_low_twists.tex) replaces the hard Dirichlet cutoff by a smooth one with arbitrary power accuracy. For `theta > 1/2` and `0 < eta < theta - 1/2`, it evaluates the nonzero twists with `|log(n/m)| <= T^(-1/2-eta)` up to `o(L)`. Their leading contribution is `-L log^3(T)/(3 sqrt(pi))`. The proof gives a Gaussian second-moment formula on `Re s = 1` with an explicit hyperbolic cotangent correction. The smooth cubic density contributes negligibly to the higher twists, so those twists are now reduced to the discrepancy from Qi's density. The balance at scale `T L log^3 T` remains between that discrepancy and the dual integral at growing ordinates.
 
+The [centered dual supplement](../papers/PaperB_Math_Physics/sprint_sixth_moment_centered_dual.tex) constructs matched admissible tests with and without the zeta reweighting. The control has dual leading term `-2 sqrt(pi) T L log^3(T)/(3 pi^2)` in the sprint's Kwan normalization. A joint kernel estimate bounds the dual integral over `|y| <= A` by `O(L (log^2(T) + A^(3/2) log^4(2+A)))`, so the control's leading term is carried by `|y| > T^(2/3)/log T`. For the centered combination the same bound makes bands up to `(log T)^(6-delta)` negligible at scale `L log^9 T` for fixed positive `delta`. Subtracting `zeta(2)` times the control leaves a computable smooth secondary term with leading coefficient `1/(3 sqrt(pi))` at scale `L log^3 T`, plus only the higher-frequency cubic spectral discrepancy up to `o(L)`. This still leaves a bound for that discrepancy and separation of the Maass and continuous terms at the sixth-moment scale.
+
 For the proposed fourth-rung formula, the algebraic comparison beats both of the named benchmark slopes throughout the open interval from `1/2` to `1`. This comparison leaves the eighth moment and the claimed analytic implication as inputs to be established. A lower bound for a fixed moment cannot justify an optimization requiring uniform upper bounds for growing moment orders. [Guth–Maynard](https://annals.math.princeton.edu/2026/203-2/p06)
 
 ## Reproduction
 
-Run the following from the repository root. The first script gives a rational certificate and the remaining scripts reproduce the high-precision scorecards. The Lean companion checks the algebraic normalization, the binary reduction, the scalar denominator, the contour coordinates and polynomial cancellation, the trace metric and Wronskian, the fourth-rung inequalities, the cubic sign sums in the coalescing main terms, and the rational Jacobian for the low-twist computation.
+Run the following from the repository root. The first script gives a rational certificate and the remaining scripts reproduce the numerical scorecards. The Lean companion checks the algebraic normalization, the binary reduction, the scalar denominator, the contour coordinates and polynomial cancellation, the trace metric and Wronskian, the fourth-rung inequalities, the cubic sign sums in the coalescing main terms, the rational Jacobian for the low-twist computation, and the control coefficients.
 
 ```sh
 python scripts/zero_density_squeeze/certify_sl5_systole.py
@@ -47,9 +49,11 @@ python scripts/directions_BCD_completion/check_flat_drift.py
 python scripts/phase3_explorations/check_analytic_bridges.py
 python scripts/phase3_explorations/check_sixth_moment_transform.py
 python scripts/phase3_explorations/check_sixth_moment_low_twists.py
+python scripts/phase3_explorations/check_sixth_moment_centered_dual.py
 (cd lean && lake build)
 latexmk -pdf -interaction=nonstopmode -halt-on-error papers/PaperB_Math_Physics/sprint_flat_drift.tex
 latexmk -pdf -interaction=nonstopmode -halt-on-error papers/PaperB_Math_Physics/sprint_analytic_bridges.tex
 latexmk -pdf -interaction=nonstopmode -halt-on-error papers/PaperB_Math_Physics/sprint_sixth_moment_transform.tex
 latexmk -pdf -interaction=nonstopmode -halt-on-error papers/PaperB_Math_Physics/sprint_sixth_moment_low_twists.tex
+latexmk -pdf -interaction=nonstopmode -halt-on-error papers/PaperB_Math_Physics/sprint_sixth_moment_centered_dual.tex
 ```

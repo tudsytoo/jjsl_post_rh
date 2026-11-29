@@ -152,4 +152,11 @@ theorem shifted_ratio_jacobian (x k : ℝ) (hx : x ≠ 0) (hshift : x + k ≠ 0)
   ring_nf
   simp
 
+/-- The leading cubic coefficients in the control dual and the centered
+smooth profile, before the common factors involving pi are restored. -/
+theorem kwan_untwisted_control_coefficients :
+    (1 / 4 : ℚ) * (8 / 3) - (1 / 2) * (8 / 3) = -2 / 3 ∧
+      (1 / 2 : ℚ) * ((1 / 2) * (8 / 3) - (1 / 4) * (8 / 3)) = 1 / 3 := by
+  norm_num
+
 end JJSLPostRH.ResearchSprint
