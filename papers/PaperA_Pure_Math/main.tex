@@ -378,12 +378,12 @@ Cauchy--Schwarz bounds this by $\sqrt{3/5}$, independently of the zero, the tran
 
 \subsection{Generic Hecke packets in rank six}
 
-The generic packet gives a different test. For a prime $p$, put $p$ at the last position of the generic Fourier index and $1$ at the other positions. The Hecke eigenvalue in the convention with inducing Satake twists $p^{-s_j}$ is
+The generic packet gives a different test. For a prime $p$, put $p$ on the simple root $u_{1,2}$ and $1$ on the other simple roots. The Hecke eigenvalue in the convention with inducing Satake twists $p^{-s_j}$ is
 \[
  H_{m,\rho}(p)=p^{-s_{2m}}
  (1+\lambda_\phi(p)p^{-\rho})\sum_{j=0}^{m-1}p^{-2j\rho}.
 \]
-Indeed the prime eigenvalue is the sum of the twisted Satake parameters, with the trivial block contributing $1$ and the Maass block contributing $\lambda_\phi(p)$ before the twist. Equivalently one can use the first index with the contragredient exponents~\cite[Proposition~4.10]{GSWFirst}. After the common leading twist is removed, the only change in the geometric factor with $m$ is the tail $p^{-2m\rho}/(1-p^{-2\rho})$.
+Indeed the prime eigenvalue is the sum of the twisted Satake parameters, with the trivial block contributing $1$ and the Maass block contributing $\lambda_\phi(p)$ before the twist. The torus dilation is $\operatorname{diag}(p,1,\ldots,1)$, so the finite Whittaker value uses the standard Satake trace. At the opposite end, the dilation uses the dual trace, with the exponents reversed~\cite{CasselmanShalika}. After the common leading twist is removed, the only change in the geometric factor with $m$ is the tail $p^{-2m\rho}/(1-p^{-2\rho})$.
 
 For $m=2$, the first Fourier coefficient in the completed Whittaker convention of~\cite[Theorem~4.12]{GSWFirst} is, up to a factor independent of $\rho$,
 \begin{equation}\label{eq:maass-gl6-first}
@@ -405,7 +405,7 @@ For a fixed $\phi$ and $\beta$ bounded below by any positive constant, the finit
 The degree times the shift distance, counted with multiplicity, sums to
 $3\cdot 2+2\cdot(4+1)+3\cdot2=22$. Each real gamma factor contributes the exponential $e^{-\pi |\Im s|/4}$ and power $(\Re s-1)/2$, with real parts of the fixed representation shifts summing to zero. This is the size in the completed Whittaker normalization, so a comparison with packet norms must retain the Whittaker integral in that same normalization.
 
-To make the remaining estimate explicit, let $P_{p,h}$ be a generic Poincar\'e series with character $(1,1,1,1,p)$ and a common compact torus seed $h$, and set $F=\sum_p b_p P_{p,h}$. Take truncation above its support. Unfolding, with the Eisenstein vector in the first argument of the inner product, gives
+To make the remaining estimate explicit, let $P_{p,h}$ be a generic Poincar\'e series with character $(p,1,1,1,1)$ and a common compact torus seed $h$, and set $F=\sum_p b_p P_{p,h}$. Take truncation above its support. Unfolding, with the Eisenstein vector in the first argument of the inner product, gives
 \begin{equation}\label{eq:maass-gl6-generic}
  \langle\widehat E_\rho,F\rangle
  =\frac{A_6(\rho)}{\|\Lambda^TE_\rho\|}
@@ -424,6 +424,10 @@ A lower bound for~\eqref{eq:maass-gl6-generic} on a right-hand substrip must be 
 \IfFileExists{generic_fourier_probe_comparison.tex}
  {\input{generic_fourier_probe_comparison.tex}}
  {\input{papers/PaperA_Pure_Math/generic_fourier_probe_comparison.tex}}
+
+\IfFileExists{generic_fourier_transition.tex}
+ {\input{generic_fourier_transition.tex}}
+ {\input{papers/PaperA_Pure_Math/generic_fourier_transition.tex}}
 
 \section[Positive Translation Lengths and the Type-A Scattering Barrier]{Positive Translation Lengths and the Type-$A$ Scattering Barrier}\label{sec:systoles}
 
@@ -500,6 +504,7 @@ Lean checks the finite Weyl-sum identity, the same-sign chamber-denominator lemm
 \bibitem{ArthurClozel} J.~Arthur and L.~Clozel, \emph{Simple Algebras, Base Change, and the Advanced Theory of the Trace Formula}, Ann. of Math. Stud. \textbf{120}, Princeton Univ. Press, 1989.
 \bibitem{BaudoinOConnell} F.~Baudoin and N.~O'Connell, \emph{Exponential functionals of Brownian motion and class-one Whittaker functions}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{47} (2011), 1096--1120.
 \bibitem{OConnellWhittaker} N.~O'Connell, \emph{Whittaker functions and related stochastic processes}, in Random Matrix Theory, Interacting Particle Systems and Integrable Systems, MSRI Publications \textbf{65}, Cambridge University Press, 2014, 385--409.
+\bibitem{ZworskiSemiclassical} M.~Zworski, \emph{Semiclassical Analysis}, Graduate Studies in Mathematics \textbf{138}, American Mathematical Society, 2012.
 \bibitem{BrumleyTemplier} F.~Brumley and N.~Templier, \emph{Large values of cusp forms on $\mathrm{GL}(n)$}, Selecta Math.\ (N.S.) \textbf{26} (2020), arXiv:1411.4317.
 \bibitem{CasselmanShalika} W.~Casselman and J.~Shalika, \emph{The unramified principal series of $p$-adic groups II. The Whittaker function}, Compos.\ Math.\ \textbf{41} (1980), 207--231.
 \bibitem{GSWFirst} D.~Goldfeld, E.~Stade and M.~Woodbury, \emph{The first coefficient of Langlands Eisenstein series for $\mathrm{SL}(n,\mathbb Z)$}, arXiv:2303.05442.

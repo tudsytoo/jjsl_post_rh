@@ -1,0 +1,67 @@
+\subsection{Spectral-scale Fourier indices and the real Toda fibers}\label{sec:generic-fourier-transition}
+
+Keep the inducing data of Theorem~\ref{thm:compact-generic-probes}. Put $R=\Im z>0$ and $h=R^{-1}$. For a generic index $M$ on the fixed chamber chart, define the scaled off-diagonal variables
+\[
+ b_j(H,M)=2\pi h\,M_j e^{H_j-H_{j+1}} .
+\]
+Let $J(p,b)$ be the real symmetric tridiagonal matrix with diagonal $p=(p_1,\ldots,p_n)$, $\sum_j p_j=0$, and off-diagonal entries $b=(b_1,\ldots,b_{n-1})$. We call $b$ admissible for the leading spectral parameter if there is a real $p$ for which $J(p,b)$ has spectrum $\boldsymbol v$, with multiplicities. Here $\boldsymbol v$ is the vector of repeated slopes from Section~\ref{sec:compact-generic-probes}. The definition allows some entries of $b$ to be zero.
+
+\begin{theorem}[Rapid decay outside the real Toda fibers]\label{thm:generic-fourier-shadow}
+Fix $C>0$ and assume $1\le M_j\le CR$ for all $j$. Let $\mathcal M_R$ be any collection of such indices. Each of the following conditions implies that the optimal normalized probe response on $U$, with indices in $\mathcal M_R$, is $O_N(R^{-N})$ for every $N$.
+\begin{itemize}
+\item For all $M\in\mathcal M_R$ and $H\in\overline U$, the vectors $b(H,M)$ lie in a fixed compact set disjoint from the admissible set.
+\item For all $M\in\mathcal M_R$, one has $\prod_{j=1}^{n-1}(M_j/R)\ge c R^{-\sigma}$ with $c>0$ fixed and $0\le\sigma<1/16$.
+\end{itemize}
+The same estimates apply to the norm of the full probe operator into $\ell^2$ of a set of distinct zeros with ordinates in $[R,2R]$, if the respective conditions hold for each zero with its own ordinate and with uniform constants. In particular, the band with every Fourier coordinate comparable to $R$ has rapid decay in both $\mathrm{GL}_3$ and $\mathrm{GL}_6$.
+\end{theorem}
+
+\begin{proof}
+Write $f_{z,M}(H)$ for the coefficient of the normalized wave on the chart, multiplied by $e^{-\rho_{B_n}(H)}$ as in~\eqref{eq:compact-probe-exact-norm}. Choose the fixed truncation above a slightly larger compact chart. Increasing a fixed cutoff changes the normalized coefficient by a bounded factor by the diagonal Gram formula. On that chart its normalized wave agrees with $E_z^{(n)}/\|\Lambda^{T_n}E_z^{(n)}\|_2$. Parseval on the compact unipotent quotient, or the exact probe norm identity using a single index, bounds the $L^2$ norm of $f_{z,M}$ by a fixed constant there.
+
+Use the invariant differential operators with principal symbols $\operatorname{tr}(\Xi^k)$, $2\le k\le n$, in the convention $D=-i\partial$, with cotangent vectors on $G_n/K_n$ represented by real trace-zero symmetric matrices via the trace pairing. Their joint eigenvalues on the spherical Eisenstein wave have leading polynomials $\operatorname{tr}((\boldsymbol\alpha/i)^k)$ in the infinitesimal parameter, where the power sum of a vector denotes the trace of the corresponding diagonal matrix. Thus the eigenvalues multiplied by $h^k$ are $\sum_i v_i^k+O(h)$ uniformly in the fixed strip.
+
+After taking the $M$th Fourier coefficient, conjugating by the Haar weight and subtracting the eigenvalue, we obtain a homogeneous equation $P_k f_{z,M}=0$ on the chart. Its leading semiclassical symbol is
+\begin{equation}\label{eq:generic-toda-symbol}
+ p_k(H,p)=\operatorname{tr}(J(p,b(H,M))^k)-\sum_i v_i^k.
+\end{equation}
+Indeed at $a=e^H$ the tangent in the $u_{ij}$ direction, pulled back to the identity, has symmetric projection $e^{H_j-H_i}(E_{ij}+E_{ji})/2$. Pairing with $\Xi$ assigns covector coordinate $e^{H_j-H_i}\Xi_{ij}$. The semiclassical Fourier character prescribes $2\pi h M_i$ for simple directions and zero for all others. The torus coordinate prescribes the diagonal $p$. This gives the tridiagonal symbol directly and explains the factor $2\pi$. All lower terms after scaling by $h^k$ are $h$ times symbols bounded in order $k$ with all derivatives on the compact chart. This uses $hM_j$ in a fixed bounded set. The same real fiber also describes the critical points of the Jacquet phase by the Toda correspondence~\cite[Theorem~6.2]{BrumleyTemplier}.
+
+Set $s=\sum_{k=2}^n\langle p\rangle^{-2k}|p_k(H,p)|^2$. For large $|p|$ it is bounded below uniformly by the second equation. For bounded $p$ it vanishes exactly at the joint real fiber, by Newton's identities and the trace-zero condition. The first hypothesis therefore bounds $s$ below by a positive constant. The bound extends to a fixed open neighborhood of $\overline U$ by compactness in the joint variables.
+
+For the shrinking neighborhoods in the second hypothesis, put $B=\prod_j b_j$. For bounded $p,b$ and $b_j>0$, the eigenvalues $t_i$ of $J$ are simple by the tridiagonal recursion from the first entry of an eigenvector. Write $\chi_J(X)=\det(X-J)$. The corner cofactor of $t_i-J$ has absolute value $B$. The adjugate formula at the simple eigenvalue, with $u_i$ a unit eigenvector, gives
+\[
+ B=|\chi'_J(t_i)|\,|u_i(1)u_i(n)|\le \tfrac12|\chi'_J(t_i)| .
+\]
+All gaps are bounded above on the compact matrix set. Factoring $\chi'_J(t_i)$ now bounds every distinct eigenvalue gap from below by a fixed multiple of $B$.
+
+Conversely, let $E=\max_{2\le k\le n}|p_k(H,p)|$. For bounded $p,b$, the coefficient differences between $\chi_J$ and $\prod_i(X-v_i)$ are $O(E)$ by Newton's identities. Fix one of the double roots of the latter polynomial. On a complex circle of radius $D\sqrt E$ about it, the remaining factors are bounded below for $E$ small. For fixed $D$ sufficiently large, Rouch\'e's theorem places two roots of $\chi_J$ within the circle. This gives a gap $O(\sqrt E)$. The same inequality with a larger constant suffices when $E$ is bounded below. Consequently $E\gg B^2$ and $s\gg B^4$ for bounded $p$. Since each $y_j=e^{H_j-H_{j+1}}$ is bounded above and below on a fixed enlarged chart, the product hypothesis gives $s\gg h^\kappa$ with $\kappa=4\sigma<1/4$.
+
+For completeness, normalize the equations to order zero with an operator of symbol $\langle p\rangle^{-k}$ on the left of each $P_k$, and sum the squares $B_k^*B_k$ of the resulting operators. The full symbol is $a=s+O(h)$ in order zero. The compactly localized inverse symbol is $h^{-\kappa}S_\kappa^0$, since $|a|\gg h^\kappa$ and its derivatives are bounded in order zero. Here each derivative in $S_\kappa^0$ costs at most $h^{-\kappa}$ in the semiclassical calculus. Symbol composition gives an initial local left inverse with error $h^{1-3\kappa}S_\kappa^0$. Iterating the composition gives an error of any prescribed power of $h$~\cite[Chapter~4]{ZworskiSemiclassical}. The fixed-gap case uses $\kappa=0$. The equations hold on the larger chart, so cutoff commutators have separated support from the interior localization and contribute $O(h^\infty)$. Equivalently one can apply the parametrix to the compactly cut off coefficient and use off-diagonal kernel decay. The local $L^2$ bound then gives $\|f_{z,M}\|_{L^2(U)}=O(h^N)$ for every $N$ with uniform constants.
+
+There are $O(R^{n-1})$ Fourier indices under consideration. Summing the squared coefficient bounds in~\eqref{eq:compact-probe-exact-norm} preserves rapid decay. The number of distinct zeros of the fixed standard $L$-function up to ordinate $2R$ is $O_\phi(R\log(2R))$ by the usual zero count, so a further sum of squared row norms still gives rapid decay for the operator into a zero packet.
+\end{proof}
+
+\begin{corollary}[An outer one-coordinate band]\label{cor:generic-fourier-outer-band}
+For $\mathrm{GL}_3$, any fixed band with $b_1\ge 1/2+\varepsilon$ and all $M_j\ll R$ has rapid decay in the sense of Theorem~\ref{thm:generic-fourier-shadow}. For $\mathrm{GL}_6$, fix a compact subinterval of $1/2<b_1<3/2$ and keep all other $M_j$ bounded. At every $H$ in that band there are real Jacquet phase critical points for all large $R$, with the actual imaginary spectral parameter, including the fixed Maass shifts. The projection of the corresponding isospectral fiber to the off-diagonal variables is regular there at the points constructed below. These assertions give an accessible real band in rank six in which the normalized rank-three response is rapidly decreasing.
+\end{corollary}
+
+\begin{proof}
+Every $2$ by $2$ principal submatrix for an edge $b_j$ has eigenvalue spread at least $2b_j$. Interlacing then gives $2b_j\le\max_i v_i-\min_i v_i$ on the limiting isospectral set. The spread in rank three is one, giving the claimed forbidden band. In rank six the slopes are
+\[
+ (4/3,4/3,1/3,-2/3,-2/3,-5/3).
+\]
+At $h=0$ with only one active edge, put $-5/3$ and $4/3$ into the corresponding $2$ by $2$ block. Such a real symmetric block with off-diagonal $b$ exists exactly for $b\le3/2$, since the two diagonal entries can be chosen with the given trace and with difference $\sqrt{9-4b^2}$. Put the remaining slopes on the singleton sites.
+
+Here is a choice that persists after reinstating the other edges. Put $(-2/3,4/3,-2/3,1/3)$ on sites $3,4,5,6$, respectively. Restore the other off-diagonals as $h c_j$, with $c_j$ in a compact set, and add $h x_i$ to the original diagonal entries. Neither repeated eigenspace has a first-order off-diagonal coupling. For the double $-2/3$ the sites $3$ and $5$ are separated, and for $4/3$ the singleton at site $4$ is separated from the first block. On the first block the linear map taking the two variations to the two first-order eigenvalue shifts has rows equal to the squared coordinates of its two normalized eigenvectors. Its determinant has absolute value $\sqrt{9-4b^2}/3$. The four singleton shifts have diagonal derivative one in their own variables. Assign shifts $\pm t_\phi$ in each repeated pair and shifts zero at the two singleton spectral values.
+
+To justify the diagonal tuning for $h>0$, take the spectral projections of the matrix onto the four clusters of the limiting spectrum. In a smoothly varying orthonormal basis of each cluster, subtract its limiting scalar eigenvalue and divide by $h$. This gives a smooth matrix down to $h=0$, with limiting matrix the first-order compression just computed. Its limiting eigenvalues in each double cluster are distinct at the assigned shifts. The implicit function theorem on the six rescaled eigenvalues gives the desired corrections for small $h$, uniformly for the compact choices of $b,c_j$. The sum of the prescribed eigenvalues is zero, so the solved diagonal has trace zero. The same invertible derivative gives regularity of the projection to $b$ at the resulting fiber point. For $h>0$ the actual imaginary spectral parameter is regular and all Fourier coordinates are positive. The critical-point correspondence of~\cite[Theorem~6.2]{BrumleyTemplier} then realizes these matrices as real critical points of the phase. The bounded real parts of the inducing parameter enter the amplitude and do not change that real phase.
+\end{proof}
+
+For a prime index $M=(p,1,\ldots,1)$ on the first simple root, the finite factor is also controlled on a right-hand strip. The dilation is $\operatorname{diag}(p,1,\ldots,1)$, so the finite Whittaker coefficient uses the standard Satake trace in the convention $p^{-s_j}$. The eigenvalue is
+\[
+ p^{-s_{2m}}(1+\lambda_\phi(p)p^{-z})
+ \sum_{\ell=0}^{m-1}p^{-2\ell z}.
+\]
+If $\beta\ge\beta_0>7/64$, the bound $|\lambda_\phi(p)|\le 2p^{7/64}$ makes both parenthetical factors $1+o(1)$ uniformly as $p\to\infty$. Its magnitude has order $p^{2\beta/3}$ in rank three and $p^{5\beta/3}$ in rank six. This is the finite Hecke factor in the reduced Fourier coefficient, after the Haar weight cancels the Fourier-index factor as in Section~\ref{sec:compact-generic-probes}.
+
+The real rank-six critical points alone give no lower bound for its normalized response. A lower bound on this outer band requires a uniform archimedean estimate as the remaining scaled edges tend to zero and the two pairs of imaginary spectral parameters approach double roots in the scaled coordinates. Pointwise stationary phase for a fixed regular direction leaves this limit open. The outer band isolates this problem from the rank-three contribution and from zeros of the prime Hecke factor on the stated right-hand strip.
