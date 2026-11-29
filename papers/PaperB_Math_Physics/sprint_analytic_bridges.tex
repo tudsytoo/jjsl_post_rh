@@ -1,0 +1,160 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\DeclareMathOperator{\Res}{Res}
+\title{Three Analytic Reductions for the Research Sprint}
+\author{}
+\date{November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We compute a mixed residue of the explicit two-variable zeta kernel in the sprint and give a pole-removing change of its gap test. The modified model has an exact rectangular contour identity with two unary residue families. We compute the Green boundary contribution on an isolated $\SL_3$ maximal-parabolic truncation face, including its rank-two Eisenstein factor. Finally we construct an admissible Kwan test that puts a smoothed ordinary sixth moment in the continuous spectrum and kills the separate polar evaluations in the coalescing-shift limit.
+\end{abstract}
+
+\section{Mixed residues and a pole-removing gap test}
+Write $\Lambda(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s)$, $\xi(s)=s(s-1)\Lambda(s)/2$, and
+\[
+ Q(z)=\bigl(\Lambda(1-iz)\Lambda(1+iz)\bigr)^{-1}.
+\]
+In the sprint's explicit Step D1.5 kernel, use $m=(z_1+z_2)/2$, $d=z_1-z_2$. Then
+\[
+ r_1=m/3+d/2,\qquad r_2=m/3-d/2,\qquad r_3=-2m/3.
+\]
+Set $s_{\epsilon,j}=1/2+i(-T/3+\epsilon v+r_j)$ for $\epsilon=\pm1$. The prototype has numerator $N=\prod_{\epsilon,j}\zeta(s_{\epsilon,j})$, reciprocal factors $Q(z_1)Q(z_2)Q(d)$, and a Gaussian $e^{-d^2/K^2}$. We also allow a holomorphic test $G(z_1,z_2)$ and, when a frequency is wanted, a factor $M^{-id}$ with $M>0$.
+
+\begin{proposition}\label{prop:mixed}
+Assume RH and take a simple zero $\rho=1/2+i\gamma$. With $m$ real and fixed, the pole of $Q(d)$ at $d_\gamma=-\gamma-i/2$ is generically a genuine pole of the full prototype with its six zeta numerator factors. Its residue, including the tests above, is
+\[
+ \frac{i}{\Lambda'(\rho)\Lambda(2-\rho)}
+ Q(m+d_\gamma/2)Q(m-d_\gamma/2)
+ N(m,d_\gamma)\,G(m+d_\gamma/2,m-d_\gamma/2)
+ e^{-d_\gamma^2/K^2} M^{-id_\gamma}.
+\]
+Here genericity excludes the zeros of the test restricted to the divisor and the discrete zeros of the remaining numerator factors. With the stated Fourier sign, the modulus of the frequency factor at this mixed pole is $M^{-1/2}$, compared with $M^{-1}$ on the proposed double-residue gap line $\Im d=-1$.
+\end{proposition}
+\begin{proof}
+At the mixed pole the two unary arguments have real parts $3/4$ and $5/4$. Their reciprocals are regular and nonzero on RH. The six zeta numerator arguments have real parts $3/4,1/4,1/2$ according to $j$. Each argument varies with nonzero slope in $m$, so these factors are regular there, with a discrete zero set on the real $m$-line. Differentiating $\Lambda(1-id)$ at $d=d_\gamma$ gives $-i\Lambda'(\rho)$ and the other argument is $2-\rho$. Finally $|M^{-id}|=M^{\Im d}$. A fixed gap Gaussian contributes a constant on each mixed divisor. It supplies no power saving in the height or in $M$ by itself.
+\end{proof}
+
+There is an exact repair for this scalar model. Define the entire gap factor and the regularized numerator by
+\begin{align*}
+ R(d)&=\frac{\xi(1-id)\xi(1+id)}{\xi(0)\xi(2)},\\
+ N^*(z_1,z_2)&=\prod_{\epsilon,j}(s_{\epsilon,j}-1)\zeta(s_{\epsilon,j}).
+\end{align*}
+Then $R$ is even and nonnegative on the real $d$-axis. In a fixed neighbourhood of $-i$, $R(-i+\delta)=1+O(|\delta|)$, so the modification tends to one at microscopic gaps on the target residue line. The numerator regularization is a further change of the model. Its effect on the double-residue weight is the explicit product of the six $s_{\epsilon,j}-1$ factors.
+
+\begin{theorem}\label{thm:contour}
+Let $A(z_1,z_2)$ be entire, which may include $N^*$ and the holomorphic tests. The modified kernel
+\begin{equation}\label{eq:modified}
+ F^*(z_1,z_2)=A(z_1,z_2)Q(z_1)Q(z_2)Q(z_1-z_2)R(z_1-z_2)
+\end{equation}
+has no mixed polar divisor. Under RH and simplicity, shift a finite real segment for $z_1$ below $-i/2$ and a finite real segment for $z_2$ above $+i/2$, to heights strictly between $1/2$ and $1$ in absolute value. Take the ends to avoid poles. The displaced paths include the vertical end pieces. The exact rectangular identity consists of the displaced integral, unary single-residue integrals on the opposite displaced path, and the unary double residues. The single residues carry the signs $-2\pi i$ for $z_1$ and $+2\pi i$ for $z_2$, and the double residues carry $4\pi^2$ when initial paths are oriented left to right with measures $dz_1\,dz_2$. Every diagonal double residue vanishes.
+\end{theorem}
+\begin{proof}
+The identity
+\begin{equation}\label{eq:polynomial}
+ Q(d) R(d)=\frac{d^2(1+d^2)}{4\xi(0)\xi(2)}
+\end{equation}
+follows by writing out the two factors of $\xi$. It holds meromorphically everywhere and removes all mixed poles, with the zero at $d=-i$ intact. Moving the first path down crosses only the poles $z_1=g_j-i/2$ for signed zeta ordinates $g_j$. Moving the second up crosses only $z_2=g_k+i/2$. The corrections follow by expanding the product of the two contour deformations, each of which is ordinary Cauchy on a rectangle. No moving intersection remains because the polar sets in~\eqref{eq:modified} are now separated by coordinate. At a double pole with $g_j=g_k$, the factor~\eqref{eq:polynomial} is zero and $A$ is regular. This proves diagonal vanishing as well.
+\end{proof}
+
+For a distinct pair write $a=g_j-i/2$, $b=g_k+i/2$. Its double residue before multiplication by the contour coefficient is
+\[
+ \frac{ A(a,b)\,Q(a-b)R(a-b)}{
+ \Lambda'(1/2-ig_j)\Lambda'(1/2+ig_k)
+ \Lambda(3/2+ig_j)\Lambda(3/2-ig_k)}.
+\]
+In particular the unary derivatives retain the inverse-derivative structure. The theorem is for the explicit meromorphic model and includes the finite end pieces. An automorphic application requires an admissible spectral test and bounds for the two single-residue integrals, the displaced term and the end pieces in the limit. The local pole removal establishes none of those estimates.
+
+\begin{proposition}[Bound in the pinched part of the displaced model]\label{prop:background}
+Assume RH. Fix $1/2<b<1$, $v$, and $K$, and restrict the shifted horizontal paths to $z_1=T+x-ib$, $z_2=T+y+ib$ with $|x|,|y|\le C$. For a test $G$ uniformly bounded there, the original prototype with the factor $M^{-id}$ has absolute integral over this rectangle
+\[
+ O_{b,v,K,C,\epsilon}\bigl(e^{\pi T}T^{1-2b+\epsilon}M^{-2b}\bigr).
+\]
+The same bound for the model with $R$ and $N^*$ has an additional factor $T^2$. In particular the local archimedean power after removing $e^{\pi T}$ is $T^{-1/2+\epsilon}$ at $b=3/4$ in the original normalization.
+\end{proposition}
+\begin{proof}
+After reflection each unary pair has abscissae $1+b$ and $b$, both at heights of absolute value $T+O_C(1)$. The Euler product and the RH estimate $1/\zeta(b+it)\ll_{b,\epsilon}(1+|t|)^\epsilon$ \cite[Ch.~XIV]{Titchmarsh} leave the gamma factors. Stirling gives $O(e^{\pi T/2}T^{1/2-b+\epsilon})$ for each reciprocal pair. The mixed factor is bounded on the compact gap segment after reflection to $1+2b,2b>1$. The $r_1,r_2$ numerator arguments stay in compact subsets of the lines with real parts $1/2+b$ and $1/2-b$. The $r_3$ arguments have real part $1/2$ and height $-T+O_{C,v}(1)$, giving $T^\epsilon$ under RH. Regularizing the numerator adds a factor $O(T)$ for each of these two high arguments. The frequency factor has modulus $M^{-2b}$, and the integration rectangle has bounded area.
+\end{proof}
+
+This bound concerns the shifted rectangle in the explicit kernel. It does not compare a full background integral to a lower bound for the weighted zero sum. In particular~\eqref{eq:polynomial} has a simple zero at $d=-i$, so the small gap also enters the target double-residue weight.
+
+\section{An isolated maximal-parabolic truncation face on \texorpdfstring{$\SL_3$}{SL(3)}}
+Use the trace metric on the diagonal Cartan and $\Delta=-\operatorname{div}\nabla$. On the real quotient of $\SL_3$ let $P=P_{2,1}$ and write $g=n a_t\operatorname{diag}(g_2,1)k$ with
+\[
+ a_t=\operatorname{diag}(e^{t/3},e^{t/3},e^{-2t/3}),\qquad
+ dg=e^{-2t}dn\,dt\,dg_2
+\]
+up to the chosen normalizing constant. Use Haar mass one on the compact unipotent quotient. Fix a compact patch of the Levi quotient and bounded unipotent representatives there. For large $t_0$ choose the Arthur parameter $T_0$ satisfying $\varpi_2(T_0)=2t_0/3$ and $\varpi_1(T_0)=t_0/3+C$ for sufficiently large fixed $C$. This is regular, since the two simple root values are $2C$ and $t_0-C$.
+
+On the chosen patch near $t_0$, the only active wall is the identity $P$ wall. Indeed any nonidentity $P$ coset has bottom row with nonzero first-two-coordinate vector $b$, and its first two transformed coordinates have norm $e^{t/3}\|b g_2\|\gg e^{t/3}$. Thus its $P$ height is at most $-t/2+O(1)$. The bottom-two-row wedge is a nonzero integral wedge before multiplication by $g$. The smallest singular value of the diagonal exterior square is $e^{-t/3}$, and the other factors and their inverses on the patch are bounded. Hence all first fundamental heights are at most $t/3+O(1)$. Taking $C$ large keeps both the other maximal indicator and the Borel indicator zero. With $E_P$ the $P$ constant term, this gives the local formula $\Psi=E-\mathbf1_{t>t_0}E_P$ for $\Psi=\Lambda^{T_0}E$.
+
+\begin{proposition}\label{prop:green}
+Suppose $E=E_{B_3}(w\rho_{B_3})$ in the spherical normalization with identity Borel exponent, where $\Lambda(w)=0$, $0<\Re w<1$ and $\Im w\ne0$. For a smooth test $u$ supported in the above patch, the contribution of the wall to $\langle u,(\Delta-\lambda)\Psi\rangle$, with the pairing linear in its first argument, is
+\begin{equation}\label{eq:face}
+ \frac32 e^{(\bar w-1)t_0}
+ \int \overline{E^{(2)}_w(g_2)}
+ \left((1+\bar w)u_P(t_0,g_2)-\partial_tu_P(t_0,g_2)\right)\,dg_2,
+\end{equation}
+where $E^{(2)}_w$ is the spherical $\SL_2$ Eisenstein series in the parameter $(1+w)/2$, and $u_P$ denotes the unipotent average of $u$. This functional need not vanish at a scattering zero.
+\end{proposition}
+\begin{proof}
+Langlands' maximal constant-term formula gives $E_P=e^{(1+w)t}E^{(2)}_w(g_2)$. To see the reduction, the other two minimal coset representatives for the Levi Weyl group generate intertwining products with an adjacent factor $\Lambda(w)/\Lambda(1+w)$. The remaining factors are regular at $w$, since their numerator arguments are positive integer multiples of a nonreal $w$ and denominator arguments have real part greater than one. The identity exponent restricts to $1+w$ on the $t$-line. Its restriction to the determinant-one first block gives the spectral parameter $(1+w)/2$. This is the maximal constant-term specialization of the general formula in \cite[Section~2.3]{GMV}.
+
+The diagonal generator has squared norm $2/3$. The normal part of the nonnegative Laplacian is therefore $-(3/2)(\partial_t^2-2\partial_t)$, by the Haar density above. Since the wall is at constant $t$, tangential derivatives commute with the indicator. Applying the normal expression to the local truncation gives
+\[
+ (\Delta-\lambda)\Psi=\tfrac32\bigl((f'-2f)(t_0)\delta_{t_0}+f(t_0)\delta'_{t_0}\bigr),\qquad f=E_P.
+\]
+Pairing against $u$ and the Haar density changes this to the normal Wronskian $(3/2)e^{-2t_0}(u_P\overline{f'}-u_P'\bar f)$ and gives~\eqref{eq:face}. The Levi Eisenstein series is nonzero by its identity constant term. Take $u_P$ with value zero at $t_0$ and normal derivative a compactly supported multiple of $E^{(2)}_w$ on a patch where it is nonzero. This gives a nonzero value of the functional.
+\end{proof}
+
+For the physical source in \cite[Appendix~I, Eq.~(I.5)]{GRV}, the formula specifies the normal data needed on this face. The full pairing requires the contribution of the other faces and the regularization of the separated growing solution at infinity. A scalar eigenvalue denominator cannot dispose of those data.
+
+\section{A test that exposes the sixth moment in Kwan's formula}
+Use $\Gamma_{\RR}(s)=\pi^{-s/2}\Gamma(s/2)$. For $T,L>0$, define
+\[
+ G_{T,L}(\mu)=e^{(\mu-iT)^2/L^2}+e^{(\mu+iT)^2/L^2},\quad
+ P_T(\mu)=T^{-8}\mu^2(\mu^2-1/4)^3,
+\]
+\begin{equation}\label{eq:kwan}
+ H_{T,L}(\mu)=G_{T,L}(\mu)P_T(\mu)
+ \frac{\Lambda(1+2\mu)\Lambda(1-2\mu)}{
+ \Gamma_{\RR}(1/2+\mu)^3\Gamma_{\RR}(1/2-\mu)^3} .
+\end{equation}
+\begin{proposition}\label{prop:kwan}
+For fixed $T,L$ the test~\eqref{eq:kwan} is admissible in Kwan's Eisenstein reciprocity \cite[Regularity~1.2 and Eq.~(1.6)]{Kwan}. At $s=1/2$, the continuous contribution in the limit of coincident inducing shifts is exactly
+\[
+ \frac1{4\pi}\int_{\RR}G_{T,L}(it)P_T(it)|\zeta(1/2+it)|^6\,dt.
+\]
+On the cuspidal line the corresponding term is the cubic incomplete Maass moment with weight
+$G_{T,L}(\mu)P_T(\mu)\Lambda(1+2\mu)\Lambda(1-2\mu)/\langle\phi,\phi\rangle$
+in Kwan's normalization. The two separate polar evaluation terms $\mathcal R_{\pm\alpha}(1/2;H_{T,L})$ tend to zero along $\alpha=(i\varepsilon,2i\varepsilon,-3i\varepsilon)$ as $\varepsilon\to0$.
+\end{proposition}
+\begin{proof}
+The possible poles of the two completed zeta factors in~\eqref{eq:kwan} occur at $0,\pm1/2$. At zero the product has at most a double pole, killed by $\mu^2$. At each of $\pm1/2$ it has at most a simple pole, while one of the reciprocal gamma cubes and $P_T$ together have a zero of order six. The test is even and entire, vanishing to order at least five at $\pm1/2$. Gaussian decay dominates the growth of the zeta and gamma ratios on every fixed vertical strip for fixed $T,L$, as required by Regularity~1.2.
+
+On the imaginary axis $\Lambda(1+2\mu)\Lambda(1-2\mu)=|\Lambda(1+2\mu)|^2$. It cancels the denominator of the continuous measure in Eq.~(1.6). The six gamma factors in the numerator at coincident shifts cancel the denominator in~\eqref{eq:kwan}, leaving the sixth power. Dominated convergence follows from the Gaussian and vertical-strip growth estimates for the zeta factors. In the even Maass term the same gamma cancellation yields the stated incomplete cubic moment. Finally each summand of Kwan's Eq.~(1.13) has four completed zeta factors whose arguments approach $1$ to first order along the chosen path. Its completed zeta denominator tends to $\Lambda(2)\ne0$. Since $H_{T,L}$ vanishes to order at least five at $1/2$, each summand is $O_{T,L}(|\varepsilon|)$.
+\end{proof}
+
+Thus a bona fide instance of Kwan's formula contains the ordinary smoothed sixth moment with a specified arithmetic Maass companion weight. The combined dual terms are given by the coincident-shift limit of the published identity. For $|t|\to\infty$, Stirling gives
+\[
+ \frac{|\Lambda(1+2it)|^2}{|\Gamma_{\RR}(1/2+it)|^6}
+ \asymp |t|^{3/2} e^{\pi |t|/2}|\zeta(1+2it)|^2 .
+\]
+This factor must be accounted for in uniform estimates on the dual transform. Bounding that transform and separating the cuspidal contribution are additional analytic problems. The admissibility check is for each fixed $T,L$.
+
+\begin{thebibliography}{9}
+\bibitem{GMV} M.~B. Green, S.~D. Miller and P.~Vanhove, \emph{Eisenstein series for higher-rank groups and string theory amplitudes}, Comm. Number Theory Phys. \textbf{8} (2014), 551--633.
+\bibitem{GRV} M.~B. Green, J.~G. Russo and P.~Vanhove, \emph{Automorphic properties of low energy string amplitudes in various dimensions}, Phys. Rev. D \textbf{81} (2010), 086008.
+\bibitem{Kwan} C.-H. Kwan, \emph{Spectral moment formulae for $\mathrm{GL}(3)\times\mathrm{GL}(2)$ $L$-functions II: The Eisenstein case}, J. Inst. Math. Jussieu \textbf{25} (2026), 2265--2312.
+\bibitem{Titchmarsh} E.~C. Titchmarsh, \emph{The Theory of the Riemann Zeta-function}, second edition revised by D.~R. Heath-Brown, Oxford University Press, 1986.
+\end{thebibliography}
+\end{document}

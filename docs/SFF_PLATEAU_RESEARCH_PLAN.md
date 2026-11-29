@@ -2,6 +2,9 @@
 
 *(Updated after completing Phases 0, 1, 2, and 3A — designed as a self-contained handoff for specialists continuing the program.)*
 
+
+**Sprint update.** The mixed poles survive generically in the original zeta kernel. The [analytic supplement](../papers/PaperB_Math_Physics/sprint_analytic_bridges.tex) gives a pole-removing change of the model test and an exact finite contour identity. The positive arithmetic mass and the model Poisson defect still require the summed asymptotic and spectral identification before they can establish a plateau. See the [sprint progress](TWO_PRONGED_SPRINT_PROGRESS.md) for current proof status.
+
 ---
 
 ## 1. Established Base & Completed Milestones (Phases 0–3A)

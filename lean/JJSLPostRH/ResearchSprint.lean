@@ -88,4 +88,37 @@ theorem rung4_right_comparison (s : ℝ) (hl : 7 / 9 ≤ s) (hr : s < 1) :
   · apply (div_lt_div_iff₀ (by linarith) (by norm_num)).2
     linarith
 
+/-- The two completed xi factors leave a quartic when they cancel the mixed denominator. -/
+theorem mixed_gap_polynomial (d : ℂ) :
+    (1 - Complex.I * d) * (-Complex.I * d) *
+      (1 + Complex.I * d) * (Complex.I * d) = d ^ 2 * (1 + d ^ 2) := by
+  calc
+    _ = d ^ 2 * (1 - Complex.I ^ 2 * d ^ 2) * (-Complex.I ^ 2) := by ring
+    _ = _ := by rw [Complex.I_sq]; ring
+
+/-- Removing the mixed poles leaves the zero at the diagonal gap in place. -/
+theorem modified_gap_diagonal_zero :
+    (-Complex.I) ^ 2 * (1 + (-Complex.I) ^ 2) = 0 := by
+  rw [neg_sq, Complex.I_sq]
+  ring
+
+/-- Norm square of the maximal-parabolic generator in the trace metric. -/
+theorem sl3_maximal_face_metric :
+    ((1 : ℝ) / 3) ^ 2 + (1 / 3 : ℝ) ^ 2 + (-2 / 3 : ℝ) ^ 2 = 2 / 3 := by
+  norm_num
+
+/-- Differentiating the density in the wall pairing cancels its drift term. -/
+theorem normal_face_wronskian (u u' f f' density drift : ℂ) :
+    density * (u * (f' - drift * f) - (u' - drift * u) * f) =
+      density * (u * f' - u' * f) := by
+  ring
+
+/-- The polynomial multiplier is nonnegative on the imaginary spectral axis. -/
+theorem kwan_test_polynomial_axis (t : ℝ) :
+    ((t : ℂ) * Complex.I) ^ 2 * (((t : ℂ) * Complex.I) ^ 2 - 1 / 4) ^ 3 =
+      ((t ^ 2 * (t ^ 2 + 1 / 4) ^ 3 : ℝ) : ℂ) := by
+  push_cast
+  rw [mul_pow, Complex.I_sq]
+  ring
+
 end JJSLPostRH.ResearchSprint

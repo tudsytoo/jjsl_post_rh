@@ -2,6 +2,8 @@
 
 This update follows the [sprint plan](TWO_PRONGED_SPRINT_PLAN.md) and the degree-five computation in commit `0ddf1799babaa377147a5fbcaedc283f542efb7b`. The proofs and calculations are in the [manuscript supplement](../papers/PaperB_Math_Physics/sprint_flat_drift.tex).
 
+The [second supplement](../papers/PaperB_Math_Physics/sprint_analytic_bridges.tex) advances the three analytic workstreams. It gives a rectangular contour identity for a modified kernel, an explicit Green pairing on one actual SL(3) wall, and an admissible test that puts the smoothed sixth moment into Kwan's continuous term.
+
 ## Headline goals
 
 - **Paper A** uses higher-rank Eisenstein series to turn information about lower-rank L-functions into quantitative arithmetic estimates. The long-term targets are genuine moment asymptotics and stronger zero-density estimates, alongside independent theorems about translation lengths and the geometry of arithmetic quotients.
@@ -17,25 +19,29 @@ The certificate starts with the bounded coefficient box, so its argument covers 
 
 For every fixed `n >= 3` the supplement constructs irreducible totally real unit polynomials with positive roots, `P(1) = -1`, and `n-2` middle logarithms of order `exp(-xi/(n-2))`, where `xi` is half the gap between the two outer logarithms. The product of the middle absolute logarithms times `exp(xi)` tends to `1`, which is optimal by integrality. The construction preserves an irreducible binary reduction and lets the middle roots be located by a real limiting polynomial. The Fourier cutoff consequence is pointwise for individual flat phases. In the plan's coordinates `xi = tau log T` the simultaneous all-positive drift threshold is `tau = n-2` when the width is proportional to `T`. An `n`-point spectral statement requires a trace identity, the orbital weights and a summed estimate.
 
-For the Green problem, the squared regularized Eisenstein source is the separated SL(3) equation in Green–Russo–Vanhove, Appendix I, Eq. (I.5). The finite-cutoff projection has an additional term from commuting Arthur truncation with the Laplacian. The supplement computes it in rank one as a distribution on the cutoff wall and gives a compactly supported test for which it is nonzero at a scattering zero. The next calculation is the SL(3) face pairing with the separated solution and the necessary regularization at infinity. The physical overlap is still open. [Green–Russo–Vanhove](https://arxiv.org/abs/1001.2535)
+For the Green problem, the squared regularized Eisenstein source is the separated SL(3) equation in Green–Russo–Vanhove, Appendix I, Eq. (I.5). We computed the cutoff term first in rank one and then on an isolated `(2,1)` Arthur wall in the real SL(3) quotient. On the zero ray it is a normal Wronskian against the rank-two spherical Eisenstein series with prefactor `(3/2) exp((conj(w)-1)t0)` in the trace metric. Compactly supported tests give nonzero examples on the actual SL(3) face. The physical overlap still requires the normal data of the separated solution, the other walls and the regularization at infinity. [Green–Russo–Vanhove](https://arxiv.org/abs/1001.2535)
 
 ## 2A. Mixed residues in the plateau contour
 
-The final shifted lines have the claimed zeta abscissae under RH. The proposed symmetric shift crosses mixed divisors at displacement `1/4`, before crossing the individual divisors at displacement `1/2`. The supplement computes the residue of the bare mixed reciprocal product. The fixed gap Gaussian contributes a constant on each such divisor and supplies no decay in the main height. The next step is to derive the full contour identity, including the mixed residues, and check for cancellation in the full numerator. Estimating the background and matching the continuous term require that identity and the exact dual transform. A counting bound for the number of dual Maass forms alone gives no estimate of their total contribution.
+The proposed shift crosses mixed divisors at displacement `1/4`, before the individual divisors at `1/2`. The mixed residue survives generically with the six incomplete zeta numerator factors in the sprint script. A fixed gap Gaussian contributes a constant on each such divisor. With the frequency sign `M^(-id)`, its magnitude on the earlier mixed residue is `M^(-1/2)`, compared with `M^(-1)` on the target double-residue gap line.
+
+Multiplying the model gap test by the two completed xi factors removes the mixed divisors and changes the weight by a factor tending to one at microscopic gaps. Regularizing the numerator at its pole gives an exact finite rectangular contour formula with unary single and double residues. The diagonal double residue remains zero. The shifted pinched rectangle has a conditional Stirling bound with the claimed `T^(-1/2+epsilon)` archimedean power for the original local normalization. The regularized numerator adds a power `T^2`. The next steps are to realize a suitable test in the automorphic formula and to control the single residues and the full background, including the limiting end pieces. The local estimate gives no normalization or asymptotic for the Gonek-weighted sum.
 
 ## 2B. Sixth moment and density exponents
 
-The sixth-moment finite Euler product is the GL(3) × GL(2) Rankin–Selberg product of the trivial three-fold isobaric datum and the two characters with shifts `+it` and `-it`. In the unshifted central evaluation all six real gamma factors have shifts of size `T`, so the conductor is of order `T^6`. A dual improvement needs the full reciprocity identity with the correct archimedean and degenerate terms. The arXiv identifier printed in the plan points to an unrelated paper. The linked publication gives Kwan's Eisenstein reciprocity. [Kwan, *Spectral moment formulae II*](https://www.cambridge.org/core/journals/journal-of-the-institute-of-mathematics-of-jussieu/article/spectral-moment-formulae-for-gl3times-gl2-lfunctions-ii-the-eisenstein-case/228BD517375D9222654B8396705EF664)
+The unshifted GL(3) × GL(2) finite Euler product gives the sixth power of zeta with conductor of order `T^6`. The second supplement constructs a Gaussian-based admissible Kwan test that cancels the gamma and harmonic weights in the continuous spectrum. This produces the ordinary smoothed sixth moment there, plus a specified weighted cubic Maass moment. The separate polar evaluations vanish in a generic coincident-shift limit because the test has a fifth-order zero at the two half-unit points. The test has significant exponential archimedean reweighting as `T` grows, so admissibility at fixed `T` supplies no uniform dual estimate. The remaining tasks are to analyze the dual transform and control the companion Maass term. [Kwan, *Spectral moment formulae II*](https://arxiv.org/abs/2310.09419)
 
 For the proposed fourth-rung formula, the algebraic comparison beats both of the named benchmark slopes throughout the open interval from `1/2` to `1`. This comparison leaves the eighth moment and the claimed analytic implication as inputs to be established. A lower bound for a fixed moment cannot justify an optimization requiring uniform upper bounds for growing moment orders. [Guth–Maynard](https://annals.math.princeton.edu/2026/203-2/p06)
 
 ## Reproduction
 
-Run the following from the repository root. The first script gives a rational certificate and the second gives an illustrative 80-digit scorecard. The Lean companion checks the algebraic normalization, the binary reduction, the scalar denominator, the contour coordinates and the fourth-rung inequalities.
+Run the following from the repository root. The first script gives a rational certificate and the other two give illustrative high-precision scorecards. The Lean companion checks the algebraic normalization, the binary reduction, the scalar denominator, the contour coordinates and polynomial cancellation, the trace metric and Wronskian, and the fourth-rung inequalities.
 
 ```sh
 python scripts/zero_density_squeeze/certify_sl5_systole.py
 python scripts/directions_BCD_completion/check_flat_drift.py
+python scripts/phase3_explorations/check_analytic_bridges.py
 (cd lean && lake build)
 latexmk -pdf -interaction=nonstopmode -halt-on-error papers/PaperB_Math_Physics/sprint_flat_drift.tex
+latexmk -pdf -interaction=nonstopmode -halt-on-error papers/PaperB_Math_Physics/sprint_analytic_bridges.tex
 ```
