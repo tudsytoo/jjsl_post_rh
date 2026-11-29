@@ -21,7 +21,7 @@
 \maketitle
 
 \begin{abstract}
-We prove an exact Maass--Selberg Gram formula at zeros of a mixed Rankin--Selberg $L$-function. Alternating two self-dual spherical cuspidal representations on Levi blocks of sizes $(a,b)^m$ kills every nonidentity intertwining term. The Gram kernel has exponent $2m-1$, and normalized overlaps between distinct same-sign zeros decay exponentially in $m$. For same-sign packets of zeta-zero ordinates the Borel construction gives a corresponding kernel in every rank, with an explicit finite-height jet determinant and a conditioning bound uniform in packet size. For an even level-one Hecke--Maass form, a mixed $P_{2,1}$-to-$P_{1,2}$ heat projection detects every standard $L$-zero in the critical strip with its multiplicity. For its alternating-block lift to $\mathrm{GL}_6$, we compute the pairing and norm for a packet in the last maximal cusp. We also evaluate a balanced Weyl-shift model, certify positive translation-length minima in degrees three through five, and prove a trinomial small-length asymptotic.
+We prove an exact Maass--Selberg Gram formula at zeros of a mixed Rankin--Selberg $L$-function. Alternating two self-dual spherical cuspidal representations on Levi blocks of sizes $(a,b)^m$ kills every nonidentity intertwining term. The Gram kernel has exponent $2m-1$, and normalized overlaps between distinct same-sign zeros decay exponentially in $m$. For same-sign packets of zeta-zero ordinates the Borel construction gives a corresponding kernel in every rank, with an explicit finite-height jet determinant and a conditioning bound uniform in packet size. For an even level-one Hecke--Maass form, a mixed $P_{2,1}$-to-$P_{1,2}$ heat projection detects every standard $L$-zero in the critical strip with its multiplicity. For its alternating-block lift to $\mathrm{GL}_6$, we compute the pairing and norm for a packet in the last maximal cusp. On a fixed compact cusp patch the optimal generic Fourier probe loses a factor of order $|\Im z|^{-11/2}$ from $\mathrm{GL}_3$ to $\mathrm{GL}_6$ at a standard zero $z$ of a fixed tempered Maass form. We also evaluate a balanced Weyl-shift model, certify positive translation-length minima in degrees three through five, and prove a trinomial small-length asymptotic.
 \end{abstract}
 
 \tableofcontents
@@ -419,7 +419,11 @@ For a separated packet $S$ of zeros, the Gram estimate gives
  \sum_{\rho\in S}|\langle\widehat E_\rho,F\rangle|^2
  \le \|G_S\|_{\mathrm{op}}\,\|F\|^2 .
 \]
-A lower bound for~\eqref{eq:maass-gl6-generic} on a right-hand substrip must be compared with an upper bound for the full packet norm in this same normalization. The last-cusp test proves that translating that test packet alone gives no gain, and the local Hecke sum isolates the part that saturates. Neither calculation estimates the oscillatory generic Whittaker integrals against the nonidentity terms in the packet norm. The present argument therefore yields a Gram theorem and a packet comparison, with the Maass zero-density estimate left open.
+A lower bound for~\eqref{eq:maass-gl6-generic} on a right-hand substrip must be compared with an upper bound for the full packet norm in this same normalization. The next subsection computes this comparison when the full norm unfolds on a fixed compact patch in the positive chamber.
+
+\IfFileExists{generic_fourier_probe_comparison.tex}
+ {\input{generic_fourier_probe_comparison.tex}}
+ {\input{papers/PaperA_Pure_Math/generic_fourier_probe_comparison.tex}}
 
 \section[Positive Translation Lengths and the Type-A Scattering Barrier]{Positive Translation Lengths and the Type-$A$ Scattering Barrier}\label{sec:systoles}
 
@@ -494,6 +498,10 @@ Lean checks the finite Weyl-sum identity, the same-sign chamber-denominator lemm
 \begin{thebibliography}{99}
 \bibitem{ArthurIntro} J.~Arthur, \emph{An introduction to the trace formula}, in Harmonic Analysis, the Trace Formula, and Shimura Varieties, Clay Math. Proc. \textbf{4}, Amer. Math. Soc., 2005, 1--263.
 \bibitem{ArthurClozel} J.~Arthur and L.~Clozel, \emph{Simple Algebras, Base Change, and the Advanced Theory of the Trace Formula}, Ann. of Math. Stud. \textbf{120}, Princeton Univ. Press, 1989.
+\bibitem{BaudoinOConnell} F.~Baudoin and N.~O'Connell, \emph{Exponential functionals of Brownian motion and class-one Whittaker functions}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{47} (2011), 1096--1120.
+\bibitem{OConnellWhittaker} N.~O'Connell, \emph{Whittaker functions and related stochastic processes}, in Random Matrix Theory, Interacting Particle Systems and Integrable Systems, MSRI Publications \textbf{65}, Cambridge University Press, 2014, 385--409.
+\bibitem{BrumleyTemplier} F.~Brumley and N.~Templier, \emph{Large values of cusp forms on $\mathrm{GL}(n)$}, Selecta Math.\ (N.S.) \textbf{26} (2020), arXiv:1411.4317.
+\bibitem{CasselmanShalika} W.~Casselman and J.~Shalika, \emph{The unramified principal series of $p$-adic groups II. The Whittaker function}, Compos.\ Math.\ \textbf{41} (1980), 207--231.
 \bibitem{GSWFirst} D.~Goldfeld, E.~Stade and M.~Woodbury, \emph{The first coefficient of Langlands Eisenstein series for $\mathrm{SL}(n,\mathbb Z)$}, arXiv:2303.05442.
 \bibitem{LapidMueller} E.~Lapid and W.~M\"uller, \emph{Spectral asymptotics for arithmetic quotients of $\mathrm{SL}(n,\mathbb R)/\mathrm{SO}(n)$}, Duke Math. J. \textbf{149} (2009), 117--155.
 \bibitem{Banks1997} W.~D.~Banks, \emph{Twisted symmetric-square $L$-functions and the nonexistence of Siegel zeros on $\mathrm{GL}(3)$}, Duke Math. J. \textbf{87} (1997), 343--353.
