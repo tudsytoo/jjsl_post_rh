@@ -39,11 +39,13 @@ The [centered dual supplement](../papers/PaperB_Math_Physics/sprint_sixth_moment
 
 The [spectral separation supplement](../papers/PaperB_Math_Physics/sprint_sixth_moment_spectral_separation.tex) uses a smoothed symmetric-square Dirichlet sum to remove the cuspidal channel and the harmonic weight in the continuous channel. At length `T^2` the error is `O(L log^3 T)`. Keeping the integral on the shifted line gives a balanced formula with two Hecke averages of length about `T` and error `O(L log^3(T)/T)`. These averages still require a joint asymptotic. For the complementary high logarithmic twists in the centered identity, the supplement gives translated Kuznetsov resonance locations and a Gaussian quadratic kernel valid across the positive branch's curvature transition at `|log(n/m)| ~ T/L^2`. The arithmetic sum over the translated resonances remains open.
 
+The [joint main terms supplement](../papers/PaperB_Math_Physics/sprint_sixth_moment_joint_main_terms.tex) combines the balanced weights by Poisson summation, canceling the leading square-factor densities exactly. It then evaluates the Kuznetsov diagonal and the divisor Voronoï zero frequency with errors of order `L log^8 T`. After extracting the sixth-moment Euler product and the Gaussian mass, their coefficients of `log^9 T` are `22471/371589120` and `61/1161216`. Their sum is `13997/14336` of the conjectured local sixth-moment coefficient. The nonzero Voronoï frequencies would have coefficient `113/41287680` in the same normalization if the local conjecture holds. The supplement gives their exact Poisson congruence sum and isolates the extra moduli at which the Poisson frequency can be zero. [Conrey–Ghosh](https://aimath.org/~kaur/publications/35.pdf)
+
 For the proposed fourth-rung formula, the algebraic comparison beats both of the named benchmark slopes throughout the open interval from `1/2` to `1`. This comparison leaves the eighth moment and the claimed analytic implication as inputs to be established. A lower bound for a fixed moment cannot justify an optimization requiring uniform upper bounds for growing moment orders. [Guth–Maynard](https://annals.math.princeton.edu/2026/203-2/p06)
 
 ## Reproduction
 
-Run the following from the repository root. The first script gives a rational certificate and the remaining scripts reproduce the numerical scorecards. The Lean companion checks the algebraic normalization, the binary reduction, the scalar denominator, the contour coordinates and polynomial cancellation, the trace metric and Wronskian, the fourth-rung inequalities, the cubic sign sums in the coalescing main terms, the rational Jacobian for the low-twist computation, the control coefficients, and the symmetric-square Stirling coefficient.
+Run the following from the repository root. The first script gives a rational certificate and the remaining scripts reproduce the numerical and symbolic scorecards. The Lean companion checks the algebraic normalization, the binary reduction, the scalar denominator, the contour coordinates and polynomial cancellation, the trace metric and Wronskian, the fourth-rung inequalities, the cubic sign sums in the coalescing main terms, the rational Jacobian for the low-twist computation, the control coefficients, the symmetric-square Stirling coefficient, and the arithmetic of the joint leading coefficients.
 
 ```sh
 python scripts/zero_density_squeeze/certify_sl5_systole.py
@@ -53,6 +55,7 @@ python scripts/phase3_explorations/check_sixth_moment_transform.py
 python scripts/phase3_explorations/check_sixth_moment_low_twists.py
 python scripts/phase3_explorations/check_sixth_moment_centered_dual.py
 python scripts/phase3_explorations/check_sixth_moment_spectral_separation.py
+python scripts/phase3_explorations/check_sixth_moment_joint_main_terms.py
 (cd lean && lake build)
 latexmk -pdf -interaction=nonstopmode -halt-on-error papers/PaperB_Math_Physics/sprint_flat_drift.tex
 latexmk -pdf -interaction=nonstopmode -halt-on-error papers/PaperB_Math_Physics/sprint_analytic_bridges.tex
@@ -60,4 +63,5 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error papers/PaperB_Math_Physics/
 latexmk -pdf -interaction=nonstopmode -halt-on-error papers/PaperB_Math_Physics/sprint_sixth_moment_low_twists.tex
 latexmk -pdf -interaction=nonstopmode -halt-on-error papers/PaperB_Math_Physics/sprint_sixth_moment_centered_dual.tex
 latexmk -pdf -interaction=nonstopmode -halt-on-error papers/PaperB_Math_Physics/sprint_sixth_moment_spectral_separation.tex
+latexmk -pdf -interaction=nonstopmode -halt-on-error papers/PaperB_Math_Physics/sprint_sixth_moment_joint_main_terms.tex
 ```

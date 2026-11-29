@@ -167,4 +167,14 @@ theorem symmetric_square_gamma_coefficient (s : ℚ) :
   dsimp
   ring
 
+/-- Rational coefficients of the two trace-formula volumes and their
+shortfall from the predicted sixth-moment constant. -/
+theorem balanced_sixth_moment_fractions :
+    (2651 / 148635648 : ℚ) + 28177 / 1486356480 + 35197 / 1486356480 =
+      22471 / 371589120 ∧
+    8640 * ((22471 / 371589120 : ℚ) + 61 / 1161216) = 13997 / 14336 ∧
+    (1 / 8640 : ℚ) - (22471 / 371589120 + 61 / 1161216) =
+      113 / 41287680 := by
+  norm_num
+
 end JJSLPostRH.ResearchSprint
