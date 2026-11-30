@@ -65,3 +65,148 @@ For a prime index $M=(p,1,\ldots,1)$ on the first simple root, the finite factor
 If $\beta\ge\beta_0>7/64$, the bound $|\lambda_\phi(p)|\le 2p^{7/64}$ makes both parenthetical factors $1+o(1)$ uniformly as $p\to\infty$. Its magnitude has order $p^{2\beta/3}$ in rank three and $p^{5\beta/3}$ in rank six. This is the finite Hecke factor in the reduced Fourier coefficient, after the Haar weight cancels the Fourier-index factor as in Section~\ref{sec:compact-generic-probes}.
 
 The real rank-six critical points alone give no lower bound for its normalized response. A lower bound on this outer band requires a uniform archimedean estimate as the remaining scaled edges tend to zero and the two pairs of imaginary spectral parameters approach double roots in the scaled coordinates. Pointwise stationary phase for a fixed regular direction leaves this limit open. The outer band isolates this problem from the rank-three contribution and from zeros of the prime Hecke factor on the stated right-hand strip.
+
+
+\subsection{Complete real critical-point count in the outer band}
+
+The two repeated slopes in rank six give an explicit test for the existence
+and regularity of each real critical branch. This permits the choice of a
+patch where every branch can be listed before the oscillatory integral is
+estimated.
+
+\begin{theorem}[Rank-six real fibers in the one-coordinate regime]
+\label{thm:rank-six-outer-fiber-count}
+Set \(A=4/3\), \(B=1/3\), \(C=-2/3\), \(D=-5/3\), and
+\(t=|t_\phi|>0\). Take \(b_1=b\) in a compact subinterval of
+\((1,3/2)\), and write \(b_j=hc_j\), \(2\le j\le5\), with the \(c_j\)
+in a fixed compact positive set. Prescribe the actual spectrum
+\[
+ (A+ht,A-ht,B,C+ht,C-ht,D).
+\]
+The possible limiting diagonals have a first \(2\) by \(2\) block with
+eigenvalues \(A,D\), in either of its two diagonal orientations, and
+singleton sites \(3,\ldots,6\) assigned a permutation of \(A,B,C,C\).
+For each resulting configuration define \(g_A,g_C\) as follows:
+\[
+ g_A =
+ \begin{cases}
+ c_2\,|\langle e_2,u_A\rangle| &\text{if site 3 is assigned }A,\\
+ 0 &\text{otherwise},
+ \end{cases}
+ \qquad
+ g_C =
+ \begin{cases}
+ c_j &\text{if the two } C\text{ sites are }j,j+1,\\
+ 0 &\text{otherwise}.
+ \end{cases}
+\]
+Here \(u_A\) is a unit eigenvector of the limiting first block for \(A\).
+Away from \(g_A=t\) and \(g_C=t\), a configuration contributes four
+real points if \(g_A,g_C<t\), and zero points otherwise. These are all
+the real points for sufficiently small \(h>0\), uniformly on compact
+parameter sets satisfying the strict inequalities uniformly. The
+determinant of the derivative of the ordered eigenvalues with respect
+to the diagonal entries, in absolute value, tends at each surviving
+point to
+\[
+ \frac{\sqrt{9-4b^2}}{3}
+ \sqrt{1-g_A^2/t^2}\sqrt{1-g_C^2/t^2}.
+ \tag{*}\label{eq:rank-six-outer-fiber-jacobian}
+\]
+\end{theorem}
+
+\begin{proof}
+The diagonal entries are bounded by the extreme eigenvalues, so any
+sequence with \(h\to0\) has a convergent subsequence. In its limiting
+first block, the eigenvalue gap is at least \(2b>2\), leaving only the
+pair \(A,D\). Its two diagonal choices have difference
+\(\pm\sqrt{9-4b^2}\). The other four diagonal entries must be a
+permutation of the remaining slopes.
+
+Near a limiting configuration, use the eigenvalues of the uncoupled
+first block and the four singleton diagonal entries as coordinates.
+The first-block coordinate transformation has absolute determinant
+\(\sqrt{9-4b^2}/3\) at the limit, by differentiation of its trace
+and eigenvalue gap. Turning on all the other edges is a perturbation
+of operator norm \(O(h)\). Weyl's eigenvalue inequality and the
+separation between distinct slopes imply that every one of the six
+coordinates is within \(O(h)\) of its assigned slope. This holds
+uniformly away from the endpoints of the band.
+
+Write the six coordinates as their limiting slopes plus \(h\) times a
+real vector \(x\). Use smooth orthonormal frames in the four spectral
+subspaces of the perturbed matrix clustered at \(A,B,C,D\). On each
+cluster subtract its limiting scalar matrix and divide by \(h\).
+The resulting matrices are smooth down to \(h=0\). Their limits are
+the two scalar coordinates for \(B,D\) and the two matrices
+\[
+ \begin{pmatrix}x_i&g\\g&x_j\end{pmatrix}
+ \qquad(g=g_A\text{ or }g_C),
+\]
+after changing a basis sign if necessary. Indeed only a direct
+perturbation edge within the limiting eigenspace contributes to this
+compression. The scalar entries must be zero. In the two-dimensional
+clusters the equations are \(x_i+x_j=0\) and
+\(x_i^2+g^2=t^2\). Each cluster therefore admits two choices if
+\(g<t\). The absolute determinant of the derivative of its two
+eigenvalues with respect to \(x_i,x_j\) is
+\(\lvert x_i-x_j\rvert/(2t)=\sqrt{1-g^2/t^2}\), obtained by
+differentiating the trace and eigenvalue gap. Thus every limiting
+solution lifts uniquely by the implicit function theorem. Conversely,
+any sequence of further solutions has a convergent subsequence of
+its bounded rescaled coordinates, and the limit must be one of the
+solutions already lifted. Compactness gives the uniform versions.
+The factors \(h\) in the diagonal coordinates and eigenvalue shifts
+cancel in the derivative. Multiplication by the first-block
+determinant proves \eqref{eq:rank-six-outer-fiber-jacobian}. Restricting
+to trace zero gives the same absolute determinant with induced
+Euclidean volumes, since the full map preserves trace.
+\end{proof}
+
+\begin{corollary}[A patch with forty nondegenerate points]
+There exists a fixed relatively compact chamber patch, with
+\(M_2=\cdots=M_5=1\) and \(M_1\) prime chosen for each sufficiently
+large \(R\), on which the rank-six real fiber has precisely forty
+points. The eigenvalue Jacobians are uniformly bounded away from zero.
+There are ten distinct limiting diagonal configurations. Within
+each configuration the four points have mutual distances of order
+\(R^{-1}\) in the scaled diagonal coordinates.
+\end{corollary}
+
+\begin{proof}
+Choose the four chamber gaps after the first gap sufficiently large
+that each \(c_j=2\pi e^{H_j-H_{j+1}}>t\) and
+\(c_2|\langle e_2,u_A\rangle|>t\) for both orientations. The two possible
+absolute components of \(u_A\) have positive minima on a compact
+interior band. Make the patch sufficiently small to preserve those
+strict inequalities. Independently choose \(M_1\) proportional to \(R\)
+so that \(b_1\) at the center tends to a number in that band.
+The prime number theorem permits a prime with that ratio, and a fixed
+small variation of the first gap keeps the entire patch interior.
+There are five possible ordered lists of singletons, since site 3
+cannot carry \(A\) and the two \(C\)'s cannot be adjacent:
+\[
+ (C,B,C,A),\quad (C,B,A,C),\quad (C,A,C,B),\quad
+ (C,A,B,C),\quad (B,C,A,C).
+\]
+Each has two first-block orientations and four sign choices. Both
+couplings vanish in every surviving case. The limiting solutions in
+the \(x\) variables are distinct with uniform separation, and their
+lifts are uniformly bounded. Returning to the scaled diagonal
+coordinates gives the stated distances.
+\end{proof}
+
+On this patch the rank-three response still satisfies the rapid
+decay estimate. The forty rank-six points are nondegenerate for each
+fixed sufficiently large \(R\): the projection of the regular Toda
+fiber to the torus coordinates is locally invertible, so the Jacquet
+critical points are nondegenerate by the phase parametrization of
+Brumley--Templier. The eigenvalue Jacobian above controls the
+projection in Toda coordinates. It does not estimate the Jacquet
+Hessian and amplitude in a uniform integration chart. In particular,
+within a group of four points the difference of the torus phase
+gradients is \(O(R^{-1})\) in the scaled phase, so integration over a
+fixed patch does not separate those four terms by rapid oscillation.
+A lower bound for the normalized rank-six response requires
+computing their combined amplitude on the unscaled Maass splitting
+scale and controlling the remaining integral.
