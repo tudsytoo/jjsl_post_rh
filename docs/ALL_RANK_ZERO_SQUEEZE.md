@@ -134,3 +134,5 @@ A first useful geometric result would be a controlled evaluation of this one mix
 The [relative height shell calculation](MAASS_RELATIVE_HEIGHT_SHELLS.md) evaluates the first mixed `(4,2)` shell directly and gives a global smoothed height formulation. A zero of multiplicity `ell` forces logarithmic growth of degree at least `m^2 ell` in rank `3m`.
 
 The [zero-packet restriction](MAASS_ZERO_PACKET_RESTRICTIONS.md) uses positivity of the relative prime-power traces and computes explicit dyadic counts near the right edge for the fixed Maass form, including a bound without any spacing hypothesis and an unconditional simplicity strip.
+
+The [exceptional-height analysis](MAASS_EXCEPTIONAL_HEIGHT_PACKETS.md) treats every ordinate by retaining its pole packet. It also gives a single filtered regular Arthur height observable whose dyadic mean-square growth exponent is exactly twice the difference between the rightmost Maass zero abscissa and one.
