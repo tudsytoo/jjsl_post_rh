@@ -691,3 +691,221 @@ and \eqref{eq:jacquet-leading-bessel-widths}. This proves the
 mean-square claim for the two factors. The claim concerns these
 factors at the projected points, while a Whittaker lower bound
 still requires control of the fast integration in the section.
+
+
+\subsection{A Weyl order with a uniform local Jacquet asymptotic}
+
+The preceding expansion used the inducing order of the Eisenstein
+packet. For the real spherical Whittaker function one can instead
+permute the inducing parameters and use the corresponding Jacquet
+normalization. The completed spherical Whittaker function is Weyl
+invariant, as is also seen by permuting the terms of
+\eqref{eq:compact-probe-hashizume}. A cutoff inside the Jacquet integral
+depends on the order and will be kept explicit.
+
+Choose the order
+\[
+ v^\natural(h)=(B,C+ht,C-ht,A+ht,A-ht,D),\qquad
+ r^\natural=\beta(B,C,C,A,A,D).
+\]
+The repeated differences are now at row indices \(2,4\).
+As in Proposition~\ref{prop:jacquet-paired-bessel}, use the section
+\(u_{23}=u_{45}=0\) and integrate these two omitted variables over
+the real line. The proof there applies: the row operations commute
+and preserve the earlier row spans and their volumes that enter
+the transform at the other index. Write \(J_\chi(R)\) for the
+Jacquet integral with a compactly supported smooth section cutoff
+\(\chi\). Keep \(b=b_1\) in a compact subinterval of \((1,3/2)\)
+and \(b_j=hc_j\) for \(2\le j\le5\).
+
+\begin{theorem}[Uniform stationary phase in the reordered section]
+\label{thm:jacquet-reordered-compact}
+Let \(x_\pm(b)\) be the two roots of
+\[
+ -3x/(1+x^2)=b.
+\]
+For \(b\) in a sufficiently small fixed closed interval, take
+\(\chi\) supported in the union of small neighborhoods of
+\(I+x_\pm(b)E_{12}\) in the section and equal to one near both
+branches. Then
+\[
+ J_\chi(R)=\left(\frac{2\pi}{R}\right)^{13/2}
+       \sum_{\epsilon=\pm}
+       e^{iR\Psi_\epsilon+i\pi\sigma_\epsilon/4}
+       \frac{\mathcal B_\epsilon}{\sqrt{|\det H_\epsilon|}}
+       +O(R^{-15/2}),
+ \qquad
+ \Psi_\epsilon=-\tfrac32\log(1+x_\epsilon^2)-b x_\epsilon ,
+ \tag{7}\label{eq:jacquet-compact-morse}
+\]
+uniformly on compact sets of \(c_j>0\) and bounded \(\beta\).
+Here \(H_\epsilon\) is the Hessian of the leading phase in the
+thirteen section coordinates and \(\sigma_\epsilon\) its signature.
+Both Hessians are nondegenerate. With
+\(a_\epsilon=\sqrt{1+x_\epsilon^2}\), the amplitude at the critical point
+is
+\[
+ \mathcal B_\epsilon
+ =a_\epsilon^{-2-3\beta}
+   \left(\frac{2\sqrt\pi}{\Gamma(1/2+it)}\right)^2
+   \left(\frac{c_2}{2a_\epsilon}\frac{c_4}{2}\right)^{it}
+   K_{it}(c_2/a_\epsilon)K_{it}(c_4).
+ \tag{8}\label{eq:jacquet-compact-amplitude}
+\]
+On a compact product patch where both Bessel factors in
+\eqref{eq:jacquet-compact-amplitude} are nonzero for both branches,
+the section-cutoff response satisfies
+\(\int |J_\chi(R)|^2\,db\,dc_2\cdots dc_5\gg R^{-13}\).
+Such patches exist with positive \(c_j\).
+\end{theorem}
+
+\begin{proof}
+Separate the phase into its \(h=0\) part and the exact order-\(h\)
+remainder. The leading phase is independent of the two omitted
+root variables and the Bessel transforms absorb the remainder
+in those directions. On the section it is
+\[
+ F_0=-3\log\mathcal A_1+2\log\mathcal A_3
+          -\log\mathcal A_5-bu_{12}.
+\]
+On the line \(I+xE_{12}\), all row areas except the first are one.
+The full critical-point condition also holds there at \(x_\pm\):
+the matrix \(k^{\mathsf T}\operatorname{diag}(v^\natural(0))k\)
+has its only off-diagonal entries on the first edge,
+where they equal \(-3x/(1+x^2)\). Its first block has eigenvalues
+\(D,A\), and the singleton slopes are \(A,C,C,B\).
+
+We verify the Hessian rank before restriction. The first-variation
+calculation in Proposition~\ref{prop:rank-six-jacquet-critical-data}
+applies with repeated slopes. At a finite Jacquet point the map
+to \(k\) has invertible differential in the fifteen coordinates.
+The derivative of \(k\mapsto k^{\mathsf T}
+\operatorname{diag}(v^\natural(0))k\) has two-dimensional kernel,
+consisting of the infinitesimal rotations of the two double
+eigenspaces. If a variation is in the Hessian kernel, the
+corresponding variation of the symmetric matrix is diagonal,
+since its off-diagonal projection is zero. Such a diagonal
+variation in the orbit tangent must have zero compression
+to each eigenspace. On the four singleton sites this forces the
+four diagonal entries to vanish. On the first block, the two
+eigenvector squared-coordinate equations have determinant of
+absolute value \(\sqrt{9-4b^2}/3\), so its two diagonal
+variations vanish as well. Thus the Hessian kernel has exactly
+dimension two. It consists of the two root directions already
+removed, since \(F_0\) is invariant under those row operations.
+Restriction to the section gives nondegenerate Hessians,
+uniformly so after choosing the compact interval.
+
+The exact section amplitude from the two Bessel transforms is
+smooth with uniformly bounded derivatives on the cutoff support:
+all row areas and projected widths are positive there and bounded
+away from zero on compact parameter sets. At the critical point
+the two shifts \(\xi_j\) vanish, and
+\((B_2,w_2)=(a_\epsilon,a_\epsilon^{-1})\),
+\((B_4,w_4)=(1,1)\). The residual real row-area weight is
+\(a_\epsilon^{-1-3\beta}\). The remaining slow phases at that point
+vanish since the relevant row areas are one and the inactive
+simple coordinates are zero. This yields
+\eqref{eq:jacquet-compact-amplitude}. Ordinary stationary phase
+on the thirteen-dimensional section gives
+\eqref{eq:jacquet-compact-morse}, with uniform error and negligible
+contribution away from the two critical points inside the cutoff.
+
+Choose \(c_2,c_4\) in intervals avoiding the zeros of the indicated
+functions, which is possible since these Bessel functions are
+analytic and nonzero for sufficiently large positive argument.
+In the squared integral the two diagonal terms have a uniformly
+positive weight. The cross term is \(O(R^{-1})\) after factoring
+\(R^{-13}\), by integration by parts in \(b\): the critical value
+derivative is \(\Psi_\epsilon'=-x_\epsilon\), and the two roots
+are uniformly separated. This gives the asserted lower bound.
+\end{proof}
+
+For each of these two leading Jacobi matrices the partial row flag
+of dimensions \(1,3,5\) is uniquely determined. Its subspaces are
+the \(D\) line, the sum of the \(D,A\) eigenspaces, and the sum of
+the \(D,A,C\) eigenspaces, respectively. They project isomorphically
+to the first \(1,3,5\) coordinate positions, respectively. Thus
+the full set of refinements with this partial flag belongs to a
+single point of the row-operation quotient in its open chart.
+This isolates the compact contribution geometrically. To infer a
+bound for the full normalized Whittaker coefficient, one still
+needs to justify localization to this part of the Jacquet
+integral, for instance by estimating the noncompact section
+remainder after a torus probe selecting one limiting branch.
+
+
+\paragraph{Localization after a torus probe in the absolute convergence chamber.}
+One can identify the support needed for a remainder estimate
+without imposing an unipotent-entry bound. Let \(H\) be the
+logarithmic torus variable and let \(b_j(H)\) have the dependence
+on its simple gaps used above. For one of the two orientations
+define the test phase
+\[
+ \mathcal P(H)=\langle w_0v^\natural(0),H\rangle+
+                      \Psi_\epsilon(b_1(H)).
+\]
+Use a smooth torus test compactly supported in the chosen patch,
+with the oscillatory phase \(e^{-iR\mathcal P(H)}\).
+In the Jacquet expression before either root integration, the
+total scaled phase is
+\[
+ \mathcal F(u,H)= F(u,H)+\langle w_0v^\natural(h),H\rangle
+                         -\mathcal P(H).
+\]
+The second term comes from conjugating the torus argument into
+the unipotent Fourier character. On the compact orthogonal flag
+space choose a cutoff in the partial flag of dimensions \(1,3,5\)
+that equals one near the selected branch and is supported in
+the open quotient chart. Then, for real inducing parts in a
+compact subset of the absolute convergence chamber of this
+Jacquet order, the integral with the complementary cutoff,
+paired against the torus test above, is \(O_N(R^{-N})\) for
+every \(N\).
+
+Indeed write \(S=k^{\mathsf T}\operatorname{diag}(v^\natural(h))k\).
+The derivatives along right upper root fields give \(S_{ij}\)
+minus the prescribed off-diagonal entries, \(i<j\).
+For a traceless diagonal matrix \(X\), combine the torus
+derivative in direction \(X\) with the vector field of
+\(u\mapsto e^{-sX}ue^{sX}\). The combined derivative of
+\(\mathcal F\) is
+\[
+ \operatorname{tr}(SX)-d_H\mathcal P(X).
+\]
+For this identity use
+\(w_0 u e^{sX}=(w_0 e^{sX}w_0^{-1})w_0(e^{-sX}ue^{sX})\);
+the simple-character derivatives in the two variables cancel.
+Since \(\Psi_\epsilon'=-x_\epsilon\), the diagonal gradient
+of \(\mathcal P\) is the diagonal of the selected limiting Jacobi
+matrix. This also follows from stationarity on its branch and
+the preceding derivative identity. Consequently the sum of
+squares of these phase derivatives is bounded below uniformly
+on the support of the complementary cutoff for all small \(h\).
+Otherwise compactness of the orthogonal flag and torus supports
+gives a limit equal to the selected Jacobi matrix with its
+partial flag outside the cutoff where it equals one, contrary
+to uniqueness of that partial flag.
+
+All derivatives of these phase derivatives in the stated fields
+are bounded uniformly, since the derivatives of \(k\) under
+right multiplication are smooth functions of \(k\). The same
+holds for derivatives of the flag cutoff. Derivatives of the
+Iwasawa weight are bounded by constants times the original
+weight, by differentiation of the Iwasawa logarithm in these
+fields. Right upper root fields have zero divergence in Haar
+measure, and the conjugation fields have constant divergence.
+Use the vector field formed by the phase derivatives divided
+by their sum of squares to integrate by parts \(N\) times.
+The resulting amplitudes are bounded in absolute value by
+\(O_N(R^{-N})\) times the weight integrable in the convergence
+chamber, with compact support in the torus variable. One can
+first use compact exhaustion: cut off a smooth proper logarithmic
+matrix norm of \(u\) and \(u^{-1}\), whose derivatives in these
+fields are uniformly bounded, and use absolute integrability
+to remove the exhaustion. This proves the exterior estimate
+in the stated chamber. The reordered physical real parts lie
+outside that chamber. Extending this estimate to them requires
+additional control of the noncompact, oscillatory Jacquet
+integral, and remains separate from the compact stationary-phase
+calculation.
