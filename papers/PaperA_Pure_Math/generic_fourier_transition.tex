@@ -498,3 +498,196 @@ uniform control near the divisors of those minors. In particular the
 relative power gain for the dominant eight individual coefficients
 does not yet estimate the combined contribution of those eight
 points to the Whittaker function.
+
+
+\subsection{Exact integration in the two repeated-root directions}
+
+There is a quotient chart in which both repeated-root Jacquet
+integrations are rank-one Fourier transforms. The other thirteen
+variables can be held fixed throughout this calculation.
+
+For an upper unitriangular matrix \(u\), let \(\mathcal A_i(u)\)
+be the Euclidean volume of its first \(i\) rows, including
+\(\mathcal A_0=\mathcal A_6=1\). Use the phase and measure of
+Proposition~\ref{prop:rank-six-jacquet-critical-data}. Write
+\(v=v(h)\), \(R=h^{-1}\), and \(r=\beta(A,A,B,C,C,D)\) as above.
+The two simple directions under consideration have indices
+\(j=2,5\), so
+\(r_{6-j}-r_{7-j}=0\) and \(R(v_{6-j}-v_{7-j})=2t\) at both.
+Put \(s=(1+2it)/2\).
+
+\begin{proposition}[Two exact Bessel factors]
+\label{prop:jacquet-paired-bessel}
+Use the section \(u_{23}=u_{56}=0\) and parametrize the full group
+by
+\[
+ u=(I+x_2E_{23})(I+x_5E_{56})u_*,
+\]
+where \(u_*\) belongs to the section. Fix \(u_*\). For \(j=2,5\),
+project rows \(j,j+1\) of \(u_*\) orthogonally off the span of
+its first \(j-1\) rows. Denote the projected rows by \(q_j,z_j\).
+Set
+\[
+ \begin{split}
+ B_j&=\mathcal A_{j-1}(u_*)\|z_j\|,\qquad
+ \xi_j=\langle q_j,z_j\rangle/\|z_j\|^2,\\
+ w_j&=\mathcal A_{j-1}(u_*)\mathcal A_{j+1}(u_*)/B_j^2,\qquad
+ \kappa_j=Rb_j.
+ \end{split}
+\]
+Both \(w_j\) are positive. In the Jacquet integral with a compact
+cutoff in the section variables, integrating over \(x_2,x_5\) gives
+exactly the product of the following factors:
+\[
+ B_j^{-2s}w_j^{1-2s}e^{i\kappa_j\xi_j}
+ \frac{2\sqrt{\pi}}{\Gamma(s)}
+       \left(\frac{\kappa_j w_j}{2}\right)^{it}
+       K_{it}(\kappa_j w_j).
+ \tag{5}\label{eq:jacquet-paired-bessel}
+\]
+The remaining integrand consists of the original row-area powers
+with indices \(i=1,3,4\), the Fourier character in the remaining
+simple coordinates, and the section cutoff. The identity uses
+oscillatory limits in the two \(x_j\) directions.
+\end{proposition}
+
+\begin{proof}
+Left multiplication at root \(j\) adds \(x_j\) times row \(j+1\)
+to row \(j\). Every row wedge of first \(i\) rows is unchanged
+except when \(i=j\). In the exceptional wedge, projecting away the
+first \(j-1\) rows gives
+\[
+ \mathcal A_j(u)=
+ B_j\sqrt{(x_j+\xi_j)^2+w_j^2}.
+\]
+The coefficients for \(j=2\) are unaffected by the row operation
+at \(j=5\), and the operation at \(j=2\) preserves both the span
+and volume of the first four rows, so the coefficients for \(j=5\)
+are unaffected as well. The Haar measure splits as
+\(dx_2\,dx_5\,du_*\), since each elementary row operation changes
+its simple entry by \(x_j\) and shears the other entries with
+unit Jacobian. The Fourier character supplies \(e^{-i\kappa_j x_j}\).
+The row-area power at \(j\) is \(-2s\), since the two real inducing
+entries in that cluster agree.
+
+Substitute \(x_j+\xi_j=w_j y\). The Fourier transform of
+\((1+y^2)^{-s}\) at positive frequency \(\kappa_j w_j\) is
+\(2\sqrt\pi\,(\kappa_j w_j/2)^{s-1/2}
+ K_{s-1/2}(\kappa_j w_j)/\Gamma(s)\).
+For \(\Re s>1/2\), insert the gamma integral for the power
+and perform the Gaussian Fourier transform. The result extends
+to the present boundary value by integrating the tails by parts:
+the amplitude is \(O(|y|^{-1})\), and its derivative is integrable
+at infinity. The same argument gives uniform convergence in both
+root variables on each compact section set at fixed \(h>0\).
+The two independent transforms give \eqref{eq:jacquet-paired-bessel}.
+\end{proof}
+
+\begin{corollary}[Widths at the dominant eight points]
+\label{cor:jacquet-dominant-widths}
+On the eight branches with singleton assignment \((C,B,C,A)\), at
+the projections of their full critical points to the section,
+\[
+ w_2\asymp h,\qquad w_5\asymp h^3
+\]
+uniformly on the compact patch. After removing the other
+explicit factors in \eqref{eq:jacquet-paired-bessel}, the Bessel
+product there is a sum of four bounded oscillatory terms with a
+uniform additive \(O(h^2)\) error.
+\end{corollary}
+
+\begin{proof}
+Define
+\(T_j=\mathcal A_j(u)^2/(\mathcal A_{j-1}(u)\mathcal A_{j+1}(u))\)
+at a full critical point. The area formula gives
+\(T_j=((x_j+\xi_j)^2+w_j^2)/w_j\).
+The critical point equation in \(x_j\) is
+\[
+ -(2t)\frac{x_j+\xi_j}{(x_j+\xi_j)^2+w_j^2}=\kappa_j .
+\]
+Hence at this point
+\[
+ w_j=\frac{T_j}{1+(\kappa_j T_j/(2t))^2}.
+\]
+By the table of flag valuations,
+\(T_j\asymp h^{\mu_{j-1}+\mu_{j+1}-2\mu_j}\), with \(\mu_6=0\).
+For \(j=2\) the exponent is \(1\) or \(-1\), and for \(j=5\)
+it is \(3\) or \(-3\). As \(\kappa_j=c_j\) stays in a compact
+positive interval, the asserted widths follow in both cases.
+For fixed \(t>0\) the small-argument expansion is
+\[
+ K_{it}(z)=
+ \tfrac12\Gamma(it)(z/2)^{-it}+
+ \tfrac12\Gamma(-it)(z/2)^{it}+O_t(z^2).
+\]
+It follows, for example, from the power series of \(I_{it}\) and
+\(I_{-it}\). The two leading terms have bounded modulus. Multiplying
+the expansions gives the four terms and the error.
+\end{proof}
+
+This computes the slow oscillation in two directions without
+individual stationary phase. The compact-section formula does not
+estimate the remaining thirteen-dimensional integral. In particular
+the width estimates at the projected critical points do not give
+bounds on the widths throughout their integration neighborhoods
+or on the section outside them.
+
+
+The leading widths also show that the Bessel product at the
+projected critical points does not vanish throughout a torus patch.
+For each orientation of the first block let \(U_A>0\) be the
+absolute first entry of its unit \(A\)-eigenvector at \(h=0\).
+At any of the four projected points for that orientation,
+\[
+ \begin{split}
+ \kappa_2 w_2 &= h c_3c_4(1+O(h)),\\
+ \kappa_5 w_5 &= h^3\frac{b c_2c_3c_4c_5}{12U_A}(1+O(h)).
+ \end{split}
+ \tag{6}\label{eq:jacquet-leading-bessel-widths}
+\]
+To obtain the first equation, take the ratio \(m_1m_3/m_2^2\) in
+the flag-minor formula. It is the ratio of the first-entry moduli
+for \(C+ht\) and \(C-ht\), times \(2t/c_2\) and a factor \(1+O(h)\)
+from the gaps to \(D\). At the earlier \(C\)-site this first entry
+has modulus \(hb c_2/2\,(1+O(h))\), by the leading-minor
+recursion. At the later \(C\)-site the modulus is
+\(h^2 b c_2c_3c_4/(4t)\,(1+O(h))\). If \(C-ht\) is at the
+earlier site, use \(w_2=T_2(1+O(h^2))\); if at the later site,
+use \(w_2=(2t/\kappa_2)^2/T_2\,(1+O(h^2))\).
+Both give the same leading result. For the second equation use
+\(m_4m_6/m_5^2\), with \(m_6=1\). The flag ratio is the ratio
+of the first-entry moduli for \(A+ht\) and \(A-ht\), times
+\(2t/c_5\) and a factor \(1+O(h)\) from the gaps to \(I_4\).
+The first-entry modulus at the \(A\) singleton is
+\(h^3 b c_2c_3c_4c_5/(24t)\,(1+O(h))\), since the other
+spectral gaps in its leading minor have product \(12+O(h)\).
+At the first block the modulus is \(U_A(1+O(h))\).
+The two assignments for \(A-ht\) now give the same leading
+\(\kappa_5w_5\) by the formula for \(w_5\) in
+Corollary~\ref{cor:jacquet-dominant-widths}.
+
+In particular consider a fixed small product patch in the five
+gap coordinates, equivalently in \(b,c_2,c_3,c_4,c_5\). The
+mean square of the product of the two \(K\) factors evaluated
+at the projected points for any one branch has a positive lower
+bound independent of \(R\). To see this, hold \(b,c_4,c_5\)
+fixed and vary \(\log c_2,\log c_3\) in their intervals.
+The leading logarithms from
+\eqref{eq:jacquet-leading-bessel-widths}, after subtracting
+\(\log h\) and \(3\log h\), have Jacobian
+\(\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)\)
+in those two variables. The image contains a rectangle of
+fixed side lengths, with uniformly bounded weight in these
+coordinates. The small-argument expansion expresses each
+\(K_{it}(z)\) as a nonzero constant times
+\(\cos(t\log z+\vartheta_t)\), up to its stated error.
+The squared cosine has a strictly positive minimum integral
+over translations of every fixed interval of positive length.
+The two independent coordinates therefore give a uniform
+positive lower bound for the leading product's squared norm.
+The difference between this product and the true product at
+the projected points is uniformly \(O(h)\), by the expansion
+and \eqref{eq:jacquet-leading-bessel-widths}. This proves the
+mean-square claim for the two factors. The claim concerns these
+factors at the projected points, while a Whittaker lower bound
+still requires control of the fast integration in the section.
