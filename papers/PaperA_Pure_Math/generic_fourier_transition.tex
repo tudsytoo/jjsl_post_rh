@@ -909,3 +909,187 @@ outside that chamber. Extending this estimate to them requires
 additional control of the noncompact, oscillatory Jacquet
 integral, and remains separate from the compact stationary-phase
 calculation.
+
+
+\subsection{Continuation of localization and a lower bound for the full response}
+
+Let \(\mathcal W_\alpha\) denote the uncompleted Jacquet integral with
+inducing parameter \(\alpha\) in the order used in its integral, and
+write
+\[
+ W_\alpha = G(\alpha)\mathcal W_\alpha,\qquad
+ G(\alpha)=\prod_{i<j}\Gamma_{\mathbb R}(1+\alpha_i-\alpha_j).
+\]
+We use Jacquet's holomorphy and Weyl symmetry for the completed
+function, in the normalization of
+\cite[Definition~2.5]{GSWFirst}; see also Blomer--Harcos--Maga,
+\texttt{arXiv:1712.05065}, Sections 2.1--2.2, for the analytic
+continuation and Stade recursion in this normalization.
+
+\begin{proposition}[The exterior estimate at the Maass parameters]
+\label{prop:jacquet-exterior-three-lines}
+Fix a smooth compact torus probe with the phase
+\(\mathcal P(H)\) of the selected branch as above. Its amplitude may
+depend on \(R\), provided its derivatives of each fixed order stay
+bounded on the common compact support. In the physical parameter
+\(\alpha=r^\natural+iRv^\natural(h)\), the difference between the
+full Jacquet pairing and the section-cutoff pairing is \(O_N(R^{-N})\)
+for every \(N\). In both pairings use the same conjugation and torus
+phase as in the exterior estimate.
+\end{proposition}
+
+\begin{proof}
+For clarity let \(H'=H+\log D_M\). The conjugated full wave in the
+pairing is
+\[
+ e^{-\langle w_0\alpha,\log D_M\rangle}
+        e^{-\rho_{B_6}(H')}\mathcal W_\alpha(e^{H'}).
+ \tag{9}\label{eq:jacquet-conjugated-wave}
+\]
+In the absolute convergence chamber this equals
+\(e^{\langle w_0\alpha,H\rangle}\) times the unipotent integral in
+the preceding section. This follows by setting the original
+unipotent variable equal to \(e^{H'}u e^{-H'}\) in the Jacquet
+integral. For the cutoff pairing insert the flag cutoff in that
+conjugated integral.
+
+Take a fixed strictly decreasing trace-zero real vector \(d\) and
+replace \(\alpha\) by \(\alpha+\zeta d\). Choose \(L>0\) so large
+that on \(\Re\zeta=L\) the real entries are strictly decreasing
+with a uniform gap, and on \(\Re\zeta=-L\) they are strictly
+increasing with a uniform gap. This is possible uniformly in
+\(\beta\) on the fixed strip of the application. Let \(E_R(\zeta)\)
+be the difference of the two torus pairings. The full term is
+holomorphic in \(\zeta\) by Jacquet's continuation. The compact
+section term also is: for each of the two omitted roots the
+exact Fourier factor in \eqref{eq:jacquet-paired-bessel} is used
+with \(s=(1+\alpha_{6-j}-\alpha_{7-j}+\zeta(d_{6-j}-d_{7-j}))/2\)
+and \(it\) replaced by \(s-1/2\). The entire functions
+\(1/\Gamma(s)\) and \(K_{s-1/2}(x)\) for \(x>0\) give its
+continuation, uniformly on compact section sets. The two
+expressions agree with the original cutoff integral on
+\(\Re\zeta=L\).
+
+On that right boundary use the fixed physical oscillatory phase
+and put the extra imaginary parameter in the amplitude.
+The differentiation in the exterior integration by parts
+introduces only powers of \(1+|\Im\zeta|\), since the Iwasawa
+logarithm has bounded derivatives in the fields used there.
+Hence for every \(N\),
+\[
+ |E_R(L+iY)|\ll_N R^{-N}(1+|Y|)^{C_N}.
+\]
+On the left boundary reverse the inducing order of the full
+term. If \(\alpha'\) is the resulting parameter, then
+\(\mathcal W_{\alpha+\zeta d}
+ =[G(\alpha')/G(\alpha+\zeta d)]\mathcal W_{\alpha'}\).
+For every unordered pair the imaginary difference has the
+same absolute value in the two orders. Stirling therefore
+bounds this ratio by a fixed power of \(1+R+|Y|\).
+The numerator arguments have real parts bounded away from
+gamma poles, and reciprocal gamma bounds cover bounded
+imaginary differences. The reordered Jacquet integral is
+absolutely convergent with a uniform bound after conjugating
+the torus argument, since its real parts are in a compact
+subset of the positive chamber. The torus factors in
+\eqref{eq:jacquet-conjugated-wave} cost at most a power of \(R\),
+as \(H'=O(\log R)\). The compact section term is bounded by
+\(O((1+|Y|)^C e^{C|Y|})\) there, uniformly in \(R\).
+Indeed its two Bessel orders have imaginary parts \(O(1+|Y|)\),
+their arguments stay in compact positive intervals, and the other
+spectral factors on the compact section have moduli depending
+only on the real parts. Thus
+\[
+ |E_R(-L+iY)|\ll (1+R+|Y|)^C e^{C|Y|}.
+\]
+
+For application of three-lines, the holomorphic function
+\(e^{\zeta^2}E_R(\zeta)\) is bounded in the strip for each fixed
+\(R\). One direct justification for the full term uses Stade's
+recursion for the completed function. The bound
+\(|K_\nu(x)|\le K_{\Re\nu}(x)\) follows from its real integral
+representation. Applying it successively in the recursion
+bounds the completed function by its real-parameter counterpart
+at the same torus point, since the powers of positive integration
+variables have modulus given by their real exponents. For fixed
+\(R\), compactness in the real parameter and torus variables
+bounds this majorant. The reciprocal gamma factors converting
+to the uncompleted function grow at most exponentially times a
+power in \(|Y|\) for fixed \(R\). The compact section term has
+the same type of growth by its exact transforms. This proves
+the required boundedness after the Gaussian. The boundary
+estimates and three-lines now give
+\(|E_R(0)|\ll_N R^{(C-N)/2}\). Since \(N\) was arbitrary, this
+is the claimed rapid error.
+\end{proof}
+
+\begin{theorem}[A rank-six signal in a rank-three rapid-decay band]
+\label{thm:rank-six-real-lower-bound}
+Fix \(7/64<\beta_0<1/2\). There are fixed compact torus patches
+in the positive chambers and, for every sufficiently large
+\(R=\Im z>0\), a prime \(p\asymp R\) with generic indices
+\(M^{(n)}=(p,1,\ldots,1)\) on these patches, such that at all
+the standard Maass zeros \(z=\beta+iR\) with \(\beta\ge\beta_0\),
+\[
+ \mathcal R_6(z;U_6,\{M^{(6)}\})
+       \gg R^{-13/2-10\beta},
+ \qquad
+ \mathcal R_3(z;U_3,\{M^{(3)}\})\ll_N R^{-N}\quad(N\ge1).
+ \tag{10}\label{eq:rank-six-full-lower-bound}
+\]
+The first scaled coordinate lies in the same compact interior
+band of \((1,3/2)\) on both patches.
+\end{theorem}
+
+\begin{proof}
+Choose the rank-six patch as in
+Theorem~\ref{thm:jacquet-reordered-compact}, with \(c_2,c_4\)
+large enough and in fixed compact intervals so the Bessel
+factors for the selected orientation are bounded away from
+zero. Choose a prime \(p\asymp R\) so that the central value of
+\(b=2\pi (p/R)e^{H_1-H_2}\) tends to a prescribed interior
+point, using the prime number theorem. Make the patch sufficiently
+small to stay in the interior band, with the first gap chosen
+the same in rank three. The other gaps can be chosen independently
+in their respective positive chambers.
+
+Use the compact-section expansion for a cutoff isolating the
+selected orientation. After multiplication by
+\(e^{\langle w_0\alpha,H\rangle}\) in the conjugated wave,
+its leading phase is \(R\mathcal P(H)\). Let \(L_\epsilon(H)\)
+denote its leading coefficient after extracting
+\((2\pi/R)^{13/2}\), including the Hessian, the signature,
+the bounded real torus weight and the order-one inducing shifts.
+This is a smooth function bounded away from zero on the chosen
+patch and with derivatives uniformly bounded in the parameters.
+Pair \eqref{eq:jacquet-conjugated-wave} against
+\(e^{-iR\mathcal P(H)}\chi_0(H)\overline{L_\epsilon(H)}\)
+for a fixed nonnegative interior bump \(\chi_0\) of positive
+integral. The compact-section pairing equals
+\[
+ \left(\frac{2\pi}{R}\right)^{13/2}
+     \int_{U_6}\chi_0(H)|L_\epsilon(H)|^2\,dH+O(R^{-15/2}),
+\]
+and the full pairing has this same expansion by
+Proposition~\ref{prop:jacquet-exterior-three-lines}. The probe
+has bounded \(L^2\) norm, so this is a lower bound for the
+\(L^2\) norm of the full conjugated wave.
+
+For the physical \(M\)-th normalized coefficient, restore the
+torus scalar \(e^{\langle w_0\alpha,\log D_M\rangle}\), the
+completion \(G(\alpha)\), and the factors \(A_6(z)\lambda_z(M)\)
+from Section~\ref{sec:compact-generic-probes}. The chosen
+reordered slope vector has sum of signed pair differences \(2\),
+compared to \(22\) in the original descending order. Both
+have absolute pair-difference sum \(22\). Stirling therefore
+gives \(|A_6(z)G(\alpha)|\asymp R^{-10\beta}\).
+For the prime index the restored torus scalar has modulus
+\(p^{-5\beta/3}\), since the last reordered slope is \(D=-5/3\).
+The prime Hecke factor has modulus \(\asymp p^{5\beta/3}\)
+by the calculation above. These powers cancel.
+The remaining norm factors in
+\eqref{eq:compact-probe-exact-norm} are uniformly comparable to
+constants. This proves the rank-six bound. The rank-three
+estimate is Theorem~\ref{thm:generic-fourier-shadow} in the
+band \(b>1\).
+\end{proof}
