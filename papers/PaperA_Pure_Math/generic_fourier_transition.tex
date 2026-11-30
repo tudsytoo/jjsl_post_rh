@@ -210,3 +210,146 @@ fixed patch does not separate those four terms by rapid oscillation.
 A lower bound for the normalized rank-six response requires
 computing their combined amplitude on the unscaled Maass splitting
 scale and controlling the remaining integral.
+
+
+\subsection{Critical values and stationary-phase density in Jacquet coordinates}
+
+The real-fiber Jacobian can be converted into a Jacquet Hessian
+determinant, including the factors that tend to zero as the critical
+points escape in the unipotent coordinates. The resulting formula is
+exact at every regular point. We use the Iwasawa convention and real
+phase of \cite[Sections 3 and 6]{BrumleyTemplier}, after conjugating
+the torus argument into the Fourier character.
+
+\begin{proposition}[Jacquet critical data]
+\label{prop:rank-six-jacquet-critical-data}
+Let \(w_0\) represent the reversing permutation, \(u\) be upper
+unitriangular, and write \(w_0u=n_0 a k\), with \(a\) positive diagonal
+and \(k\) orthogonal. For a real trace-zero diagonal vector \(v\) with
+distinct entries, use the phase
+\[
+ F(u)=\langle v,\log a\rangle-\sum_{j=1}^{n-1} b_j u_{j,j+1},
+ \qquad b_j>0.
+\]
+At a critical point \(J=k^{\mathsf T}\operatorname{diag}(v)k\) is the
+Jacobi matrix with off-diagonal \(b_j\). Let \(p_j\) be its diagonal
+and let \(I_j\) be the list of the last \(j\) entries of \(v\) in its
+inducing order. Put
+\(m_j=\left|\det k_{\{n-j+1,\ldots,n\},\{1,\ldots,j\}}\right|\)
+and \(m_0=m_n=1\). Then
+\[
+ \begin{split}
+ m_j &=
+ \frac{\displaystyle\prod_{\lambda\in I_j}|q_\lambda(1)|
+       \prod_{\lambda<\mu,\ \lambda,\mu\in I_j}|\lambda-\mu|}
+      {\displaystyle\prod_{\ell=1}^{j-1} b_\ell^{\,j-\ell}},\\
+ a_{n-j+1}&=m_{j-1}/m_j,\\
+ b_j u_{j,j+1} &= \sum_{\lambda\in I_j}\lambda-\sum_{i=1}^j p_i
+ \qquad (1\le j<n),
+ \end{split}
+\]
+where \(q_\lambda\) is a unit eigenvector of \(J\) for \(\lambda\), and
+\(q_\lambda(1)\) is its first coordinate. In the infinitesimal upper
+matrix coordinates \(u\exp X\) at the critical point, the Hessian satisfies
+\[
+ |\det F''(u)|=
+ \left(\prod_{i<j}|v_i-v_j|\right)
+ \left|\det \frac{\partial(v_1,\ldots,v_n)}
+                        {\partial(p_1,\ldots,p_n)}\right|
+ \prod_{j=1}^{n-1}m_j^2 .
+ \tag{**}\label{eq:jacquet-exact-hessian}
+\]
+The eigenvalue derivative keeps the off-diagonal entries fixed and
+uses the local eigenvalue labeling of \(v\).
+\end{proposition}
+
+\begin{proof}
+For \(X\) strictly upper triangular, the right derivative of
+\(\log a\) is the diagonal part of \(kXk^{-1}\). Thus the first
+variation of its pairing with \(v\) is \(\operatorname{tr}(JX)\);
+infinitesimal stationarity fixes precisely the off-diagonal entries
+of \(J\). The bottom \(j\) rows of \(w_0u\), restricted to the first
+\(j\) columns, have determinant of modulus one. On those rows the
+left factor \(n_0a\) acts by its bottom \(j\) by \(j\) block. Therefore
+\(m_j=(\prod_{i=n-j+1}^n a_i)^{-1}\). Replacing column \(j\) of the same
+minor by column \(j+1\) gives the signed ratio \(u_{j,j+1}\).
+
+The Jacobi eigenvector recursion gives
+\(q_\lambda(i)=q_\lambda(1)P_{i-1}(\lambda)/(b_1\cdots b_{i-1})\),
+with \(P_i\) the monic characteristic polynomial of the leading
+\(i\) by \(i\) minor. Hence the first minor is a Vandermonde.
+For the replaced column use \(P_j(x)=x^j-(\sum_{i\le j}p_i)x^{j-1}
++\cdots\). Reducing this polynomial modulo
+\(\prod_{\lambda\in I_j}(x-\lambda)\) gives the coefficient
+\(\sum_{\lambda\in I_j}\lambda-\sum_{i\le j}p_i\) of \(x^{j-1}\).
+The extra denominator is \(b_j\). This gives the displayed ratio.
+
+For the Hessian, differentiate the first variation in the
+right-invariant frame at the critical point. The character derivative
+is constant in this frame. The Hessian matrix is therefore the
+derivative of the map from \(u\) to the strictly upper entries of \(J\).
+The derivative from \(X\) to the skew part of the Iwasawa Lie algebra
+decomposition of \(\operatorname{Ad}(k)X\) has absolute determinant
+\(\exp(2\rho_{B_n}(\log a))\) in skew-entry coordinates.
+Indeed \(\operatorname{Ad}(k)=
+\operatorname{Ad}((n_0a)^{-1})\operatorname{Ad}(w_0)\operatorname{Ad}(u)\).
+The last factor acts unipotently on upper triangular nilpotents;
+\(w_0\) exchanges upper and lower; the projected action of
+\((n_0a)^{-1}\) modulo upper triangular matrices has determinant
+\(\prod_{i>j}a_j/a_i\). Lower entries give exactly the skew
+projection in the Iwasawa decomposition.
+
+The orbit map from skew matrices to the tangent space of the
+orthogonal orbit of \(J\) has determinant in absolute value
+\(\prod_{i<j}|v_i-v_j|\), by taking commutators in the eigenbasis.
+Here entry-coordinate units are orthonormal for the trace norms
+divided by two on skew and symmetric matrices. The remaining
+projection of the orbit tangent onto the off-diagonal symmetric
+space has determinant equal in absolute value to the complementary
+projection of the orbit normal space onto diagonal matrices. This is
+the complementary-minor identity for an orthogonal matrix. The
+normal space has basis \(q_{v_i}q_{v_i}^{\mathsf T}\) with the same
+norms as the diagonal coordinate basis. The complementary matrix
+has entries \(|q_{v_i}(j)|^2\), which are the eigenvalue derivatives
+with respect to \(p_j\). Finally
+\(\exp(\rho_{B_n}(\log a))=\prod_{j<n}m_j\).
+These identities give \eqref{eq:jacquet-exact-hessian}.
+\end{proof}
+
+Apply the proposition to the forty-point patch with the actual scaled
+imaginary parameters \(v=v(h)\). Its eigenvalue Vandermonde has order
+\(h^2\): each double slope contributes one gap \(2ht\), and the
+other gaps have nonzero limits. The eigenvalue derivative has a
+uniform nonzero limit in absolute value by
+\eqref{eq:rank-six-outer-fiber-jacobian}. If
+\(r=\Re\boldsymbol\alpha\) denotes the bounded real inducing vector,
+the absolute value of the ordinary stationary-phase coefficient at
+a single critical point for the Jacquet integrand
+\(e^{\langle\rho_{B_6}+r,\log a\rangle}e^{iRF(u)}\,du\) is, up to a fixed
+measure constant,
+\[
+ \left(\frac{2\pi}{R}\right)^{15/2}
+ \frac{\prod_{j=1}^{5}m_j^{\,r_{6-j}-r_{7-j}}}
+ {\sqrt{\prod_{i<j}|v_i-v_j|
+ \left|\det(\partial v/\partial p)\right|}} .
+\]
+In particular the Iwasawa half-density cancels the full product
+of flag-minor factors in the square root of the Hessian. The critical
+phase is also explicit by the first part of the proposition.
+These are coefficients for individual nondegenerate critical points
+at fixed parameters. Using them as an asymptotic with varying
+\(h=R^{-1}\) requires a separate uniform error estimate.
+
+There is a concrete obstruction to using fixed Jacquet cutoffs.
+The last two inducing entries belong to the \(C,D\) clusters,
+respectively. The \(D\)-eigenvector has a first entry bounded away
+from zero, whereas the \(C\)-eigenvector has projection \(O(h)\)
+to the first block, by spectral separation from both of its
+eigenvalues. Thus \(m_1\asymp1\) and \(m_2=O(h)\). The first row of
+\(u\) has norm \(1/m_1\), and the area of its first two rows is
+\(1/m_2\). It follows that the second row has norm \(\gg R\)
+uniformly at all forty points. The relevant stationary regions
+escape every fixed compact subset of the Jacquet integration
+domain. A uniform formula for the full Whittaker coefficient
+must integrate in coordinates adapted to those escaping regions
+and retain the order-one splitting within each group of four.
