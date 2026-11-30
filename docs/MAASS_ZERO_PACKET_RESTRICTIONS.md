@@ -1,5 +1,7 @@
 # Restrictions on high Maass zeros from a positive packet of height coefficients
 
+The [unconditional follow-up](MAASS_UNCONDITIONAL_LOCAL_ZERO_RESTRICTIONS.md) proves the stronger thresholds below without zeta RH and gives separate close-pair exclusions.
+
 Fix an even level-one Hecke–Maass form \(\phi\) as in Paper A. The arithmetic at the regular Arthur wall reduces to the reciprocal of its standard \(L\)-function. The prime-power traces in that height expansion also give a positive Rankin–Selberg packet, which yields restrictions on actual zeros. This argument uses the finite-place shell factors. The regular Arthur calculation identifies the same zeros as poles of the weighted height integral and still leaves its global cancellation problem open. [Relative height shells](MAASS_RELATIVE_HEIGHT_SHELLS.md) · [Regular Arthur extraction](MAASS_REGULAR_HEIGHT_EXTRACTION.md)
 
 ## 1. Zero-count theorem
