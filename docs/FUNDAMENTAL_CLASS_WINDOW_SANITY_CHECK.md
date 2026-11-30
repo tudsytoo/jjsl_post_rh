@@ -60,3 +60,125 @@ For a given \(\lambda>1\), take \(m=\lceil K\log Y\rceil\) where
 Then \(Y^\lambda<p^m\) for large \(Y\), and \(\sup_{Y\le x\le Y^\lambda}G_m(x)/x^\theta\to0\). Thus even the *unnormalized* alternating ramp has arbitrarily good one-sided ceilings on the selected windows while a fixed real zero survives in each product. The actual convergence abscissa is \(\beta\). The ramp criterion allows \(a=1\), since it requires absolute convergence on \(\Re s>a\), as in the reduced Ihara application.
 
 This example tests the analytic mechanism, not the Euler factors of a Maass form. It rules out an argument that permits arbitrary rank and spacing choices between windows using only the algebra of the alternating weights and the unquantified window theorem. A variable-rank Maass argument must additionally control the transform or the pole contribution uniformly relative to the window and explain why suppression of its prime powers cannot hide a surviving zero.
+
+
+## A fixed complete-ladder limit still detects zeros
+
+There is a version with \(m\to\infty\) where the preceding obstruction
+does not occur. Keep the total spread \(\Delta>0\) fixed and set
+\(V=\Delta/m\). Divide the ramp by \(m^2\). The triangular weights then
+converge to the probability density
+\[
+   W_\Delta(v)=\frac{(\Delta-|v|)_+}{\Delta^2}.
+\]
+For each fixed \(x\), the normalized ramps converge to the centered
+ramp \(G_\Delta(x)\) of
+\[
+ D_\Delta(s)=\int_{-\Delta}^{\Delta}W_\Delta(v)
+                  D(s+iv)\,dv,\qquad D(s)=-L'(s,\phi)/L(s,\phi).
+\]
+On the prime-power measure this has multiplier
+\[
+ \widehat W_\Delta(\log p^n)
+    =\left(\frac{\sin(\Delta\log(p^n)/2)}
+                 {\Delta\log(p^n)/2}\right)^2 .
+\]
+The convergence at fixed \(x\) follows by Riemann sums, including the
+centering \(D_\Delta(1)x\) since \(D\) is holomorphic along the compact
+line-one segment. The absolute Mellin bounds to the right of one follow
+from \(|\widehat W_\Delta|\le1\). The limit is a single ramp, so its
+window condition has a fixed object on every window.
+
+**Limit window criterion.** Choose \(\Delta\) away from the countable
+set of positive values for which two distinct points of the zero
+divisor and its translates by \(i\Delta,-i\Delta\) collide, or one of
+the translated points is real. Here collisions involving distinct
+copies of the same zero are also excluded by \(\Delta>0\), and a
+multiple zero is treated as one point with its multiplicity. If
+\(G_\Delta\) obeys the one-sided ceiling on cofinally many
+\([Y,Y^\lambda]\), with fixed \(\lambda>1\) and \(0<\theta<1\), then
+\(L(s,\phi)\) has no zero with \(\Re s>\theta\). The integrated
+positive-part version of the window condition works too.
+
+**Proof.** Let \(Q''=D\) on \(\Re s>1\). Two integrations by parts in
+the triangular convolution give the identity
+\[
+ D_\Delta(s)=\frac{2Q(s)-Q(s+i\Delta)-Q(s-i\Delta)}{\Delta^2}.
+ \tag{3}
+\]
+Near a zero \(\rho\) of multiplicity \(\ell\), a local branch of the
+second primitive \(Q\) has singular term
+\(-\ell(s-\rho)\log(s-\rho)\). It can be continued along paths avoiding
+the zero divisor in \(\Re s>0\), with changes of primitive branch
+affecting only holomorphic terms. Consequently the Mellin transform
+\[
+ \Phi_\Delta(s)=\frac{D_\Delta(s)}{s(s-1)}
+                       -\frac{D_\Delta(1)}{s-1}
+\]
+has logarithmic branch points at \(\rho,\rho+i\Delta,\rho-i\Delta\)
+in that half-plane. The central points have nonzero singular term
+\[
+ \frac{-2\ell}{\Delta^2\,\rho(\rho-1)}
+                    (s-\rho)\log(s-\rho).
+ \tag{4}
+\]
+For nonreal translated points the signs and phases of the coefficients
+are immaterial. The generic choice of \(\Delta\) ensures that at a real
+branch point only the central term can occur, and its coefficient in
+(4) is positive. The point \(1\) is removable for the initial branch and
+for its continuation inside the Taylor disks used below.
+
+Use the same moment inequality (2) in the
+[window theorem](FUNDAMENTAL_CLASS_WINDOW_THEOREM.md), with
+\(g(t)=G_\Delta(e^t)\). Its proof uses only the ramp growth and the
+ceiling, and bounds
+\(|A_k(\sigma+i\eta)|+A_k(\sigma)\) by \(e^{o(k)}(\sigma-\theta)^{-k}\)
+along the window-dependent sequence of \(k\). The only change is the
+Taylor behavior at the closest singularity. Suppose \(p\) is a unique
+nearest branch point to \(z_0=\sigma+i\eta\) and has distance less than
+\(\sigma-\theta\). In a slightly larger disk slit radially outwards
+from \(p\), choose the branch determined at \(z_0\). Formula (3) gives
+analyticity there and a local expansion with singular term
+\(c(s-p)\log(s-p)\), \(c\ne0\), followed by an analytic part and terms
+of order \((s-p)^2\log(s-p)\). The slit disk can be taken with no other
+branch points by discreteness. A possible Euler-kernel denominator at
+\(1\) is removable there if the disk includes \(1\): the path from
+the original right half-plane can reach \(1\) inside the slit disk
+without circling a zero or a translated zero, and the centering uses
+that branch. Singularity analysis, or the Taylor coefficients of
+\((1-z)\log(1-z)\) and the next logarithmic term, gives
+\[
+      A_k(z_0)=\frac{c(z_0-p)^{1-k}}{k(k-1)}(1+o(1)).
+ \tag{5}
+\]
+Here the coefficient of \(z^k\) in \((1-z)\log(1-z)\) equals
+\(1/[k(k-1)]\) for \(k\ge2\); the next singular term is lower by a
+power of \(k\) up to logarithms. [Logarithmic coefficient transfer](https://doi.org/10.1137/0403019)
+
+If a branch point lies to the right of \(\theta\), choose \(\sigma\) as
+in the window lemma so its nearest branch point is within
+\(\sigma-\theta\) and no tie involves a real point. If that nearest
+point is real, (4)–(5) give a positive coefficient at the real center
+with exponential rate strictly larger than the window upper bound.
+If the nearest point is nonreal, shift the center to a generic
+\(\sigma+i\eta\) near its ordinate so the new unique nearest distance
+is smaller than the radius of the real-center Taylor series. Then
+(5) dominates the real-center coefficient in the moment inequality
+and again contradicts the window upper bound. The additional \(k^{-2}\)
+factor is subexponential. This proves the claim.
+
+This fixed-spread limit is an admissible complete-ladder observable.
+Its triangular convolution changes a zero pole to a logarithmic
+branch singularity, yet the sparse-window argument still sees it.
+The limit therefore avoids the specific drifting-rank fallacy above.
+It still requires an independent ceiling for its sinc-squared weighted
+Maass ramp.
+
+
+The one-prime counterexample has fixed total spread
+\(\Delta=2\pi/\log p\). It falls exactly in the excluded resonance set:
+the zeros of the initial factor are spaced by \(i\Delta\), so the
+central and translated terms in (3) cancel. Equivalently the sinc
+weight vanishes on its entire prime-power support. Thus fixing total
+spread alone is insufficient. The noncollision condition is part of
+the zero-detection theorem.
