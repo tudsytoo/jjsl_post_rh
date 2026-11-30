@@ -353,3 +353,148 @@ escape every fixed compact subset of the Jacquet integration
 domain. A uniform formula for the full Whittaker coefficient
 must integrate in coordinates adapted to those escaping regions
 and retain the order-one splitting within each group of four.
+
+
+\subsection{Rescaling the escaping points and their critical phases}
+
+Use the forty-point patch of the preceding corollary and write the
+inducing order as \((A+ht,A-ht,B,C+ht,C-ht,D)\); this fixes the signs
+in the phase formulas below. The asymptotics are uniform on compact
+subsets of that patch, with \(b,c_2,\ldots,c_5\) as parameters.
+
+\begin{proposition}[Bounded coordinates for all forty points]
+Put \(d_1=1\), \(d_i=\prod_{\ell<i}b_\ell\), and use upper
+unitriangular coordinates \(V_{ij}=(d_j/d_i)u_{ij}\). Let \(P_k\) be
+the leading-minor polynomials of the critical Jacobi matrix.
+At a critical point, if \(i<j\), then
+\[
+ V_{ij}=[x^{i-1}]\left(P_{j-1}(x)
+       \bmod\prod_{\lambda\in I_i}(x-\lambda)\right).
+ \tag{1}\label{eq:jacquet-bounded-coordinates}
+\]
+In particular every critical point extends smoothly in these
+coordinates to \(h=0\). For an arbitrary upper unitriangular \(V\)
+write
+\[
+ L_i(V)^2=\left(\prod_{k=1}^{i}d_k^2\right)
+ \sum_{\substack{S\subset\{1,\ldots,6\}\\|S|=i}}
+   \det(V_{\{1,\ldots,i\},S})^2\prod_{k\in S}d_k^{-2}.
+ \tag{2}\label{eq:jacquet-scaled-row-area}
+\]
+The full phase and real weight in the conjugated Jacquet coordinates
+take the exact forms
+\[
+ \begin{split}
+ F &= -\sum_{i=1}^5(v_{6-i}-v_{7-i})\log L_i(V)
+                -\sum_{i=1}^5 V_{i,i+1},\\
+ e^{\langle \rho_{B_6}+r,\log a\rangle}\,du
+   &= \left(\prod_{\ell=1}^5 b_\ell^{-\ell(6-\ell)}\right)
+         \prod_{i=1}^5 L_i(V)^{-1-r_{6-i}+r_{7-i}}\,dV .
+ \end{split}
+ \tag{3}\label{eq:jacquet-rescaled-integrand}
+\]
+These formulas apply directly to every compactly cut off Jacquet
+integral, with the cutoff transported by the same coordinate map.
+\end{proposition}
+
+\begin{proof}
+Use the ratio of the flag minors in Proposition
+\ref{prop:rank-six-jacquet-critical-data} with column \(i\) replaced
+by column \(j\). Evaluating the polynomial remainder gives this
+ratio: the basis for the first \(i-1\) columns consists of the
+monic polynomials of degrees \(0,\ldots,i-2\). The last remaining
+coefficient is the coefficient of \(x^{i-1}\), with the ratio of
+column denominators \(d_i/d_j\). Polynomial division by a monic
+polynomial is smooth in its coefficients, including when its roots
+coalesce. The lifted diagonal branches are smooth by the earlier
+implicit function argument. Next \(u=\operatorname{diag}(d)V
+\operatorname{diag}(d)^{-1}\). Cauchy--Binet expresses the area of the
+first \(i\) rows of \(u\) by \eqref{eq:jacquet-scaled-row-area}.
+That area is the reciprocal of \(m_i\) at a critical point, and the
+same Iwasawa bottom-row identity expresses \(\log a\) by these row
+areas for every \(u\). The linear Fourier term uses
+\(b_i u_{i,i+1}=V_{i,i+1}\). Finally the triangular-entry Lebesgue
+measure is Haar measure and its Jacobian is
+\(\prod_{i<j}d_i/d_j=\prod_\ell b_\ell^{-\ell(6-\ell)}\).
+\end{proof}
+
+\begin{proposition}[Flag valuations and two phase scales]
+On each branch write \(m_i=h^{\mu_i}M_i(h)\), with \(M_i(h)\) smooth
+and positive at \(h=0\). The exponents are as follows. The two entries
+in the column for \(\mu_2\) correspond to \(C-ht\) being assigned to
+the earlier or later \(C\)-site, respectively. The two entries in
+the column for \(\mu_5\) correspond to \(A-ht\) being assigned to the
+first block or to its singleton, respectively. The exponents are
+independent of the block orientation.
+\[
+\begin{array}{c|ccccc|c}
+\text{sites }3,4,5,6 &\mu_1&\mu_2&\mu_3&\mu_4&\mu_5&E\\ \hline
+ C,B,C,A &0&1,\ 2&3&3&0,\ 3&6\\
+ C,B,A,C &0&1,\ 3&4&4&1,\ 3&8\\
+ C,A,C,B &0&1,\ 2&3&5&2,\ 3&8\\
+ C,A,B,C &0&1,\ 3&4&5&2,\ 3&9\\
+ B,C,A,C &0&2,\ 3&5&4&1,\ 3&9
+\end{array}
+\]
+Here \(E=\mu_1+\mu_3+\mu_4\). The absolute unnormalized Jacquet
+stationary-phase coefficient is of order \(R^{-13/2-\beta E}\)
+when \(r=\beta(A,A,B,C,C,D)\). In particular the eight points
+with singleton list \((C,B,C,A)\) have the largest individual
+coefficients if \(\beta\) stays bounded away from zero.
+For smooth real functions \(\Phi_0,\Phi_1\) of \(b,c_2,\ldots,c_5\)
+on each branch, the critical phase obeys
+\[
+ RF(u_{\rm crit})=
+ R(E\log h+\Phi_0)
+ +t(-\mu_1+2\mu_2-\mu_3-\mu_4+2\mu_5)\log h+\Phi_1+O(h).
+ \tag{4}\label{eq:jacquet-critical-phase-rescaled}
+\]
+\end{proposition}
+
+\begin{proof}
+For either eigenvalue of the limiting first block, the magnitude of
+the first eigenvector entry tends to a nonzero limit. For an
+eigenvalue \(\lambda\) tending to the slope at singleton site \(s\),
+its unit eigenvector has entry at \(s\) tending to one in absolute
+value. This follows from the diagonal first-order compressions
+on the forty-point patch and the distinct first-order shifts.
+Let \(e(\lambda)\) denote the order in \(h\) of its first entry.
+The eigenvector recursion of Proposition
+\ref{prop:rank-six-jacquet-critical-data} gives
+\[
+ e(\lambda)=s-2-\#\{\text{earlier occurrences of its slope}\},
+\]
+where the first block is counted by its two eigenvalues. In fact
+\(b_1\cdots b_{s-1}\) has order \(s-2\). In \(P_{s-1}(\lambda)\)
+each earlier occurrence gives a zero of order one: the leading
+principal block has the same first-order shifts on the eigenspaces
+it contains, since their first-order compressions are already
+diagonal. The shift at the target site is the other splitting, so
+the difference has nonzero first-order coefficient. All other
+factors have order zero. This proves the formula and the smooth
+nonzero leading coefficients in absolute value. The flag-minor
+identity now gives
+\[
+ \mu_i=\sum_{\lambda\in I_i}e(\lambda)
+  +\#\{\text{equal limiting slope pairs in }I_i\}
+  -\frac{(i-1)(i-2)}2.
+\]
+Substituting the five lists yields the table. The stationary-phase
+coefficient follows from \eqref{eq:jacquet-exact-hessian}, using
+the Vandermonde of order \(h^2\) and the uniformly nonzero diagonal
+Jacobian. Finally insert \(\log m_i=\mu_i\log h+\log M_i(h)\)
+into the critical phase in \eqref{eq:jacquet-rescaled-integrand}.
+The vector of successive differences in reverse order is
+\((1,0,1,1,0)+ht(-1,2,-1,-1,2)\). The critical
+\(V_{i,i+1}\) and \(\log M_i(h)\) are smooth, so Taylor expansion
+of their smooth contribution gives \eqref{eq:jacquet-critical-phase-rescaled}.
+\end{proof}
+
+The valuation and phase expansions concern the critical data.
+Equation \eqref{eq:jacquet-rescaled-integrand} puts the critical points
+in a bounded chart, but its logarithms contain sums of squared minors
+with different powers of \(h\). Bounds for the integral require
+uniform control near the divisors of those minors. In particular the
+relative power gain for the dominant eight individual coefficients
+does not yet estimate the combined contribution of those eight
+points to the Whittaker function.
