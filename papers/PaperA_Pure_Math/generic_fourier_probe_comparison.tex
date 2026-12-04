@@ -1,0 +1,110 @@
+\subsection[Sharp comparison of compact generic probes]{Sharp comparison of compact generic probes}\label{sec:compact-generic-probes}
+
+Fix an even level-one Hecke--Maass form $\phi$ with archimedean parameters $\pm it_\phi$, $t_\phi\in\mathbb R\setminus\{0\}$. For $n=3m$ with $m$ fixed, write $E_z^{(n)}$ for the $(\phi,\mathbf 1)^m$ Eisenstein series in Example~\ref{ex:mixed-gram}. Let $z=\beta+i\gamma$ be a standard zero of $\phi$ with $\beta_0\leq\beta<1$, where $\beta_0>0$ is fixed, and put $R=|\gamma|$.
+
+We use the real level-one quotient and write $a=e^H$ with $\sum_i H_i=0$. Let $U$ be a nonempty relatively compact open subset of $H_1>\cdots>H_n$. For a positive Fourier index $M=(M_1,\ldots,M_{n-1})$, use the character $\psi_M(u)=e^{2\pi i\sum_j M_j u_{j,j+1}}$ on the upper unipotent group $N$. The all-ones index is denoted by $\mathbf 1$. A probe on $U$ is obtained by periodizing a finite sum of seeds $e^{\rho_{B_n}(H)}h_M(H)\psi_M(u)$, with $h_M\in C_c^\infty(U)$, after averaging each character over the integral diagonal signs. Fix a sufficiently regular cutoff $T_n$ above this chart and normalize the Eisenstein wave by
+\[
+ \widehat E_z^{(n)}=\frac{\Lambda^{T_n}E_z^{(n)}}{\|\Lambda^{T_n}E_z^{(n)}\|_2}.
+\]
+For a finite index set $\mathcal M$, let $\mathcal R_n(z;U,\mathcal M)$ be the supremum of $|\langle\widehat E_z^{(n)},F\rangle|/\|F\|_2$ over nonzero probes with $M\in\mathcal M$. This permits profiles depending on $z$, including modulation at frequency comparable to $R$.
+
+\begin{theorem}[Sharp fixed-support response]\label{thm:compact-generic-probes}
+Suppose $\mathcal M$ is fixed, finite, and contains $\mathbf 1$. Uniformly at the specified zeros as $R\to\infty$,
+\[
+ \mathcal R_{3m}(z;U,\mathcal M)\asymp R^{-q_m/2},
+ \qquad q_m=\binom{3m}{2}-m.
+\]
+In particular the optimal responses in $\mathrm{GL}_3$ and $\mathrm{GL}_6$ have orders $R^{-1}$ and $R^{-13/2}$, respectively. Their ratio has order $R^{-11/2}$ for any such fixed choices of chart and index set in the two ranks.
+
+For $\mathcal M_L=\{1,\ldots,L\}^{3m-1}$, with $L\geq1$ an integer, there are fixed $A,C>0$ such that
+\[
+ \mathcal R_{3m}(z;U,\mathcal M_L)\ll R^{-q_m/2}(1+L)^A e^{CL}.
+\]
+Thus the ratio of the two optimal responses is $R^{-11/2+o(1)}$ when both index cutoffs are $o(\log R)$.
+\end{theorem}
+
+\begin{proof}
+\emph{The full probe norm.}
+Write $\Gamma=\mathrm{SL}_n(\mathbb Z)$, $\Gamma_B=\Gamma\cap B_n$ and $\Gamma_N=\Gamma\cap N$. The chamber $H_1>\cdots>H_n$ embeds, modulo $\Gamma_B$, into the full quotient. To see this, fix $1\leq j<n$ and consider the lattice $(\bigwedge^j\mathbb Z^n)(\bigwedge^j g)$ for $g=uak$. In the lexicographic basis of $j$-subsets the exterior power of $u$ is upper triangular with diagonal one. The first nonzero coordinate of an integral row vector in this exterior power is an integer of absolute value at least one and survives multiplication by $\bigwedge^j u$. After diagonal multiplication it has magnitude at least $\prod_{i\in I}a_i$ for its index $I$. This is strictly greater than the product of the last $j$ diagonal entries unless $I$ is itself the last $j$-subset. Its wedge is fixed by $\bigwedge^j u$ and is the unique shortest wedge up to sign. The final orthogonal factor preserves length. If both $g$ and $\gamma g$ for $\gamma\in\Gamma$ lie over the positive chamber, this shortest line is the same in each exterior power, so $\gamma$ preserves the flag of the last $j$ rows for every $j$. It follows that $\gamma\in\Gamma_B$.
+
+Let $\mathcal D=\Gamma_B/\Gamma_N$ be the diagonal sign group and let $o_M$ be the size of the orbit of $\psi_M$. The normalized orbit average has squared norm $1/o_M$ on $\Gamma_N\backslash N$ with probability Haar measure. Distinct positive indices give disjoint character orbits and the characters are orthogonal. Since the chamber embeds, unfolding the squared norm therefore gives exactly
+\[
+ \|F\|_2^2=c_n\sum_{M\in\mathcal M}o_M^{-1}\|h_M\|_{L^2(U)}^2,
+\]
+where $c_n>0$ is fixed by the Haar conventions. The two factors of the seed weight cancel the Iwasawa density $e^{-2\rho_{B_n}(H)}$. The image of the closed chart is compact, so one can take $T_n$ above all its rational parabolic heights. Indeed the relevant heights are bounded above by negative logarithms of nonzero primitive lattice wedge norms, which are bounded away from zero uniformly on compact representatives. On this chart $\Lambda^{T_n}E_z^{(n)}$ equals $E_z^{(n)}$. The Fourier coefficients of the Eisenstein series at signs in one orbit agree on the torus by invariance under the integral diagonal signs, which are also in $K_n$. Thus Hilbert-space duality and density of the smooth profiles give the exact formula
+\begin{equation}\label{eq:compact-probe-exact-norm}
+ \mathcal R_n(z;U,\mathcal M)
+ =\frac{\sqrt{c_n}}{\|\Lambda^{T_n}E_z^{(n)}\|_2}
+ \left(\sum_{M\in\mathcal M}o_M
+ \|e^{-\rho_{B_n}(H)}E^{(n)}_{z,M}(e^H)\|_{L^2(U)}^2\right)^{1/2}.
+\end{equation}
+Here $E^{(n)}_{z,M}$ is the $\psi_M$ Fourier coefficient. The denominator is bounded above and below independently of $R$ by Theorem~\ref{thm:rankin-selberg-alternating}, since its $z$-dependence is $(2\beta)^{-(2m-1)/2}\exp(\beta\tau_n(T_n))$.
+
+\emph{The completed Whittaker expansion.}
+Use $\boldsymbol\alpha=z\boldsymbol v+\boldsymbol\eta$ for the full archimedean parameter. In these vectors the slope $v_j=m+1/3-j$ is repeated by its block size, and $\boldsymbol\eta$ equals $(it_\phi,-it_\phi)$ on each Maass block and $0$ on each singleton. For trace-zero $H$, set $y_j=e^{H_j-H_{j+1}}$, $X_j=(\pi y_j)^2$, and $g(x)=\pi^{-x/2}\Gamma(x/2)$. The type-$A$ Hashizume expansion of the completed spherical Whittaker function is, up to a fixed nonzero measure factor,
+\begin{equation}\label{eq:compact-probe-hashizume}
+ e^{-\rho_{B_n}(H)} W_{\boldsymbol\alpha}(e^H)
+ =\sum_{w\in S_n}
+ \left(\prod_{i<j}g((w\boldsymbol\alpha)_j-(w\boldsymbol\alpha)_i)\right)
+ e^{\langle w\boldsymbol\alpha,H\rangle}
+ \sum_{k\in\mathbb Z_{\geq0}^{n-1}} c_k(w\boldsymbol\alpha)X^k .
+\end{equation}
+For the normalization, the Jacquet integral with inducing power $\boldsymbol\alpha$ has leading opposite-chamber coefficient given by the Gindikin--Karpelevich product
+$\prod_{i<j}\Gamma_{\mathbb R}(\alpha_i-\alpha_j)/\Gamma_{\mathbb R}(1+\alpha_i-\alpha_j)$, with $\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)$. The completion in~\cite[Definition~2.5]{GSWFirst} leaves the opposite-chamber coefficient
+\[
+ \prod_{i<j}\Gamma_{\mathbb R}(\alpha_i-\alpha_j).
+\] The Weyl coefficients are its permutations, as in~\cite[Proposition~4.2]{BaudoinOConnell}. The series in~\eqref{eq:compact-probe-hashizume} has $c_0=1$ and satisfies~\cite[Section~8]{OConnellWhittaker}
+\begin{align*}
+ Q(k;\boldsymbol a)c_k(\boldsymbol a)&=\sum_{j=1}^{n-1}c_{k-e_j}(\boldsymbol a),\\
+ Q(k;\boldsymbol a)&=\sum_{j=1}^{n-1}k_j^2-\sum_{j=1}^{n-2}k_jk_{j+1}
+              +\frac12\sum_{j=1}^{n-1}(a_j-a_{j+1})k_j .
+\end{align*}
+Coefficients with any negative entry are zero. The series variables follow by taking the Toda coordinates $x_i=-2H_i+(2i-n-1)\log\pi$ and spectral parameter $-\boldsymbol\alpha/2$ in that expansion.
+
+Write $|k|=\sum_j k_j$. Uniformly in $w,\beta$ and all sufficiently large $R$, one has $|Q(k;w\boldsymbol\alpha)|\gg |k|^2$ for $k\ne0$. For large $|k|$ use positive definiteness of the quadratic part and the bounded real parts of $w\boldsymbol\alpha$. There are only finitely many remaining $k$. For these, if the coefficient of $z$ in $Q$ is nonzero then the imaginary part grows with $R$. If it is zero, the real part is exactly the positive quadratic part. In particular there are no recurrent series denominators vanishing in this range, and the gamma arguments in~\eqref{eq:compact-probe-hashizume} are also away from poles. Induction gives
+\[
+ |c_k(w\boldsymbol\alpha)|\le B^{|k|}/(|k|!)^2
+\]
+with some fixed $B$. This gives uniform convergence on compact $X$-sets and a bound $O(e^{CL})$ when all $y_j\ll L$ with $L\ge1$. For the latter, group terms by total degree and use
+\[
+ \sum_{s\ge0}\frac{u^{2s}}{(s!)^2}\le e^{2u}
+ \qquad \text{for $u$ a fixed multiple of $L$.}
+\]
+
+\emph{Archimedean cancellation and the leading term.}
+Set $S=\sum_{i<j}|(\boldsymbol v)_i-(\boldsymbol v)_j|$. Precisely $q_m$ pairs have distinct slopes, because each of the $m$ Maass blocks contributes one pair with equal slopes. The scalar first Fourier coefficient $A_n(z)$ is, up to a fixed factor, the reciprocal of a product of completed cross-block $L$-functions~\cite{GSWFirst}. Its archimedean denominator is $\prod\Gamma_{\mathbb R}(1+\alpha_i-\alpha_j)$ over pairs in distinct original blocks with $i<j$. On $\beta\geq\beta_0$, the finite Euler products and their reciprocals are uniformly bounded in their half-plane of absolute convergence. Stirling gives
+\[
+ |A_n(z)|\asymp e^{\pi RS/4}R^{-\beta S/2}.
+\]
+For the $w$ term of~\eqref{eq:compact-probe-hashizume}, write $S_w=\sum_{i<j}((w\boldsymbol v)_j-(w\boldsymbol v)_i)$. Its gamma product has magnitude $\asymp e^{-\pi RS/4}R^{\beta S_w/2-q_m/2}$. The factors with equal slopes are fixed and finite since $t_\phi\ne0$. The upper bound $S_w\le S$ is attained exactly when $w\boldsymbol v$ is weakly increasing, and every other $S_w$ is at most $S-2$ because distinct slopes differ by integers. Thus the scalar exponential cancels, and on a compact torus each nondominant term loses an additional factor at least $R^{-\beta_0}$.
+
+For the dominant terms let $\widetilde{\boldsymbol v}$ be the unique increasing rearrangement of the slopes and $J=\{j:\widetilde v_j=\widetilde v_{j+1}\}$. The cross-block gamma product is the same in all these terms, since the only remaining permutations exchange the two shifts within a Maass block. Denote it by $G(z)$. We have $|A_n(z)G(z)|\asymp R^{-q_m/2}$. For a dominant $w$, if $k$ has an entry outside $J$, the coefficient of $z$ in the recurrence denominator is at most $-1/2$. Thus $|Q|\gg R$ for $|k|\le cR$ with $c>0$ sufficiently small, since the fixed imaginary shifts contribute $O(|k|)$. For $|k|>cR$ the quadratic real-part bound implies $|Q|\gg R$ as well. Applying this bound to the last step of the recurrence shows that the sum over $k$ with an entry outside $J$ is $O(R^{-1})$ on every compact torus set. For $k$ supported on $J$, the coefficients are independent of $z$ and factor into the rank-one series, since the indices in $J$ are nonconsecutive. We obtain
+\begin{equation}\label{eq:compact-probe-leading}
+ \frac{e^{-\rho_{B_n}(H)}W_{\boldsymbol\alpha}(e^H)}
+      {G(z)e^{z\langle\widetilde{\boldsymbol v},H\rangle}}
+ =c'_n\prod_{j\in J}2K_{it_\phi}(2\pi y_j)+O(R^{-\min(1,\beta_0)}).
+\end{equation}
+For an equal-slope pair, the two remaining permutations give the two terms
+\[
+ (\pi y)^{\pm it_\phi}\Gamma(\mp it_\phi)\,{}_0F_1(1\pm it_\phi;(\pi y)^2),
+\]
+whose sum is the displayed Bessel function. The nonzero fixed factor $c'_n$ allows for the measure convention in~\eqref{eq:compact-probe-hashizume}. The error is uniform in $\beta$. The real-analytic Bessel product is nonzero on a subset of positive measure in any nonempty open $U$, and the modulus of the removed plane wave is bounded above and below on $U$. This proves matching upper and lower bounds of order $R^{-q_m/2}$ for the $\mathbf 1$ term in~\eqref{eq:compact-probe-exact-norm}.
+
+\emph{Other Fourier indices.}
+Let $D_M$ be the positive determinant-one diagonal with consecutive ratios $M_j$. The general coefficient is $A_n(z)\lambda_z(M)e^{-\rho_{B_n}(\log D_M)}W_{\boldsymbol\alpha}(D_Me^H)$ by the generic Fourier expansion~\cite{GSWFirst}. In the weighted Fourier norm in~\eqref{eq:compact-probe-exact-norm}, its Whittaker factor is therefore the same reduced function as in~\eqref{eq:compact-probe-hashizume}, evaluated at $H+\log D_M$. For $M\in\mathcal M_L$ the coordinates satisfy $y_j\ll_U L$ and $\|H+\log D_M\|\ll_U \log(2+L)$. The plane waves in~\eqref{eq:compact-probe-hashizume} have modulus bounded by a power of $1+L$. So do the $\lambda_z(M)$: the unramified Whittaker formula~\cite{CasselmanShalika} expresses each local factor as a Schur polynomial in the twisted Satake parameters (or in their inverses in the dual convention). Their moduli are bounded by a fixed power of $p$ on the strip. The polynomial has degree at most $n\sum_j v_p(M_j)$ and its coefficient sum is its dimension, which is polynomial in $1+\sum_j v_p(M_j)$ for fixed $n$ by the Weyl dimension formula. Multiplying the resulting $p^{O(\sum_j v_p(M_j))}$ bounds gives $(1+L)^{O(1)}$. Now apply the series bound $O(e^{CL})$, the gamma bounds and~\eqref{eq:compact-probe-exact-norm}. The number of Fourier indices is at most $L^{n-1}$ and $o_M\leq|\mathcal D|$. This proves both assertions.
+\end{proof}
+
+\begin{corollary}[Uniform comparison for separated zero packets]\label{cor:compact-generic-probe-packets}
+Fix $\delta>0$, and let $\mathcal Z$ be a nonempty set of the specified zeros with ordinates in $[R,2R]$ separated by at least $\delta$. Keep $U$ and $\mathcal M$ fixed as in Theorem~\ref{thm:compact-generic-probes}. The operator from probes with the full $L^2$ norm to $\ell^2(\mathcal Z)$,
+\[
+ F\longmapsto \big(\langle F,\widehat E_z^{(3m)}\rangle\big)_{z\in\mathcal Z},
+\]
+has norm $\asymp_\delta R^{-q_m/2}$, with constants independent of the packet size. Its optimal squared response therefore loses a factor of order $R^{-11}$ from $\mathrm{GL}_3$ to $\mathrm{GL}_6$ on the same zero packet.
+\end{corollary}
+\begin{proof}
+In the direct sum of profile spaces from~\eqref{eq:compact-probe-exact-norm}, each row of the operator is a sum of Weyl terms. Fix an index $M$ and a Weyl term $w$. Extend its weighted coefficient to a common compact torus set by multiplying the coefficient by a fixed smooth cutoff equal to one on $\overline U$. Write the resulting coefficient as $e^{i\gamma\langle w\boldsymbol v,H\rangle}b_{z,M,w}(H)$. For every fixed derivative order, the amplitude and its derivatives are $O(R^{-q_m/2})$ uniformly on the larger chart. Indeed the gamma, finite Hecke and wave norm factors are independent of $H$. The bounds on the differentiated power series follow from the factorial bound on $c_k$, since differentiation in $H$ inserts only polynomials in $k$. The translation $\log D_M$ does not vary with $z$.
+
+Integration by parts in the fixed nonzero direction $w\boldsymbol v$ bounds the Gram entry of two such extended coefficients by $O_N(R^{-q_m}(1+|\gamma-\gamma'|)^{-N})$ for each $N$. On a separated packet the sum of the latter decay factor over each row is bounded independently of $|\mathcal Z|$ when $N>1$. The Schur test bounds the norm of the analysis operator for this fixed $M,w$ by $O_\delta(R^{-q_m/2})$. For probes on $U$ we extend the profiles by zero to use the same bound. Summing over the finitely many $M,w$ gives the assertion from above. Any single zero in the packet gives the lower bound by Theorem~\ref{thm:compact-generic-probes}.
+\end{proof}
+
+In this chart the improved Gram conditioning at larger rank comes with a smaller generic Fourier response per unit probe norm. For this family, obtaining an improvement requires tests beyond the fixed torus and sublogarithmic index regime. A comparison at $M_j y_j\asymp R$ in the directions between distinct slope blocks would test a different regime. It would require uniform Whittaker estimates with the torus variables and spectral parameter growing together. The transition analysis of Brumley and Templier~\cite{BrumleyTemplier} provides a starting point for such a calculation. Here the spectral ray has repeated slopes and the real spectral parts have fixed nonzero differences between those blocks.

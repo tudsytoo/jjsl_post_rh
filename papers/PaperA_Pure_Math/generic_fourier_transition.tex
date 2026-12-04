@@ -1,0 +1,1095 @@
+\subsection{Spectral-scale Fourier indices and the real Toda fibers}\label{sec:generic-fourier-transition}
+
+Keep the inducing data of Theorem~\ref{thm:compact-generic-probes}. Put $R=\Im z>0$ and $h=R^{-1}$. For a generic index $M$ on the fixed chamber chart, define the scaled off-diagonal variables
+\[
+ b_j(H,M)=2\pi h\,M_j e^{H_j-H_{j+1}} .
+\]
+Let $J(p,b)$ be the real symmetric tridiagonal matrix with diagonal $p=(p_1,\ldots,p_n)$, $\sum_j p_j=0$, and off-diagonal entries $b=(b_1,\ldots,b_{n-1})$. We call $b$ admissible for the leading spectral parameter if there is a real $p$ for which $J(p,b)$ has spectrum $\boldsymbol v$, with multiplicities. Here $\boldsymbol v$ is the vector of repeated slopes from Section~\ref{sec:compact-generic-probes}. The definition allows some entries of $b$ to be zero.
+
+\begin{theorem}[Rapid decay outside the real Toda fibers]\label{thm:generic-fourier-shadow}
+Fix $C>0$ and assume $1\le M_j\le CR$ for all $j$. Let $\mathcal M_R$ be any collection of such indices. Each of the following conditions implies that the optimal normalized probe response on $U$, with indices in $\mathcal M_R$, is $O_N(R^{-N})$ for every $N$.
+\begin{itemize}
+\item For all $M\in\mathcal M_R$ and $H\in\overline U$, the vectors $b(H,M)$ lie in a fixed compact set disjoint from the admissible set.
+\item For all $M\in\mathcal M_R$, one has $\prod_{j=1}^{n-1}(M_j/R)\ge c R^{-\sigma}$ with $c>0$ fixed and $0\le\sigma<1/16$.
+\end{itemize}
+The same estimates apply to the norm of the full probe operator into $\ell^2$ of a set of distinct zeros with ordinates in $[R,2R]$, if the respective conditions hold for each zero with its own ordinate and with uniform constants. In particular, the band with every Fourier coordinate comparable to $R$ has rapid decay in both $\mathrm{GL}_3$ and $\mathrm{GL}_6$.
+\end{theorem}
+
+\begin{proof}
+Write $f_{z,M}(H)$ for the coefficient of the normalized wave on the chart, multiplied by $e^{-\rho_{B_n}(H)}$ as in~\eqref{eq:compact-probe-exact-norm}. Choose the fixed truncation above a slightly larger compact chart. Increasing a fixed cutoff changes the normalized coefficient by a bounded factor by the diagonal Gram formula. On that chart its normalized wave agrees with $E_z^{(n)}/\|\Lambda^{T_n}E_z^{(n)}\|_2$. Parseval on the compact unipotent quotient, or the exact probe norm identity using a single index, bounds the $L^2$ norm of $f_{z,M}$ by a fixed constant there.
+
+Use the invariant differential operators with principal symbols $\operatorname{tr}(\Xi^k)$, $2\le k\le n$, in the convention $D=-i\partial$, with cotangent vectors on $G_n/K_n$ represented by real trace-zero symmetric matrices via the trace pairing. Their joint eigenvalues on the spherical Eisenstein wave have leading polynomials $\operatorname{tr}((\boldsymbol\alpha/i)^k)$ in the infinitesimal parameter, where the power sum of a vector denotes the trace of the corresponding diagonal matrix. Thus the eigenvalues multiplied by $h^k$ are $\sum_i v_i^k+O(h)$ uniformly in the fixed strip.
+
+After taking the $M$th Fourier coefficient, conjugating by the Haar weight and subtracting the eigenvalue, we obtain a homogeneous equation $P_k f_{z,M}=0$ on the chart. Its leading semiclassical symbol is
+\begin{equation}\label{eq:generic-toda-symbol}
+ p_k(H,p)=\operatorname{tr}(J(p,b(H,M))^k)-\sum_i v_i^k.
+\end{equation}
+Indeed at $a=e^H$ the tangent in the $u_{ij}$ direction, pulled back to the identity, has symmetric projection $e^{H_j-H_i}(E_{ij}+E_{ji})/2$. Pairing with $\Xi$ assigns covector coordinate $e^{H_j-H_i}\Xi_{ij}$. The semiclassical Fourier character prescribes $2\pi h M_i$ for simple directions and zero for all others. The torus coordinate prescribes the diagonal $p$. This gives the tridiagonal symbol directly and explains the factor $2\pi$. All lower terms after scaling by $h^k$ are $h$ times symbols bounded in order $k$ with all derivatives on the compact chart. This uses $hM_j$ in a fixed bounded set. The same real fiber also describes the critical points of the Jacquet phase by the Toda correspondence~\cite[Theorem~6.2]{BrumleyTemplier}.
+
+Set $s=\sum_{k=2}^n\langle p\rangle^{-2k}|p_k(H,p)|^2$. For large $|p|$ it is bounded below uniformly by the second equation. For bounded $p$ it vanishes exactly at the joint real fiber, by Newton's identities and the trace-zero condition. The first hypothesis therefore bounds $s$ below by a positive constant. The bound extends to a fixed open neighborhood of $\overline U$ by compactness in the joint variables.
+
+For the shrinking neighborhoods in the second hypothesis, put $B=\prod_j b_j$. For bounded $p,b$ and $b_j>0$, the eigenvalues $t_i$ of $J$ are simple by the tridiagonal recursion from the first entry of an eigenvector. Write $\chi_J(X)=\det(X-J)$. The corner cofactor of $t_i-J$ has absolute value $B$. The adjugate formula at the simple eigenvalue, with $u_i$ a unit eigenvector, gives
+\[
+ B=|\chi'_J(t_i)|\,|u_i(1)u_i(n)|\le \tfrac12|\chi'_J(t_i)| .
+\]
+All gaps are bounded above on the compact matrix set. Factoring $\chi'_J(t_i)$ now bounds every distinct eigenvalue gap from below by a fixed multiple of $B$.
+
+Conversely, let $E=\max_{2\le k\le n}|p_k(H,p)|$. For bounded $p,b$, the coefficient differences between $\chi_J$ and $\prod_i(X-v_i)$ are $O(E)$ by Newton's identities. Fix one of the double roots of the latter polynomial. On a complex circle of radius $D\sqrt E$ about it, the remaining factors are bounded below for $E$ small. For fixed $D$ sufficiently large, Rouch\'e's theorem places two roots of $\chi_J$ within the circle. This gives a gap $O(\sqrt E)$. The same inequality with a larger constant suffices when $E$ is bounded below. Consequently $E\gg B^2$ and $s\gg B^4$ for bounded $p$. Since each $y_j=e^{H_j-H_{j+1}}$ is bounded above and below on a fixed enlarged chart, the product hypothesis gives $s\gg h^\kappa$ with $\kappa=4\sigma<1/4$.
+
+For completeness, normalize the equations to order zero with an operator of symbol $\langle p\rangle^{-k}$ on the left of each $P_k$, and sum the squares $B_k^*B_k$ of the resulting operators. The full symbol is $a=s+O(h)$ in order zero. The compactly localized inverse symbol is $h^{-\kappa}S_\kappa^0$, since $|a|\gg h^\kappa$ and its derivatives are bounded in order zero. Here each derivative in $S_\kappa^0$ costs at most $h^{-\kappa}$ in the semiclassical calculus. Symbol composition gives an initial local left inverse with error $h^{1-3\kappa}S_\kappa^0$. Iterating the composition gives an error of any prescribed power of $h$~\cite[Chapter~4]{ZworskiSemiclassical}. The fixed-gap case uses $\kappa=0$. The equations hold on the larger chart, so cutoff commutators have separated support from the interior localization and contribute $O(h^\infty)$. Equivalently one can apply the parametrix to the compactly cut off coefficient and use off-diagonal kernel decay. The local $L^2$ bound then gives $\|f_{z,M}\|_{L^2(U)}=O(h^N)$ for every $N$ with uniform constants.
+
+There are $O(R^{n-1})$ Fourier indices under consideration. Summing the squared coefficient bounds in~\eqref{eq:compact-probe-exact-norm} preserves rapid decay. The number of distinct zeros of the fixed standard $L$-function up to ordinate $2R$ is $O_\phi(R\log(2R))$ by the usual zero count, so a further sum of squared row norms still gives rapid decay for the operator into a zero packet.
+\end{proof}
+
+\begin{corollary}[An outer one-coordinate band]\label{cor:generic-fourier-outer-band}
+For $\mathrm{GL}_3$, any fixed band with $b_1\ge 1/2+\varepsilon$ and all $M_j\ll R$ has rapid decay in the sense of Theorem~\ref{thm:generic-fourier-shadow}. For $\mathrm{GL}_6$, fix a compact subinterval of $1/2<b_1<3/2$ and keep all other $M_j$ bounded. At every $H$ in that band there are real Jacquet phase critical points for all large $R$, with the actual imaginary spectral parameter, including the fixed Maass shifts. The projection of the corresponding isospectral fiber to the off-diagonal variables is regular there at the points constructed below. These assertions give an accessible real band in rank six in which the normalized rank-three response is rapidly decreasing.
+\end{corollary}
+
+\begin{proof}
+Every $2$ by $2$ principal submatrix for an edge $b_j$ has eigenvalue spread at least $2b_j$. Interlacing then gives $2b_j\le\max_i v_i-\min_i v_i$ on the limiting isospectral set. The spread in rank three is one, giving the claimed forbidden band. In rank six the slopes are
+\[
+ (4/3,4/3,1/3,-2/3,-2/3,-5/3).
+\]
+At $h=0$ with only one active edge, put $-5/3$ and $4/3$ into the corresponding $2$ by $2$ block. Such a real symmetric block with off-diagonal $b$ exists exactly for $b\le3/2$, since the two diagonal entries can be chosen with the given trace and with difference $\sqrt{9-4b^2}$. Put the remaining slopes on the singleton sites.
+
+Here is a choice that persists after reinstating the other edges. Put $(-2/3,4/3,-2/3,1/3)$ on sites $3,4,5,6$, respectively. Restore the other off-diagonals as $h c_j$, with $c_j$ in a compact set, and add $h x_i$ to the original diagonal entries. Neither repeated eigenspace has a first-order off-diagonal coupling. For the double $-2/3$ the sites $3$ and $5$ are separated, and for $4/3$ the singleton at site $4$ is separated from the first block. On the first block the linear map taking the two variations to the two first-order eigenvalue shifts has rows equal to the squared coordinates of its two normalized eigenvectors. Its determinant has absolute value $\sqrt{9-4b^2}/3$. The four singleton shifts have diagonal derivative one in their own variables. Assign shifts $\pm t_\phi$ in each repeated pair and shifts zero at the two singleton spectral values.
+
+To justify the diagonal tuning for $h>0$, take the spectral projections of the matrix onto the four clusters of the limiting spectrum. In a smoothly varying orthonormal basis of each cluster, subtract its limiting scalar eigenvalue and divide by $h$. This gives a smooth matrix down to $h=0$, with limiting matrix the first-order compression just computed. Its limiting eigenvalues in each double cluster are distinct at the assigned shifts. The implicit function theorem on the six rescaled eigenvalues gives the desired corrections for small $h$, uniformly for the compact choices of $b,c_j$. The sum of the prescribed eigenvalues is zero, so the solved diagonal has trace zero. The same invertible derivative gives regularity of the projection to $b$ at the resulting fiber point. For $h>0$ the actual imaginary spectral parameter is regular and all Fourier coordinates are positive. The critical-point correspondence of~\cite[Theorem~6.2]{BrumleyTemplier} then realizes these matrices as real critical points of the phase. The bounded real parts of the inducing parameter enter the amplitude and do not change that real phase.
+\end{proof}
+
+For a prime index $M=(p,1,\ldots,1)$ on the first simple root, the finite factor is also controlled on a right-hand strip. The dilation is $\operatorname{diag}(p,1,\ldots,1)$, so the finite Whittaker coefficient uses the standard Satake trace in the convention $p^{-s_j}$. The eigenvalue is
+\[
+ p^{-s_{2m}}(1+\lambda_\phi(p)p^{-z})
+ \sum_{\ell=0}^{m-1}p^{-2\ell z}.
+\]
+If $\beta\ge\beta_0>7/64$, the bound $|\lambda_\phi(p)|\le 2p^{7/64}$ makes both parenthetical factors $1+o(1)$ uniformly as $p\to\infty$. Its magnitude has order $p^{2\beta/3}$ in rank three and $p^{5\beta/3}$ in rank six. This is the finite Hecke factor in the reduced Fourier coefficient, after the Haar weight cancels the Fourier-index factor as in Section~\ref{sec:compact-generic-probes}.
+
+The real rank-six critical points alone give no lower bound for its normalized response. A lower bound on this outer band requires a uniform archimedean estimate as the remaining scaled edges tend to zero and the two pairs of imaginary spectral parameters approach double roots in the scaled coordinates. Pointwise stationary phase for a fixed regular direction leaves this limit open. The outer band isolates this problem from the rank-three contribution and from zeros of the prime Hecke factor on the stated right-hand strip.
+
+
+\subsection{Complete real critical-point count in the outer band}
+
+The two repeated slopes in rank six give an explicit test for the existence
+and regularity of each real critical branch. This permits the choice of a
+patch where every branch can be listed before the oscillatory integral is
+estimated.
+
+\begin{theorem}[Rank-six real fibers in the one-coordinate regime]
+\label{thm:rank-six-outer-fiber-count}
+Set \(A=4/3\), \(B=1/3\), \(C=-2/3\), \(D=-5/3\), and
+\(t=|t_\phi|>0\). Take \(b_1=b\) in a compact subinterval of
+\((1,3/2)\), and write \(b_j=hc_j\), \(2\le j\le5\), with the \(c_j\)
+in a fixed compact positive set. Prescribe the actual spectrum
+\[
+ (A+ht,A-ht,B,C+ht,C-ht,D).
+\]
+The possible limiting diagonals have a first \(2\) by \(2\) block with
+eigenvalues \(A,D\), in either of its two diagonal orientations, and
+singleton sites \(3,\ldots,6\) assigned a permutation of \(A,B,C,C\).
+For each resulting configuration define \(g_A,g_C\) as follows:
+\[
+ g_A =
+ \begin{cases}
+ c_2\,|\langle e_2,u_A\rangle| &\text{if site 3 is assigned }A,\\
+ 0 &\text{otherwise},
+ \end{cases}
+ \qquad
+ g_C =
+ \begin{cases}
+ c_j &\text{if the two } C\text{ sites are }j,j+1,\\
+ 0 &\text{otherwise}.
+ \end{cases}
+\]
+Here \(u_A\) is a unit eigenvector of the limiting first block for \(A\).
+Away from \(g_A=t\) and \(g_C=t\), a configuration contributes four
+real points if \(g_A,g_C<t\), and zero points otherwise. These are all
+the real points for sufficiently small \(h>0\), uniformly on compact
+parameter sets satisfying the strict inequalities uniformly. The
+determinant of the derivative of the ordered eigenvalues with respect
+to the diagonal entries, in absolute value, tends at each surviving
+point to
+\[
+ \frac{\sqrt{9-4b^2}}{3}
+ \sqrt{1-g_A^2/t^2}\sqrt{1-g_C^2/t^2}.
+ \tag{*}\label{eq:rank-six-outer-fiber-jacobian}
+\]
+\end{theorem}
+
+\begin{proof}
+The diagonal entries are bounded by the extreme eigenvalues, so any
+sequence with \(h\to0\) has a convergent subsequence. In its limiting
+first block, the eigenvalue gap is at least \(2b>2\), leaving only the
+pair \(A,D\). Its two diagonal choices have difference
+\(\pm\sqrt{9-4b^2}\). The other four diagonal entries must be a
+permutation of the remaining slopes.
+
+Near a limiting configuration, use the eigenvalues of the uncoupled
+first block and the four singleton diagonal entries as coordinates.
+The first-block coordinate transformation has absolute determinant
+\(\sqrt{9-4b^2}/3\) at the limit, by differentiation of its trace
+and eigenvalue gap. Turning on all the other edges is a perturbation
+of operator norm \(O(h)\). Weyl's eigenvalue inequality and the
+separation between distinct slopes imply that every one of the six
+coordinates is within \(O(h)\) of its assigned slope. This holds
+uniformly away from the endpoints of the band.
+
+Write the six coordinates as their limiting slopes plus \(h\) times a
+real vector \(x\). Use smooth orthonormal frames in the four spectral
+subspaces of the perturbed matrix clustered at \(A,B,C,D\). On each
+cluster subtract its limiting scalar matrix and divide by \(h\).
+The resulting matrices are smooth down to \(h=0\). Their limits are
+the two scalar coordinates for \(B,D\) and the two matrices
+\[
+ \begin{pmatrix}x_i&g\\g&x_j\end{pmatrix}
+ \qquad(g=g_A\text{ or }g_C),
+\]
+after changing a basis sign if necessary. Indeed only a direct
+perturbation edge within the limiting eigenspace contributes to this
+compression. The scalar entries must be zero. In the two-dimensional
+clusters the equations are \(x_i+x_j=0\) and
+\(x_i^2+g^2=t^2\). Each cluster therefore admits two choices if
+\(g<t\). The absolute determinant of the derivative of its two
+eigenvalues with respect to \(x_i,x_j\) is
+\(\lvert x_i-x_j\rvert/(2t)=\sqrt{1-g^2/t^2}\), obtained by
+differentiating the trace and eigenvalue gap. Thus every limiting
+solution lifts uniquely by the implicit function theorem. Conversely,
+any sequence of further solutions has a convergent subsequence of
+its bounded rescaled coordinates, and the limit must be one of the
+solutions already lifted. Compactness gives the uniform versions.
+The factors \(h\) in the diagonal coordinates and eigenvalue shifts
+cancel in the derivative. Multiplication by the first-block
+determinant proves \eqref{eq:rank-six-outer-fiber-jacobian}. Restricting
+to trace zero gives the same absolute determinant with induced
+Euclidean volumes, since the full map preserves trace.
+\end{proof}
+
+\begin{corollary}[A patch with forty nondegenerate points]
+There exists a fixed relatively compact chamber patch, with
+\(M_2=\cdots=M_5=1\) and \(M_1\) prime chosen for each sufficiently
+large \(R\), on which the rank-six real fiber has precisely forty
+points. The eigenvalue Jacobians are uniformly bounded away from zero.
+There are ten distinct limiting diagonal configurations. Within
+each configuration the four points have mutual distances of order
+\(R^{-1}\) in the scaled diagonal coordinates.
+\end{corollary}
+
+\begin{proof}
+Choose the four chamber gaps after the first gap sufficiently large
+that each \(c_j=2\pi e^{H_j-H_{j+1}}>t\) and
+\(c_2|\langle e_2,u_A\rangle|>t\) for both orientations. The two possible
+absolute components of \(u_A\) have positive minima on a compact
+interior band. Make the patch sufficiently small to preserve those
+strict inequalities. Independently choose \(M_1\) proportional to \(R\)
+so that \(b_1\) at the center tends to a number in that band.
+The prime number theorem permits a prime with that ratio, and a fixed
+small variation of the first gap keeps the entire patch interior.
+There are five possible ordered lists of singletons, since site 3
+cannot carry \(A\) and the two \(C\)'s cannot be adjacent:
+\[
+ (C,B,C,A),\quad (C,B,A,C),\quad (C,A,C,B),\quad
+ (C,A,B,C),\quad (B,C,A,C).
+\]
+Each has two first-block orientations and four sign choices. Both
+couplings vanish in every surviving case. The limiting solutions in
+the \(x\) variables are distinct with uniform separation, and their
+lifts are uniformly bounded. Returning to the scaled diagonal
+coordinates gives the stated distances.
+\end{proof}
+
+On this patch the rank-three response still satisfies the rapid
+decay estimate. The forty rank-six points are nondegenerate for each
+fixed sufficiently large \(R\): the projection of the regular Toda
+fiber to the torus coordinates is locally invertible, so the Jacquet
+critical points are nondegenerate by the phase parametrization of
+Brumley--Templier. The eigenvalue Jacobian above controls the
+projection in Toda coordinates. It does not estimate the Jacquet
+Hessian and amplitude in a uniform integration chart. In particular,
+within a group of four points the difference of the torus phase
+gradients is \(O(R^{-1})\) in the scaled phase, so integration over a
+fixed patch does not separate those four terms by rapid oscillation.
+A lower bound for the normalized rank-six response requires
+computing their combined amplitude on the unscaled Maass splitting
+scale and controlling the remaining integral.
+
+
+\subsection{Critical values and stationary-phase density in Jacquet coordinates}
+
+The real-fiber Jacobian can be converted into a Jacquet Hessian
+determinant, including the factors that tend to zero as the critical
+points escape in the unipotent coordinates. The resulting formula is
+exact at every regular point. We use the Iwasawa convention and real
+phase of \cite[Sections 3 and 6]{BrumleyTemplier}, after conjugating
+the torus argument into the Fourier character.
+
+\begin{proposition}[Jacquet critical data]
+\label{prop:rank-six-jacquet-critical-data}
+Let \(w_0\) represent the reversing permutation, \(u\) be upper
+unitriangular, and write \(w_0u=n_0 a k\), with \(a\) positive diagonal
+and \(k\) orthogonal. For a real trace-zero diagonal vector \(v\) with
+distinct entries, use the phase
+\[
+ F(u)=\langle v,\log a\rangle-\sum_{j=1}^{n-1} b_j u_{j,j+1},
+ \qquad b_j>0.
+\]
+At a critical point \(J=k^{\mathsf T}\operatorname{diag}(v)k\) is the
+Jacobi matrix with off-diagonal \(b_j\). Let \(p_j\) be its diagonal
+and let \(I_j\) be the list of the last \(j\) entries of \(v\) in its
+inducing order. Put
+\(m_j=\left|\det k_{\{n-j+1,\ldots,n\},\{1,\ldots,j\}}\right|\)
+and \(m_0=m_n=1\). Then
+\[
+ \begin{split}
+ m_j &=
+ \frac{\displaystyle\prod_{\lambda\in I_j}|q_\lambda(1)|
+       \prod_{\lambda<\mu,\ \lambda,\mu\in I_j}|\lambda-\mu|}
+      {\displaystyle\prod_{\ell=1}^{j-1} b_\ell^{\,j-\ell}},\\
+ a_{n-j+1}&=m_{j-1}/m_j,\\
+ b_j u_{j,j+1} &= \sum_{\lambda\in I_j}\lambda-\sum_{i=1}^j p_i
+ \qquad (1\le j<n),
+ \end{split}
+\]
+where \(q_\lambda\) is a unit eigenvector of \(J\) for \(\lambda\), and
+\(q_\lambda(1)\) is its first coordinate. In the infinitesimal upper
+matrix coordinates \(u\exp X\) at the critical point, the Hessian satisfies
+\[
+ |\det F''(u)|=
+ \left(\prod_{i<j}|v_i-v_j|\right)
+ \left|\det \frac{\partial(v_1,\ldots,v_n)}
+                        {\partial(p_1,\ldots,p_n)}\right|
+ \prod_{j=1}^{n-1}m_j^2 .
+ \tag{**}\label{eq:jacquet-exact-hessian}
+\]
+The eigenvalue derivative keeps the off-diagonal entries fixed and
+uses the local eigenvalue labeling of \(v\).
+\end{proposition}
+
+\begin{proof}
+For \(X\) strictly upper triangular, the right derivative of
+\(\log a\) is the diagonal part of \(kXk^{-1}\). Thus the first
+variation of its pairing with \(v\) is \(\operatorname{tr}(JX)\);
+infinitesimal stationarity fixes precisely the off-diagonal entries
+of \(J\). The bottom \(j\) rows of \(w_0u\), restricted to the first
+\(j\) columns, have determinant of modulus one. On those rows the
+left factor \(n_0a\) acts by its bottom \(j\) by \(j\) block. Therefore
+\(m_j=(\prod_{i=n-j+1}^n a_i)^{-1}\). Replacing column \(j\) of the same
+minor by column \(j+1\) gives the signed ratio \(u_{j,j+1}\).
+
+The Jacobi eigenvector recursion gives
+\(q_\lambda(i)=q_\lambda(1)P_{i-1}(\lambda)/(b_1\cdots b_{i-1})\),
+with \(P_i\) the monic characteristic polynomial of the leading
+\(i\) by \(i\) minor. Hence the first minor is a Vandermonde.
+For the replaced column use \(P_j(x)=x^j-(\sum_{i\le j}p_i)x^{j-1}
++\cdots\). Reducing this polynomial modulo
+\(\prod_{\lambda\in I_j}(x-\lambda)\) gives the coefficient
+\(\sum_{\lambda\in I_j}\lambda-\sum_{i\le j}p_i\) of \(x^{j-1}\).
+The extra denominator is \(b_j\). This gives the displayed ratio.
+
+For the Hessian, differentiate the first variation in the
+right-invariant frame at the critical point. The character derivative
+is constant in this frame. The Hessian matrix is therefore the
+derivative of the map from \(u\) to the strictly upper entries of \(J\).
+The derivative from \(X\) to the skew part of the Iwasawa Lie algebra
+decomposition of \(\operatorname{Ad}(k)X\) has absolute determinant
+\(\exp(2\rho_{B_n}(\log a))\) in skew-entry coordinates.
+Indeed \(\operatorname{Ad}(k)=
+\operatorname{Ad}((n_0a)^{-1})\operatorname{Ad}(w_0)\operatorname{Ad}(u)\).
+The last factor acts unipotently on upper triangular nilpotents;
+\(w_0\) exchanges upper and lower; the projected action of
+\((n_0a)^{-1}\) modulo upper triangular matrices has determinant
+\(\prod_{i>j}a_j/a_i\). Lower entries give exactly the skew
+projection in the Iwasawa decomposition.
+
+The orbit map from skew matrices to the tangent space of the
+orthogonal orbit of \(J\) has determinant in absolute value
+\(\prod_{i<j}|v_i-v_j|\), by taking commutators in the eigenbasis.
+Here entry-coordinate units are orthonormal for the trace norms
+divided by two on skew and symmetric matrices. The remaining
+projection of the orbit tangent onto the off-diagonal symmetric
+space has determinant equal in absolute value to the complementary
+projection of the orbit normal space onto diagonal matrices. This is
+the complementary-minor identity for an orthogonal matrix. The
+normal space has basis \(q_{v_i}q_{v_i}^{\mathsf T}\) with the same
+norms as the diagonal coordinate basis. The complementary matrix
+has entries \(|q_{v_i}(j)|^2\), which are the eigenvalue derivatives
+with respect to \(p_j\). Finally
+\(\exp(\rho_{B_n}(\log a))=\prod_{j<n}m_j\).
+These identities give \eqref{eq:jacquet-exact-hessian}.
+\end{proof}
+
+Apply the proposition to the forty-point patch with the actual scaled
+imaginary parameters \(v=v(h)\). Its eigenvalue Vandermonde has order
+\(h^2\): each double slope contributes one gap \(2ht\), and the
+other gaps have nonzero limits. The eigenvalue derivative has a
+uniform nonzero limit in absolute value by
+\eqref{eq:rank-six-outer-fiber-jacobian}. If
+\(r=\Re\boldsymbol\alpha\) denotes the bounded real inducing vector,
+the absolute value of the ordinary stationary-phase coefficient at
+a single critical point for the Jacquet integrand
+\(e^{\langle\rho_{B_6}+r,\log a\rangle}e^{iRF(u)}\,du\) is, up to a fixed
+measure constant,
+\[
+ \left(\frac{2\pi}{R}\right)^{15/2}
+ \frac{\prod_{j=1}^{5}m_j^{\,r_{6-j}-r_{7-j}}}
+ {\sqrt{\prod_{i<j}|v_i-v_j|
+ \left|\det(\partial v/\partial p)\right|}} .
+\]
+In particular the Iwasawa half-density cancels the full product
+of flag-minor factors in the square root of the Hessian. The critical
+phase is also explicit by the first part of the proposition.
+These are coefficients for individual nondegenerate critical points
+at fixed parameters. Using them as an asymptotic with varying
+\(h=R^{-1}\) requires a separate uniform error estimate.
+
+There is a concrete obstruction to using fixed Jacquet cutoffs.
+The last two inducing entries belong to the \(C,D\) clusters,
+respectively. The \(D\)-eigenvector has a first entry bounded away
+from zero, whereas the \(C\)-eigenvector has projection \(O(h)\)
+to the first block, by spectral separation from both of its
+eigenvalues. Thus \(m_1\asymp1\) and \(m_2=O(h)\). The first row of
+\(u\) has norm \(1/m_1\), and the area of its first two rows is
+\(1/m_2\). It follows that the second row has norm \(\gg R\)
+uniformly at all forty points. The relevant stationary regions
+escape every fixed compact subset of the Jacquet integration
+domain. A uniform formula for the full Whittaker coefficient
+must integrate in coordinates adapted to those escaping regions
+and retain the order-one splitting within each group of four.
+
+
+\subsection{Rescaling the escaping points and their critical phases}
+
+Use the forty-point patch of the preceding corollary and write the
+inducing order as \((A+ht,A-ht,B,C+ht,C-ht,D)\); this fixes the signs
+in the phase formulas below. The asymptotics are uniform on compact
+subsets of that patch, with \(b,c_2,\ldots,c_5\) as parameters.
+
+\begin{proposition}[Bounded coordinates for all forty points]
+Put \(d_1=1\), \(d_i=\prod_{\ell<i}b_\ell\), and use upper
+unitriangular coordinates \(V_{ij}=(d_j/d_i)u_{ij}\). Let \(P_k\) be
+the leading-minor polynomials of the critical Jacobi matrix.
+At a critical point, if \(i<j\), then
+\[
+ V_{ij}=[x^{i-1}]\left(P_{j-1}(x)
+       \bmod\prod_{\lambda\in I_i}(x-\lambda)\right).
+ \tag{1}\label{eq:jacquet-bounded-coordinates}
+\]
+In particular every critical point extends smoothly in these
+coordinates to \(h=0\). For an arbitrary upper unitriangular \(V\)
+write
+\[
+ L_i(V)^2=\left(\prod_{k=1}^{i}d_k^2\right)
+ \sum_{\substack{S\subset\{1,\ldots,6\}\\|S|=i}}
+   \det(V_{\{1,\ldots,i\},S})^2\prod_{k\in S}d_k^{-2}.
+ \tag{2}\label{eq:jacquet-scaled-row-area}
+\]
+The full phase and real weight in the conjugated Jacquet coordinates
+take the exact forms
+\[
+ \begin{split}
+ F &= -\sum_{i=1}^5(v_{6-i}-v_{7-i})\log L_i(V)
+                -\sum_{i=1}^5 V_{i,i+1},\\
+ e^{\langle \rho_{B_6}+r,\log a\rangle}\,du
+   &= \left(\prod_{\ell=1}^5 b_\ell^{-\ell(6-\ell)}\right)
+         \prod_{i=1}^5 L_i(V)^{-1-r_{6-i}+r_{7-i}}\,dV .
+ \end{split}
+ \tag{3}\label{eq:jacquet-rescaled-integrand}
+\]
+These formulas apply directly to every compactly cut off Jacquet
+integral, with the cutoff transported by the same coordinate map.
+\end{proposition}
+
+\begin{proof}
+Use the ratio of the flag minors in Proposition
+\ref{prop:rank-six-jacquet-critical-data} with column \(i\) replaced
+by column \(j\). Evaluating the polynomial remainder gives this
+ratio: the basis for the first \(i-1\) columns consists of the
+monic polynomials of degrees \(0,\ldots,i-2\). The last remaining
+coefficient is the coefficient of \(x^{i-1}\), with the ratio of
+column denominators \(d_i/d_j\). Polynomial division by a monic
+polynomial is smooth in its coefficients, including when its roots
+coalesce. The lifted diagonal branches are smooth by the earlier
+implicit function argument. Next \(u=\operatorname{diag}(d)V
+\operatorname{diag}(d)^{-1}\). Cauchy--Binet expresses the area of the
+first \(i\) rows of \(u\) by \eqref{eq:jacquet-scaled-row-area}.
+That area is the reciprocal of \(m_i\) at a critical point, and the
+same Iwasawa bottom-row identity expresses \(\log a\) by these row
+areas for every \(u\). The linear Fourier term uses
+\(b_i u_{i,i+1}=V_{i,i+1}\). Finally the triangular-entry Lebesgue
+measure is Haar measure and its Jacobian is
+\(\prod_{i<j}d_i/d_j=\prod_\ell b_\ell^{-\ell(6-\ell)}\).
+\end{proof}
+
+\begin{proposition}[Flag valuations and two phase scales]
+On each branch write \(m_i=h^{\mu_i}M_i(h)\), with \(M_i(h)\) smooth
+and positive at \(h=0\). The exponents are as follows. The two entries
+in the column for \(\mu_2\) correspond to \(C-ht\) being assigned to
+the earlier or later \(C\)-site, respectively. The two entries in
+the column for \(\mu_5\) correspond to \(A-ht\) being assigned to the
+first block or to its singleton, respectively. The exponents are
+independent of the block orientation.
+\[
+\begin{array}{c|ccccc|c}
+\text{sites }3,4,5,6 &\mu_1&\mu_2&\mu_3&\mu_4&\mu_5&E\\ \hline
+ C,B,C,A &0&1,\ 2&3&3&0,\ 3&6\\
+ C,B,A,C &0&1,\ 3&4&4&1,\ 3&8\\
+ C,A,C,B &0&1,\ 2&3&5&2,\ 3&8\\
+ C,A,B,C &0&1,\ 3&4&5&2,\ 3&9\\
+ B,C,A,C &0&2,\ 3&5&4&1,\ 3&9
+\end{array}
+\]
+Here \(E=\mu_1+\mu_3+\mu_4\). The absolute unnormalized Jacquet
+stationary-phase coefficient is of order \(R^{-13/2-\beta E}\)
+when \(r=\beta(A,A,B,C,C,D)\). In particular the eight points
+with singleton list \((C,B,C,A)\) have the largest individual
+coefficients if \(\beta\) stays bounded away from zero.
+For smooth real functions \(\Phi_0,\Phi_1\) of \(b,c_2,\ldots,c_5\)
+on each branch, the critical phase obeys
+\[
+ RF(u_{\rm crit})=
+ R(E\log h+\Phi_0)
+ +t(-\mu_1+2\mu_2-\mu_3-\mu_4+2\mu_5)\log h+\Phi_1+O(h).
+ \tag{4}\label{eq:jacquet-critical-phase-rescaled}
+\]
+\end{proposition}
+
+\begin{proof}
+For either eigenvalue of the limiting first block, the magnitude of
+the first eigenvector entry tends to a nonzero limit. For an
+eigenvalue \(\lambda\) tending to the slope at singleton site \(s\),
+its unit eigenvector has entry at \(s\) tending to one in absolute
+value. This follows from the diagonal first-order compressions
+on the forty-point patch and the distinct first-order shifts.
+Let \(e(\lambda)\) denote the order in \(h\) of its first entry.
+The eigenvector recursion of Proposition
+\ref{prop:rank-six-jacquet-critical-data} gives
+\[
+ e(\lambda)=s-2-\#\{\text{earlier occurrences of its slope}\},
+\]
+where the first block is counted by its two eigenvalues. In fact
+\(b_1\cdots b_{s-1}\) has order \(s-2\). In \(P_{s-1}(\lambda)\)
+each earlier occurrence gives a zero of order one: the leading
+principal block has the same first-order shifts on the eigenspaces
+it contains, since their first-order compressions are already
+diagonal. The shift at the target site is the other splitting, so
+the difference has nonzero first-order coefficient. All other
+factors have order zero. This proves the formula and the smooth
+nonzero leading coefficients in absolute value. The flag-minor
+identity now gives
+\[
+ \mu_i=\sum_{\lambda\in I_i}e(\lambda)
+  +\#\{\text{equal limiting slope pairs in }I_i\}
+  -\frac{(i-1)(i-2)}2.
+\]
+Substituting the five lists yields the table. The stationary-phase
+coefficient follows from \eqref{eq:jacquet-exact-hessian}, using
+the Vandermonde of order \(h^2\) and the uniformly nonzero diagonal
+Jacobian. Finally insert \(\log m_i=\mu_i\log h+\log M_i(h)\)
+into the critical phase in \eqref{eq:jacquet-rescaled-integrand}.
+The vector of successive differences in reverse order is
+\((1,0,1,1,0)+ht(-1,2,-1,-1,2)\). The critical
+\(V_{i,i+1}\) and \(\log M_i(h)\) are smooth, so Taylor expansion
+of their smooth contribution gives \eqref{eq:jacquet-critical-phase-rescaled}.
+\end{proof}
+
+The valuation and phase expansions concern the critical data.
+Equation \eqref{eq:jacquet-rescaled-integrand} puts the critical points
+in a bounded chart, but its logarithms contain sums of squared minors
+with different powers of \(h\). Bounds for the integral require
+uniform control near the divisors of those minors. In particular the
+relative power gain for the dominant eight individual coefficients
+does not yet estimate the combined contribution of those eight
+points to the Whittaker function.
+
+
+\subsection{Exact integration in the two repeated-root directions}
+
+There is a quotient chart in which both repeated-root Jacquet
+integrations are rank-one Fourier transforms. The other thirteen
+variables can be held fixed throughout this calculation.
+
+For an upper unitriangular matrix \(u\), let \(\mathcal A_i(u)\)
+be the Euclidean volume of its first \(i\) rows, including
+\(\mathcal A_0=\mathcal A_6=1\). Use the phase and measure of
+Proposition~\ref{prop:rank-six-jacquet-critical-data}. Write
+\(v=v(h)\), \(R=h^{-1}\), and \(r=\beta(A,A,B,C,C,D)\) as above.
+The two simple directions under consideration have indices
+\(j=2,5\), so
+\(r_{6-j}-r_{7-j}=0\) and \(R(v_{6-j}-v_{7-j})=2t\) at both.
+Put \(s=(1+2it)/2\).
+
+\begin{proposition}[Two exact Bessel factors]
+\label{prop:jacquet-paired-bessel}
+Use the section \(u_{23}=u_{56}=0\) and parametrize the full group
+by
+\[
+ u=(I+x_2E_{23})(I+x_5E_{56})u_*,
+\]
+where \(u_*\) belongs to the section. Fix \(u_*\). For \(j=2,5\),
+project rows \(j,j+1\) of \(u_*\) orthogonally off the span of
+its first \(j-1\) rows. Denote the projected rows by \(q_j,z_j\).
+Set
+\[
+ \begin{split}
+ B_j&=\mathcal A_{j-1}(u_*)\|z_j\|,\qquad
+ \xi_j=\langle q_j,z_j\rangle/\|z_j\|^2,\\
+ w_j&=\mathcal A_{j-1}(u_*)\mathcal A_{j+1}(u_*)/B_j^2,\qquad
+ \kappa_j=Rb_j.
+ \end{split}
+\]
+Both \(w_j\) are positive. In the Jacquet integral with a compact
+cutoff in the section variables, integrating over \(x_2,x_5\) gives
+exactly the product of the following factors:
+\[
+ B_j^{-2s}w_j^{1-2s}e^{i\kappa_j\xi_j}
+ \frac{2\sqrt{\pi}}{\Gamma(s)}
+       \left(\frac{\kappa_j w_j}{2}\right)^{it}
+       K_{it}(\kappa_j w_j).
+ \tag{5}\label{eq:jacquet-paired-bessel}
+\]
+The remaining integrand consists of the original row-area powers
+with indices \(i=1,3,4\), the Fourier character in the remaining
+simple coordinates, and the section cutoff. The identity uses
+oscillatory limits in the two \(x_j\) directions.
+\end{proposition}
+
+\begin{proof}
+Left multiplication at root \(j\) adds \(x_j\) times row \(j+1\)
+to row \(j\). Every row wedge of first \(i\) rows is unchanged
+except when \(i=j\). In the exceptional wedge, projecting away the
+first \(j-1\) rows gives
+\[
+ \mathcal A_j(u)=
+ B_j\sqrt{(x_j+\xi_j)^2+w_j^2}.
+\]
+The coefficients for \(j=2\) are unaffected by the row operation
+at \(j=5\), and the operation at \(j=2\) preserves both the span
+and volume of the first four rows, so the coefficients for \(j=5\)
+are unaffected as well. The Haar measure splits as
+\(dx_2\,dx_5\,du_*\), since each elementary row operation changes
+its simple entry by \(x_j\) and shears the other entries with
+unit Jacobian. The Fourier character supplies \(e^{-i\kappa_j x_j}\).
+The row-area power at \(j\) is \(-2s\), since the two real inducing
+entries in that cluster agree.
+
+Substitute \(x_j+\xi_j=w_j y\). The Fourier transform of
+\((1+y^2)^{-s}\) at positive frequency \(\kappa_j w_j\) is
+\(2\sqrt\pi\,(\kappa_j w_j/2)^{s-1/2}
+ K_{s-1/2}(\kappa_j w_j)/\Gamma(s)\).
+For \(\Re s>1/2\), insert the gamma integral for the power
+and perform the Gaussian Fourier transform. The result extends
+to the present boundary value by integrating the tails by parts:
+the amplitude is \(O(|y|^{-1})\), and its derivative is integrable
+at infinity. The same argument gives uniform convergence in both
+root variables on each compact section set at fixed \(h>0\).
+The two independent transforms give \eqref{eq:jacquet-paired-bessel}.
+\end{proof}
+
+\begin{corollary}[Widths at the dominant eight points]
+\label{cor:jacquet-dominant-widths}
+On the eight branches with singleton assignment \((C,B,C,A)\), at
+the projections of their full critical points to the section,
+\[
+ w_2\asymp h,\qquad w_5\asymp h^3
+\]
+uniformly on the compact patch. After removing the other
+explicit factors in \eqref{eq:jacquet-paired-bessel}, the Bessel
+product there is a sum of four bounded oscillatory terms with a
+uniform additive \(O(h^2)\) error.
+\end{corollary}
+
+\begin{proof}
+Define
+\(T_j=\mathcal A_j(u)^2/(\mathcal A_{j-1}(u)\mathcal A_{j+1}(u))\)
+at a full critical point. The area formula gives
+\(T_j=((x_j+\xi_j)^2+w_j^2)/w_j\).
+The critical point equation in \(x_j\) is
+\[
+ -(2t)\frac{x_j+\xi_j}{(x_j+\xi_j)^2+w_j^2}=\kappa_j .
+\]
+Hence at this point
+\[
+ w_j=\frac{T_j}{1+(\kappa_j T_j/(2t))^2}.
+\]
+By the table of flag valuations,
+\(T_j\asymp h^{\mu_{j-1}+\mu_{j+1}-2\mu_j}\), with \(\mu_6=0\).
+For \(j=2\) the exponent is \(1\) or \(-1\), and for \(j=5\)
+it is \(3\) or \(-3\). As \(\kappa_j=c_j\) stays in a compact
+positive interval, the asserted widths follow in both cases.
+For fixed \(t>0\) the small-argument expansion is
+\[
+ K_{it}(z)=
+ \tfrac12\Gamma(it)(z/2)^{-it}+
+ \tfrac12\Gamma(-it)(z/2)^{it}+O_t(z^2).
+\]
+It follows, for example, from the power series of \(I_{it}\) and
+\(I_{-it}\). The two leading terms have bounded modulus. Multiplying
+the expansions gives the four terms and the error.
+\end{proof}
+
+This computes the slow oscillation in two directions without
+individual stationary phase. The compact-section formula does not
+estimate the remaining thirteen-dimensional integral. In particular
+the width estimates at the projected critical points do not give
+bounds on the widths throughout their integration neighborhoods
+or on the section outside them.
+
+
+The leading widths also show that the Bessel product at the
+projected critical points does not vanish throughout a torus patch.
+For each orientation of the first block let \(U_A>0\) be the
+absolute first entry of its unit \(A\)-eigenvector at \(h=0\).
+At any of the four projected points for that orientation,
+\[
+ \begin{split}
+ \kappa_2 w_2 &= h c_3c_4(1+O(h)),\\
+ \kappa_5 w_5 &= h^3\frac{b c_2c_3c_4c_5}{12U_A}(1+O(h)).
+ \end{split}
+ \tag{6}\label{eq:jacquet-leading-bessel-widths}
+\]
+To obtain the first equation, take the ratio \(m_1m_3/m_2^2\) in
+the flag-minor formula. It is the ratio of the first-entry moduli
+for \(C+ht\) and \(C-ht\), times \(2t/c_2\) and a factor \(1+O(h)\)
+from the gaps to \(D\). At the earlier \(C\)-site this first entry
+has modulus \(hb c_2/2\,(1+O(h))\), by the leading-minor
+recursion. At the later \(C\)-site the modulus is
+\(h^2 b c_2c_3c_4/(4t)\,(1+O(h))\). If \(C-ht\) is at the
+earlier site, use \(w_2=T_2(1+O(h^2))\); if at the later site,
+use \(w_2=(2t/\kappa_2)^2/T_2\,(1+O(h^2))\).
+Both give the same leading result. For the second equation use
+\(m_4m_6/m_5^2\), with \(m_6=1\). The flag ratio is the ratio
+of the first-entry moduli for \(A+ht\) and \(A-ht\), times
+\(2t/c_5\) and a factor \(1+O(h)\) from the gaps to \(I_4\).
+The first-entry modulus at the \(A\) singleton is
+\(h^3 b c_2c_3c_4c_5/(24t)\,(1+O(h))\), since the other
+spectral gaps in its leading minor have product \(12+O(h)\).
+At the first block the modulus is \(U_A(1+O(h))\).
+The two assignments for \(A-ht\) now give the same leading
+\(\kappa_5w_5\) by the formula for \(w_5\) in
+Corollary~\ref{cor:jacquet-dominant-widths}.
+
+In particular consider a fixed small product patch in the five
+gap coordinates, equivalently in \(b,c_2,c_3,c_4,c_5\). The
+mean square of the product of the two \(K\) factors evaluated
+at the projected points for any one branch has a positive lower
+bound independent of \(R\). To see this, hold \(b,c_4,c_5\)
+fixed and vary \(\log c_2,\log c_3\) in their intervals.
+The leading logarithms from
+\eqref{eq:jacquet-leading-bessel-widths}, after subtracting
+\(\log h\) and \(3\log h\), have Jacobian
+\(\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)\)
+in those two variables. The image contains a rectangle of
+fixed side lengths, with uniformly bounded weight in these
+coordinates. The small-argument expansion expresses each
+\(K_{it}(z)\) as a nonzero constant times
+\(\cos(t\log z+\vartheta_t)\), up to its stated error.
+The squared cosine has a strictly positive minimum integral
+over translations of every fixed interval of positive length.
+The two independent coordinates therefore give a uniform
+positive lower bound for the leading product's squared norm.
+The difference between this product and the true product at
+the projected points is uniformly \(O(h)\), by the expansion
+and \eqref{eq:jacquet-leading-bessel-widths}. This proves the
+mean-square claim for the two factors. The claim concerns these
+factors at the projected points, while a Whittaker lower bound
+still requires control of the fast integration in the section.
+
+
+\subsection{A Weyl order with a uniform local Jacquet asymptotic}
+
+The preceding expansion used the inducing order of the Eisenstein
+packet. For the real spherical Whittaker function one can instead
+permute the inducing parameters and use the corresponding Jacquet
+normalization. The completed spherical Whittaker function is Weyl
+invariant, as is also seen by permuting the terms of
+\eqref{eq:compact-probe-hashizume}. A cutoff inside the Jacquet integral
+depends on the order and will be kept explicit.
+
+Choose the order
+\[
+ v^\natural(h)=(B,C+ht,C-ht,A+ht,A-ht,D),\qquad
+ r^\natural=\beta(B,C,C,A,A,D).
+\]
+The repeated differences are now at row indices \(2,4\).
+As in Proposition~\ref{prop:jacquet-paired-bessel}, use the section
+\(u_{23}=u_{45}=0\) and integrate these two omitted variables over
+the real line. The proof there applies: the row operations commute
+and preserve the earlier row spans and their volumes that enter
+the transform at the other index. Write \(J_\chi(R)\) for the
+Jacquet integral with a compactly supported smooth section cutoff
+\(\chi\). Keep \(b=b_1\) in a compact subinterval of \((1,3/2)\)
+and \(b_j=hc_j\) for \(2\le j\le5\).
+
+\begin{theorem}[Uniform stationary phase in the reordered section]
+\label{thm:jacquet-reordered-compact}
+Let \(x_\pm(b)\) be the two roots of
+\[
+ -3x/(1+x^2)=b.
+\]
+For \(b\) in a sufficiently small fixed closed interval, take
+\(\chi\) supported in the union of small neighborhoods of
+\(I+x_\pm(b)E_{12}\) in the section and equal to one near both
+branches. Then
+\[
+ J_\chi(R)=\left(\frac{2\pi}{R}\right)^{13/2}
+       \sum_{\epsilon=\pm}
+       e^{iR\Psi_\epsilon+i\pi\sigma_\epsilon/4}
+       \frac{\mathcal B_\epsilon}{\sqrt{|\det H_\epsilon|}}
+       +O(R^{-15/2}),
+ \qquad
+ \Psi_\epsilon=-\tfrac32\log(1+x_\epsilon^2)-b x_\epsilon ,
+ \tag{7}\label{eq:jacquet-compact-morse}
+\]
+uniformly on compact sets of \(c_j>0\) and bounded \(\beta\).
+Here \(H_\epsilon\) is the Hessian of the leading phase in the
+thirteen section coordinates and \(\sigma_\epsilon\) its signature.
+Both Hessians are nondegenerate. With
+\(a_\epsilon=\sqrt{1+x_\epsilon^2}\), the amplitude at the critical point
+is
+\[
+ \mathcal B_\epsilon
+ =a_\epsilon^{-2-3\beta}
+   \left(\frac{2\sqrt\pi}{\Gamma(1/2+it)}\right)^2
+   \left(\frac{c_2}{2a_\epsilon}\frac{c_4}{2}\right)^{it}
+   K_{it}(c_2/a_\epsilon)K_{it}(c_4).
+ \tag{8}\label{eq:jacquet-compact-amplitude}
+\]
+On a compact product patch where both Bessel factors in
+\eqref{eq:jacquet-compact-amplitude} are nonzero for both branches,
+the section-cutoff response satisfies
+\(\int |J_\chi(R)|^2\,db\,dc_2\cdots dc_5\gg R^{-13}\).
+Such patches exist with positive \(c_j\).
+\end{theorem}
+
+\begin{proof}
+Separate the phase into its \(h=0\) part and the exact order-\(h\)
+remainder. The leading phase is independent of the two omitted
+root variables and the Bessel transforms absorb the remainder
+in those directions. On the section it is
+\[
+ F_0=-3\log\mathcal A_1+2\log\mathcal A_3
+          -\log\mathcal A_5-bu_{12}.
+\]
+On the line \(I+xE_{12}\), all row areas except the first are one.
+The full critical-point condition also holds there at \(x_\pm\):
+the matrix \(k^{\mathsf T}\operatorname{diag}(v^\natural(0))k\)
+has its only off-diagonal entries on the first edge,
+where they equal \(-3x/(1+x^2)\). Its first block has eigenvalues
+\(D,A\), and the singleton slopes are \(A,C,C,B\).
+
+We verify the Hessian rank before restriction. The first-variation
+calculation in Proposition~\ref{prop:rank-six-jacquet-critical-data}
+applies with repeated slopes. At a finite Jacquet point the map
+to \(k\) has invertible differential in the fifteen coordinates.
+The derivative of \(k\mapsto k^{\mathsf T}
+\operatorname{diag}(v^\natural(0))k\) has two-dimensional kernel,
+consisting of the infinitesimal rotations of the two double
+eigenspaces. If a variation is in the Hessian kernel, the
+corresponding variation of the symmetric matrix is diagonal,
+since its off-diagonal projection is zero. Such a diagonal
+variation in the orbit tangent must have zero compression
+to each eigenspace. On the four singleton sites this forces the
+four diagonal entries to vanish. On the first block, the two
+eigenvector squared-coordinate equations have determinant of
+absolute value \(\sqrt{9-4b^2}/3\), so its two diagonal
+variations vanish as well. Thus the Hessian kernel has exactly
+dimension two. It consists of the two root directions already
+removed, since \(F_0\) is invariant under those row operations.
+Restriction to the section gives nondegenerate Hessians,
+uniformly so after choosing the compact interval.
+
+The exact section amplitude from the two Bessel transforms is
+smooth with uniformly bounded derivatives on the cutoff support:
+all row areas and projected widths are positive there and bounded
+away from zero on compact parameter sets. At the critical point
+the two shifts \(\xi_j\) vanish, and
+\((B_2,w_2)=(a_\epsilon,a_\epsilon^{-1})\),
+\((B_4,w_4)=(1,1)\). The residual real row-area weight is
+\(a_\epsilon^{-1-3\beta}\). The remaining slow phases at that point
+vanish since the relevant row areas are one and the inactive
+simple coordinates are zero. This yields
+\eqref{eq:jacquet-compact-amplitude}. Ordinary stationary phase
+on the thirteen-dimensional section gives
+\eqref{eq:jacquet-compact-morse}, with uniform error and negligible
+contribution away from the two critical points inside the cutoff.
+
+Choose \(c_2,c_4\) in intervals avoiding the zeros of the indicated
+functions, which is possible since these Bessel functions are
+analytic and nonzero for sufficiently large positive argument.
+In the squared integral the two diagonal terms have a uniformly
+positive weight. The cross term is \(O(R^{-1})\) after factoring
+\(R^{-13}\), by integration by parts in \(b\): the critical value
+derivative is \(\Psi_\epsilon'=-x_\epsilon\), and the two roots
+are uniformly separated. This gives the asserted lower bound.
+\end{proof}
+
+For each of these two leading Jacobi matrices the partial row flag
+of dimensions \(1,3,5\) is uniquely determined. Its subspaces are
+the \(D\) line, the sum of the \(D,A\) eigenspaces, and the sum of
+the \(D,A,C\) eigenspaces, respectively. They project isomorphically
+to the first \(1,3,5\) coordinate positions, respectively. Thus
+the full set of refinements with this partial flag belongs to a
+single point of the row-operation quotient in its open chart.
+This isolates the compact contribution geometrically. To infer a
+bound for the full normalized Whittaker coefficient, one still
+needs to justify localization to this part of the Jacquet
+integral, for instance by estimating the noncompact section
+remainder after a torus probe selecting one limiting branch.
+
+
+\paragraph{Localization after a torus probe in the absolute convergence chamber.}
+One can identify the support needed for a remainder estimate
+without imposing an unipotent-entry bound. Let \(H\) be the
+logarithmic torus variable and let \(b_j(H)\) have the dependence
+on its simple gaps used above. For one of the two orientations
+define the test phase
+\[
+ \mathcal P(H)=\langle w_0v^\natural(0),H\rangle+
+                      \Psi_\epsilon(b_1(H)).
+\]
+Use a smooth torus test compactly supported in the chosen patch,
+with the oscillatory phase \(e^{-iR\mathcal P(H)}\).
+In the Jacquet expression before either root integration, the
+total scaled phase is
+\[
+ \mathcal F(u,H)= F(u,H)+\langle w_0v^\natural(h),H\rangle
+                         -\mathcal P(H).
+\]
+The second term comes from conjugating the torus argument into
+the unipotent Fourier character. On the compact orthogonal flag
+space choose a cutoff in the partial flag of dimensions \(1,3,5\)
+that equals one near the selected branch and is supported in
+the open quotient chart. Then, for real inducing parts in a
+compact subset of the absolute convergence chamber of this
+Jacquet order, the integral with the complementary cutoff,
+paired against the torus test above, is \(O_N(R^{-N})\) for
+every \(N\).
+
+Indeed write \(S=k^{\mathsf T}\operatorname{diag}(v^\natural(h))k\).
+The derivatives along right upper root fields give \(S_{ij}\)
+minus the prescribed off-diagonal entries, \(i<j\).
+For a traceless diagonal matrix \(X\), combine the torus
+derivative in direction \(X\) with the vector field of
+\(u\mapsto e^{-sX}ue^{sX}\). The combined derivative of
+\(\mathcal F\) is
+\[
+ \operatorname{tr}(SX)-d_H\mathcal P(X).
+\]
+For this identity use
+\(w_0 u e^{sX}=(w_0 e^{sX}w_0^{-1})w_0(e^{-sX}ue^{sX})\);
+the simple-character derivatives in the two variables cancel.
+Since \(\Psi_\epsilon'=-x_\epsilon\), the diagonal gradient
+of \(\mathcal P\) is the diagonal of the selected limiting Jacobi
+matrix. This also follows from stationarity on its branch and
+the preceding derivative identity. Consequently the sum of
+squares of these phase derivatives is bounded below uniformly
+on the support of the complementary cutoff for all small \(h\).
+Otherwise compactness of the orthogonal flag and torus supports
+gives a limit equal to the selected Jacobi matrix with its
+partial flag outside the cutoff where it equals one, contrary
+to uniqueness of that partial flag.
+
+All derivatives of these phase derivatives in the stated fields
+are bounded uniformly, since the derivatives of \(k\) under
+right multiplication are smooth functions of \(k\). The same
+holds for derivatives of the flag cutoff. Derivatives of the
+Iwasawa weight are bounded by constants times the original
+weight, by differentiation of the Iwasawa logarithm in these
+fields. Right upper root fields have zero divergence in Haar
+measure, and the conjugation fields have constant divergence.
+Use the vector field formed by the phase derivatives divided
+by their sum of squares to integrate by parts \(N\) times.
+The resulting amplitudes are bounded in absolute value by
+\(O_N(R^{-N})\) times the weight integrable in the convergence
+chamber, with compact support in the torus variable. One can
+first use compact exhaustion: cut off a smooth proper logarithmic
+matrix norm of \(u\) and \(u^{-1}\), whose derivatives in these
+fields are uniformly bounded, and use absolute integrability
+to remove the exhaustion. This proves the exterior estimate
+in the stated chamber. The reordered physical real parts lie
+outside that chamber. Extending this estimate to them requires
+additional control of the noncompact, oscillatory Jacquet
+integral, and remains separate from the compact stationary-phase
+calculation.
+
+
+\subsection{Continuation of localization and a lower bound for the full response}
+
+Let \(\mathcal W_\alpha\) denote the uncompleted Jacquet integral with
+inducing parameter \(\alpha\) in the order used in its integral, and
+write
+\[
+ W_\alpha = G(\alpha)\mathcal W_\alpha,\qquad
+ G(\alpha)=\prod_{i<j}\Gamma_{\mathbb R}(1+\alpha_i-\alpha_j).
+\]
+We use Jacquet's holomorphy and Weyl symmetry for the completed
+function, in the normalization of
+\cite[Definition~2.5]{GSWFirst}; see also Blomer--Harcos--Maga,
+\texttt{arXiv:1712.05065}, Sections 2.1--2.2, for the analytic
+continuation and Stade recursion in this normalization.
+
+\begin{proposition}[The exterior estimate at the Maass parameters]
+\label{prop:jacquet-exterior-three-lines}
+Fix a smooth compact torus probe with the phase
+\(\mathcal P(H)\) of the selected branch as above. Its amplitude may
+depend on \(R\), provided its derivatives of each fixed order stay
+bounded on the common compact support. In the physical parameter
+\(\alpha=r^\natural+iRv^\natural(h)\), the difference between the
+full Jacquet pairing and the section-cutoff pairing is \(O_N(R^{-N})\)
+for every \(N\). In both pairings use the same conjugation and torus
+phase as in the exterior estimate.
+\end{proposition}
+
+\begin{proof}
+For clarity let \(H'=H+\log D_M\). The conjugated full wave in the
+pairing is
+\[
+ e^{-\langle w_0\alpha,\log D_M\rangle}
+        e^{-\rho_{B_6}(H')}\mathcal W_\alpha(e^{H'}).
+ \tag{9}\label{eq:jacquet-conjugated-wave}
+\]
+In the absolute convergence chamber this equals
+\(e^{\langle w_0\alpha,H\rangle}\) times the unipotent integral in
+the preceding section. This follows by setting the original
+unipotent variable equal to \(e^{H'}u e^{-H'}\) in the Jacquet
+integral. For the cutoff pairing insert the flag cutoff in that
+conjugated integral.
+
+Take a fixed strictly decreasing trace-zero real vector \(d\) and
+replace \(\alpha\) by \(\alpha+\zeta d\). Choose \(L>0\) so large
+that on \(\Re\zeta=L\) the real entries are strictly decreasing
+with a uniform gap, and on \(\Re\zeta=-L\) they are strictly
+increasing with a uniform gap. This is possible uniformly in
+\(\beta\) on the fixed strip of the application. Let \(E_R(\zeta)\)
+be the difference of the two torus pairings. The full term is
+holomorphic in \(\zeta\) by Jacquet's continuation. The compact
+section term also is: for each of the two omitted roots the
+exact Fourier factor in \eqref{eq:jacquet-paired-bessel} is used
+with \(s=(1+\alpha_{6-j}-\alpha_{7-j}+\zeta(d_{6-j}-d_{7-j}))/2\)
+and \(it\) replaced by \(s-1/2\). The entire functions
+\(1/\Gamma(s)\) and \(K_{s-1/2}(x)\) for \(x>0\) give its
+continuation, uniformly on compact section sets. The two
+expressions agree with the original cutoff integral on
+\(\Re\zeta=L\).
+
+On that right boundary use the fixed physical oscillatory phase
+and put the extra imaginary parameter in the amplitude.
+The differentiation in the exterior integration by parts
+introduces only powers of \(1+|\Im\zeta|\), since the Iwasawa
+logarithm has bounded derivatives in the fields used there.
+Hence for every \(N\),
+\[
+ |E_R(L+iY)|\ll_N R^{-N}(1+|Y|)^{C_N}.
+\]
+On the left boundary reverse the inducing order of the full
+term. If \(\alpha'\) is the resulting parameter, then
+\(\mathcal W_{\alpha+\zeta d}
+ =[G(\alpha')/G(\alpha+\zeta d)]\mathcal W_{\alpha'}\).
+For every unordered pair the imaginary difference has the
+same absolute value in the two orders. Stirling therefore
+bounds this ratio by a fixed power of \(1+R+|Y|\).
+The numerator arguments have real parts bounded away from
+gamma poles, and reciprocal gamma bounds cover bounded
+imaginary differences. The reordered Jacquet integral is
+absolutely convergent with a uniform bound after conjugating
+the torus argument, since its real parts are in a compact
+subset of the positive chamber. The torus factors in
+\eqref{eq:jacquet-conjugated-wave} cost at most a power of \(R\),
+as \(H'=O(\log R)\). The compact section term is bounded by
+\(O((1+|Y|)^C e^{C|Y|})\) there, uniformly in \(R\).
+Indeed its two Bessel orders have imaginary parts \(O(1+|Y|)\),
+their arguments stay in compact positive intervals, and the other
+spectral factors on the compact section have moduli depending
+only on the real parts. Thus
+\[
+ |E_R(-L+iY)|\ll (1+R+|Y|)^C e^{C|Y|}.
+\]
+
+For application of three-lines, the holomorphic function
+\(e^{\zeta^2}E_R(\zeta)\) is bounded in the strip for each fixed
+\(R\). One direct justification for the full term uses Stade's
+recursion for the completed function. The bound
+\(|K_\nu(x)|\le K_{\Re\nu}(x)\) follows from its real integral
+representation. Applying it successively in the recursion
+bounds the completed function by its real-parameter counterpart
+at the same torus point, since the powers of positive integration
+variables have modulus given by their real exponents. For fixed
+\(R\), compactness in the real parameter and torus variables
+bounds this majorant. The reciprocal gamma factors converting
+to the uncompleted function grow at most exponentially times a
+power in \(|Y|\) for fixed \(R\). The compact section term has
+the same type of growth by its exact transforms. This proves
+the required boundedness after the Gaussian. The boundary
+estimates and three-lines now give
+\(|E_R(0)|\ll_N R^{(C-N)/2}\). Since \(N\) was arbitrary, this
+is the claimed rapid error.
+\end{proof}
+
+\begin{theorem}[A rank-six signal in a rank-three rapid-decay band]
+\label{thm:rank-six-real-lower-bound}
+Fix \(7/64<\beta_0<1/2\). There are fixed compact torus patches
+in the positive chambers and, for every sufficiently large
+\(R=\Im z>0\), a prime \(p\asymp R\) with generic indices
+\(M^{(n)}=(p,1,\ldots,1)\) on these patches, such that at all
+the standard Maass zeros \(z=\beta+iR\) with \(\beta\ge\beta_0\),
+\[
+ \mathcal R_6(z;U_6,\{M^{(6)}\})
+       \gg R^{-13/2-10\beta},
+ \qquad
+ \mathcal R_3(z;U_3,\{M^{(3)}\})\ll_N R^{-N}\quad(N\ge1).
+ \tag{10}\label{eq:rank-six-full-lower-bound}
+\]
+The first scaled coordinate lies in the same compact interior
+band of \((1,3/2)\) on both patches.
+\end{theorem}
+
+\begin{proof}
+Choose the rank-six patch as in
+Theorem~\ref{thm:jacquet-reordered-compact}, with \(c_2,c_4\)
+large enough and in fixed compact intervals so the Bessel
+factors for the selected orientation are bounded away from
+zero. Choose a prime \(p\asymp R\) so that the central value of
+\(b=2\pi (p/R)e^{H_1-H_2}\) tends to a prescribed interior
+point, using the prime number theorem. Make the patch sufficiently
+small to stay in the interior band, with the first gap chosen
+the same in rank three. The other gaps can be chosen independently
+in their respective positive chambers.
+
+Use the compact-section expansion for a cutoff isolating the
+selected orientation. After multiplication by
+\(e^{\langle w_0\alpha,H\rangle}\) in the conjugated wave,
+its leading phase is \(R\mathcal P(H)\). Let \(L_\epsilon(H)\)
+denote its leading coefficient after extracting
+\((2\pi/R)^{13/2}\), including the Hessian, the signature,
+the bounded real torus weight and the order-one inducing shifts.
+This is a smooth function bounded away from zero on the chosen
+patch and with derivatives uniformly bounded in the parameters.
+Pair \eqref{eq:jacquet-conjugated-wave} against
+\(e^{-iR\mathcal P(H)}\chi_0(H)\overline{L_\epsilon(H)}\)
+for a fixed nonnegative interior bump \(\chi_0\) of positive
+integral. The compact-section pairing equals
+\[
+ \left(\frac{2\pi}{R}\right)^{13/2}
+     \int_{U_6}\chi_0(H)|L_\epsilon(H)|^2\,dH+O(R^{-15/2}),
+\]
+and the full pairing has this same expansion by
+Proposition~\ref{prop:jacquet-exterior-three-lines}. The probe
+has bounded \(L^2\) norm, so this is a lower bound for the
+\(L^2\) norm of the full conjugated wave.
+
+For the physical \(M\)-th normalized coefficient, restore the
+torus scalar \(e^{\langle w_0\alpha,\log D_M\rangle}\), the
+completion \(G(\alpha)\), and the factors \(A_6(z)\lambda_z(M)\)
+from Section~\ref{sec:compact-generic-probes}. The chosen
+reordered slope vector has sum of signed pair differences \(2\),
+compared to \(22\) in the original descending order. Both
+have absolute pair-difference sum \(22\). Stirling therefore
+gives \(|A_6(z)G(\alpha)|\asymp R^{-10\beta}\).
+For the prime index the restored torus scalar has modulus
+\(p^{-5\beta/3}\), since the last reordered slope is \(D=-5/3\).
+The prime Hecke factor has modulus \(\asymp p^{5\beta/3}\)
+by the calculation above. These powers cancel.
+The remaining norm factors in
+\eqref{eq:compact-probe-exact-norm} are uniformly comparable to
+constants. This proves the rank-six bound. The rank-three
+estimate is Theorem~\ref{thm:generic-fourier-shadow} in the
+band \(b>1\).
+\end{proof}
